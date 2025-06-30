@@ -54,3 +54,9 @@ val launcher = rememberLauncherForActivityResult(
 
 ```
 
+## 5. Запустить интент входа:
+```kotlin
+val signInIntent = googleSignInClient.signInIntent
+signInLauncher.launch(signInIntent) 
+```
+
