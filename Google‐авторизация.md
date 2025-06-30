@@ -62,7 +62,7 @@ val signInLauncher = rememberLauncherForActivityResult( // registerForActivityRe
             val name = account.displayName
             val photoUrl = account.photoUrl
 
-            // TODO: Отправить idToken на ваш сервер для верификации или регистрации
+            // TODO: Отправить idToken на сервер для верификации или регистрации
 
         } catch (e: ApiException) {
             // TODO: Обработать ошибку
