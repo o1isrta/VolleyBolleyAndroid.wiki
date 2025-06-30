@@ -50,7 +50,7 @@ val googleSignInClient = GoogleSignIn.getClient(this, gso)
 Для запуска процесса входа и обработки результата используется rememberLauncherForActivityResult, связанный с контрактом StartActivityForResult():
 
 ```kotlin
-val launcher = rememberLauncherForActivityResult(
+val signInLauncher = rememberLauncherForActivityResult(
     ActivityResultContracts.StartActivityForResult()
 ) { result ->
     if (result.resultCode == Activity.RESULT_OK) {
