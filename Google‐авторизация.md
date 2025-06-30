@@ -24,7 +24,8 @@ id("com.google.gms.google-services") version "4.4.3" apply false
 
 ![image](https://github.com/user-attachments/assets/04840859-d62c-4102-bec3-5851e0c371ed)
 
-3. Добавить SHA-1 ключ от твоего приложения (можно получить с помощью команды в терминале студии _./gradlew signingReport_).
+3. Добавить SHA-1 ключ от твоего приложения (можно получить с помощью команды в терминале студии
+ _./gradlew signingReport_).
 
 ![image](https://github.com/user-attachments/assets/c32ff35d-96d5-453b-a625-a9273748b77d)
 ![image](https://github.com/user-attachments/assets/e2fe1a06-b842-48b7-8311-8087a3f1b354)
