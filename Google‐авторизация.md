@@ -1,7 +1,20 @@
 # Google-авторизация
 ## 1. Добавить зависимости в Gradle уровня модуля ##
 ```kotlin
+plugins {
+id("com.google.gms.google-services")
+}
+
+dependencies {
 implementation ("com.google.android.gms:play-services-auth:21.3.0")
+}
+```
+
+## 2. Добавить зависимости в Gradle уровня проекта ##
+```kotlin
+plugins {
+id("com.google.gms.google-services") version "4.4.3" apply false
+}
 ```
 
 ## 2. Настроить консоль Firebase ##
