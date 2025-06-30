@@ -18,5 +18,14 @@ implementation ("com.google.android.gms:play-services-auth:21.3.0")
 5. Скачать google-services.json и добавить его в папку app/.
 ![2025-06-30_20-24-03](https://github.com/user-attachments/assets/bf0d5633-5d18-4925-9780-303b38d7a2b9)
 
+## 3. Инициализировать GoogleSignInClient
+```kotlin
+val gso = GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
+    .requestIdToken(getString(R.string.default_web_client_id)) // из google-services.json
+    .requestEmail()
+    .build()
+
+val googleSignInClient = GoogleSignIn.getClient(this, gso)
+```
 
 
