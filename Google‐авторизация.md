@@ -12,6 +12,7 @@ implementation ("com.google.android.gms:play-services-auth:21.3.0")
 
 ![image](https://github.com/user-attachments/assets/c32ff35d-96d5-453b-a625-a9273748b77d)
 ![image](https://github.com/user-attachments/assets/e2fe1a06-b842-48b7-8311-8087a3f1b354)
+
 4. Активировать Google Sign-In в разделе Authentication → Sign-in method.
 ![image](https://github.com/user-attachments/assets/8e0696d5-fdb7-4640-8e95-f5618bfcd49c)
 5. Скачать google-services.json и добавить его в папку app/.
