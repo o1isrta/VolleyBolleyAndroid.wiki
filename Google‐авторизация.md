@@ -17,21 +17,26 @@ id("com.google.gms.google-services") version "4.4.3" apply false
 }
 ```
 
-## 2. Настроить консоль Firebase ##
+## 3. Настроить консоль Firebase ##
 1. Перейти на [Firebase Console](https://console.firebase.google.com)
+
 2. Создать проект
+
 ![image](https://github.com/user-attachments/assets/04840859-d62c-4102-bec3-5851e0c371ed)
+
 3. Добавить SHA-1 ключ от твоего приложения (можно получить с помощью команды в терминале студии _./gradlew signingReport_).
 
 ![image](https://github.com/user-attachments/assets/c32ff35d-96d5-453b-a625-a9273748b77d)
 ![image](https://github.com/user-attachments/assets/e2fe1a06-b842-48b7-8311-8087a3f1b354)
 
 4. Активировать Google Sign-In в разделе Authentication → Sign-in method.
+
 ![image](https://github.com/user-attachments/assets/8e0696d5-fdb7-4640-8e95-f5618bfcd49c)
 5. Скачать google-services.json и добавить его в папку app/.
+
 ![2025-06-30_20-24-03](https://github.com/user-attachments/assets/bf0d5633-5d18-4925-9780-303b38d7a2b9)
 
-## 3. Инициализировать GoogleSignInClient
+## 4. Инициализировать GoogleSignInClient
 ```kotlin
 val gso = GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
     .requestIdToken(getString(R.string.default_web_client_id)) // Этот ресурс из файла google-services.json
@@ -40,7 +45,7 @@ val gso = GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
 
 val googleSignInClient = GoogleSignIn.getClient(this, gso)
 ```
-## 4. Обработать результат авторизации Google Sign-In
+## 5. Обработать результат авторизации Google Sign-In
 
 Для запуска процесса входа и обработки результата используется rememberLauncherForActivityResult, связанный с контрактом StartActivityForResult():
 
@@ -67,7 +72,7 @@ val launcher = rememberLauncherForActivityResult(
 
 ```
 
-## 5. Запустить интент входа:
+## 6. Запустить интент входа:
 ```kotlin
 val signInIntent = googleSignInClient.signInIntent
 signInLauncher.launch(signInIntent) 
