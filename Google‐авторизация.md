@@ -27,5 +27,30 @@ val gso = GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
 
 val googleSignInClient = GoogleSignIn.getClient(this, gso)
 ```
+## 4. Обработать результат авторизации Google Sign-In
 
+Для запуска процесса входа и обработки результата используется rememberLauncherForActivityResult, связанный с контрактом StartActivityForResult():
+
+```kotlin
+val launcher = rememberLauncherForActivityResult(
+    ActivityResultContracts.StartActivityForResult()
+) { result ->
+    if (result.resultCode == Activity.RESULT_OK) {
+        val task = GoogleSignIn.getSignedInAccountFromIntent(result.data)
+        try {
+            val account = task.getResult(ApiException::class.java)
+            val idToken = account.idToken
+            val email = account.email
+            val name = account.displayName
+            val photoUrl = account.photoUrl
+
+            // TODO: Отправить idToken на ваш сервер для верификации или регистрации
+
+        } catch (e: ApiException) {
+            // TODO: Обработать ошибку
+        }
+    }
+}
+
+```
 
