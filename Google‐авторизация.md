@@ -1,4 +1,3 @@
-# Google-авторизация
 ## 1. Добавить зависимости в Gradle уровня модуля ##
 ```kotlin
 plugins {
@@ -73,7 +72,7 @@ val launcher = rememberLauncherForActivityResult(
 
 ```
 
-## 6. Запустить интент входа:
+## 6. Запустить интент входа
 ```kotlin
 val signInIntent = googleSignInClient.signInIntent
 signInLauncher.launch(signInIntent) 
