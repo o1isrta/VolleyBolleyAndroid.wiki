@@ -13,9 +13,21 @@ Header
 ```http
 Authorization: Bearer access_token
 ```
+//jvt
 
 ## Справочники
 ### Получение справочника стран с городами GET /countries
+
+// можно создать отдельный эндпоинт для id по стране /countries/{country_id}
+
+| Поле         | Тип    | Описание                    |
+|--------------|--------|-----------------------------|
+| countries    | Array  | Список стран                |
+| country_id   | Int    | Идентификатор страны        |
+| country_name | String | Название страны             |
+| cities       | Array  | Список городов или островов |
+| city_id      | Int    | Идентификатор города        |
+| city_name    | String | Название города             |
 
 Тело ответа
 
@@ -38,6 +50,15 @@ Authorization: Bearer access_token
 
 ### Получение справочника gender и level GET /genders-and-levels
 
+| Поле        | Тип    | Описание                        |
+|-------------|--------|---------------------------------|
+| genders     | Array  | Список возможных гендеров       |
+| gender_id   | Int    | Идентификатор гендера           |
+| gender_name | String | Название гендера                |
+| levels      | Array  | Список возможных уровней игрока |
+| level_id    | Int    | Идентификатор уровня            |
+| level_name  | String | Название уровня                 |
+
 Тело ответа
 
 ````json
@@ -57,7 +78,11 @@ Authorization: Bearer access_token
 }
 ````
 
-### Получение FAQ
+### Получение FAQ GET /faq
+
+| Поле | Тип    | Описание                   |
+|------|--------|----------------------------|
+| faq  | String | Markdown текст со всем FAQ |
 
 ````json
 {
@@ -66,13 +91,44 @@ Authorization: Bearer access_token
 ````
 
 ## Авторизация
-### Создание аккаунта или вход в аккаунт POST /user
+
+### Создание аккаунта или вход в аккаунт POST /users
+
+````json
+{
+  "id_token": "kasdkapodkap0-31931"
+}
+````
+
+Тело ответа
+
+// пока любое поле пользователя делаем Nullable
+
+```json
+{
+  "access_token": "asdaskldmacmz",
+  "refresh_token": "sadjaskdand",
+  "user": {
+    "user_id": 0,
+    "is_registered": false,
+    "avatar": "url",
+    "first_name": "Adam",
+    "last_name": "Test",
+    "gender": 0,
+    "date_of_birth": "1970-02-20",
+    "level": 0,
+    "country_id": 1,
+    "city_id": 1
+  }
+}
+```
+
+### Регистрация или обновление данных о пользователе PATCH /users/me
 
 Тело запроса
 
 ```json
 {
-  "o_auth_token": "kasdkapodkap0-31931",
   "avatar": "base_64_img",
   "first_name": "Adam",
   "last_name": "Test",
@@ -88,31 +144,26 @@ Authorization: Bearer access_token
 ```json
 {
   "access_token": "asdaskldmacmz",
-  "refresh_token": "sadjaskdand"
+  "refresh_token": "sadjaskdand",
+  "user": {
+    "user_id": 0,
+    "is_registered": true,
+    "avatar": "url",
+    "first_name": "Adam",
+    "last_name": "Test",
+    "gender": 0,
+    "date_of_birth": "1970-02-20",
+    "level": 0,
+    "country_id": 1,
+    "city_id": 1
+  }
 }
 ```
 
-### Получение пользователя по токену GET /user
-
-Header
-```http
-O_AUTH_TOKEN: kasdkapodkap0-31931
-```
-
-Тело ответа
-```json
-{
-  "access_token": "asdaskldmacmz",
-  "refresh_token": "sadjaskdand"
-}
-```
-
-Ошибки
-404 - Пользователь не найден
-
+### Удаление пользователя DELETE /users/me
 
 ## Профиль
-### Получение пользователя по id GET /user/id
+### Получение пользователя по id GET /users/me
 
 Тело ответа
 
@@ -131,25 +182,6 @@ O_AUTH_TOKEN: kasdkapodkap0-31931
 }
 ```
 
-### Обновление информации о пользователе PUT /user/id
-
-Тело запроса
-
-```json
-{
-  "avatar": "base_64_img",
-  "first_name": "Adam",
-  "last_name": "Test",
-  "gender": 0,
-  "payment_type": 0,
-  "payment_value": "1234?",
-  "date_of_birth": "1970-02-20",
-  "level": 0,
-  "country_id": 1,
-  "city_id": 1
-}
-```
-
 ### Обновление платежных данных PUT /user/payments-method
 
 Тело запроса
@@ -161,27 +193,104 @@ O_AUTH_TOKEN: kasdkapodkap0-31931
 ```
 
 ## Пользователи
-### Поиск пользователя по имени фамилии Get /users?search_query=user_name
+### Получение всех пользователей Get /users
 
 Тело ответа
 ```json
+[
+  {
+    "user_id": 0,
+    "first_name": "Test",
+    "last_name": "Test",
+    "avatar_url": "url",
+    "is_favorite": false,
+    "level": "Pro"
+  }
+]
+```
+
+### Поиск пользователя по имени и  фамилии Get /users?search_query=user_name
+
+Фильтры можно сделать по ФИО, уровеню, местоположению
+
+Тело ответа
+```json
+[
+  {
+    "user_id": 0,
+    "first_name": "Test",
+    "last_name": "Test",
+    "avatar_url": "url",
+    "is_favorite": false,
+    "level": "Pro"
+  }
+]
+
+```
+
+### Получение избранных игроков GET /users/favorites
+
+Тело ответа
+```json
+[
+  {
+    "user_id": 0,
+    "first_name": "Test",
+    "last_name": "Test",
+    "avatar_url": "url",
+    "is_favorite": false,
+    "level": "Pro"
+  }
+]
+```
+### Поиск по избранным GET /users/favorites?search_query=user_name
+
+Тело ответа
+```json
+[
+  {
+    "user_id": 0,
+    "first_name": "Test",
+    "last_name": "Test",
+    "avatar_url": "url",
+    "is_favorite": false,
+    "level": "Pro"
+  }
+]
+```
+
+### Добавить в избранное POST /users/{user_id}/favorite
+
+Тело ответа
+
+```json
 {
-  "search_result": [
-    {
-      "id": 0,
-      "first_name": "Test",
-      "last_name": "Test",
-      "avatar_url": "url",
-      "is_favorite": false,
-      "level": "Pro"
-    }
-  ]
+  "user_id": 0,
+  "first_name": "Test",
+  "last_name": "Test",
+  "avatar_url": "url",
+  "is_favorite": true,
+  "level": "Pro"
 }
 ```
 
-### Получение информации о пользователе Get /users/{id}
+### Удалить из избранного DELETE /users/{user_id}/favorite
+
+````json
+{
+  "user_id": 0,
+  "first_name": "Test",
+  "last_name": "Test",
+  "avatar_url": "url",
+  "is_favorite": true,
+  "level": "Pro"
+}
+````
+
+### Получение информации о пользователе Get /users/{user_id}
 
 Тело ответа
+
 ```json
 {
   "user": {
@@ -207,6 +316,8 @@ O_AUTH_TOKEN: kasdkapodkap0-31931
 ```
 
 ### Отметить пользователя в избранное PUT /users/add-favorite/{id}
+
+# Остановились тут 
 
 ## Игры
 
@@ -282,12 +393,12 @@ O_AUTH_TOKEN: kasdkapodkap0-31931
 
 ### Отправка приглашений PUT /invite-players
 
-Тело запроса 
+Тело запроса
 ````json
 {
   "players": [
     {
-    "player_id": 0
+      "player_id": 0
     }
   ]
 }
@@ -295,7 +406,7 @@ O_AUTH_TOKEN: kasdkapodkap0-31931
 
 ### Создание турнира PUT /tourneys/create-new-tourney
 
- Тело запроса
+Тело запроса
 ```json
 {
   "message": "Hey everyone! Looking forward to seeing you at the tournament. Water and snacks will be provided by the organizers.",
@@ -503,7 +614,6 @@ O_AUTH_TOKEN: kasdkapodkap0-31931
 ### Присоединение к игре PUT /games/join-game/{game_id}
 
 ### Присоединение к турниру /games/join-tourney/{tourney_id}
-
 
 ### Вариант объединить получение детальной информации об игре или о турнире
 
