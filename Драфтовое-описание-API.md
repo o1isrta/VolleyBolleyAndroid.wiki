@@ -1,9 +1,17 @@
 # API
 
+## Headers
+
 Для всех запросов
 Header
 ```http
 APP_TOKEN: TEST_TOKEN
+```
+
+Для всех запросов кроме авторизации и справочника дополнительный
+Header
+```http
+Authorization: Bearer access_token
 ```
 
 ## Справочники
