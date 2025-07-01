@@ -111,7 +111,60 @@ override fun onCreate(savedInstanceState: Bundle?) {
 
 ### 2. В случае, если мы не используем GMS.
 Мы можем получить Location стандартным способом через системный `LocationManager` через метод `getLastKnownLocation(provider)` ([смотри тут](https://developer.android.com/reference/android/location/LocationManager#public-methods)).
+____________________________________________________________________________________________
+### Util Compose функция для получения и обновления Location (концептуальная версия):
+```
+import android.Manifest
+import android.annotation.SuppressLint
+import android.content.Context
+import android.content.pm.PackageManager
+import android.location.Location
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalContext
+import androidx.core.content.ContextCompat
+import com.google.android.gms.location.LocationServices
+import kotlinx.coroutines.delay
 
+/**
+ * Пока не уверен, что это правильная реализация, но как я понял наш кейс идея такая:
+ * Где-то выше на уровне экрана (screen) мы будем хранить Location в обёртке
+ * MutableState<Location>, а колбэк onLocationResult будет иметь вид вроде:
+ * {location -> locationState = location}, что, по идее, должно будет каждые 5 секунд вызывать рекомпозицию
+ * всех компоненов, что считали (подписались) на MutableState<Location>. Таким образом мы сможем
+ * обновлять по таймингу расстояния на "карточках" кортов.
+ */
+
+@SuppressLint("MissingPermission")
+@Composable
+fun ObtainLocation(
+    context: Context = LocalContext.current,
+    onLocationResult: (Location) -> Unit
+) {
+    val fusedLocationClient = remember {
+        LocationServices.getFusedLocationProviderClient(context)
+    }
+
+    LaunchedEffect(Unit) {
+        while (true) {
+            if (ContextCompat.checkSelfPermission(
+                    context,
+                    Manifest.permission.ACCESS_FINE_LOCATION
+                ) == PackageManager.PERMISSION_GRANTED || ContextCompat.checkSelfPermission(
+                    context,
+                    Manifest.permission.ACCESS_COARSE_LOCATION
+                ) == PackageManager.PERMISSION_GRANTED
+            ) {
+                fusedLocationClient.lastLocation.addOnSuccessListener { location ->
+                    location?.let { onLocationResult(it) }
+                }
+            }
+            delay(5_000L)
+        }
+    }
+}
+```
 ____________________________________________________________________________________________
 ### Получение расстояния между двумя точками.
 На GoogleMaps для обозначения местоположения используются маркеры, координаты которых определены в `LatLng`, который содержит широту и долготу точки на карте. Имея на руках `Location` устройства, мы можем воспользоваться её публичными методами, либо используя `LatLng` для определения локации маркера, либо из `Location` устройства получая широту и долготу:  
