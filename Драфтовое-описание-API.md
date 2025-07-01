@@ -1,226 +1,544 @@
-## Api
+# API
 
-### Home Screen
-** Главный экран **
+Для всех запросов
+Header
+```http
+APP_TOKEN: TEST_TOKEN
+```
 
-- RESPONSE краткой информации о пользователе
+## Справочники
+### Получение справочника стран с городами GET /countries
 
-| Поле | Тип | Описание |
-|------|-----|----------|
-| user_id | Long |  Идентификатор пользователя |
-| user_avatar | String | Изображение пользователя |
-| user_name | String | Имя пользователя |
-| skill | String | Уровень пользователя |
+Тело ответа
 
-<pre> 
-{ 
-  "user_id": 123456789, 
-  "user_avatar": "https://example.com/avatar.jpg",
-  "user_name": "Artem",
-  "skill": "LIGHT
-}  </pre>
+````json
+{
+  "countries": [
+    {
+      "country_id": 0,
+      "country_name": "Cyprus",
+      "cities": [
+        {
+          "city_id": 0,
+          "city_name": "Paphos"
+        }
+      ]
+    }
+  ]
+}
+````
 
-- RESPONSE списка кортов (Здесь или просто количество доступных вернуть или сразу полный запрос)
-    - корт
-        - id
-        - Место (название и адрес)
-        - Дистанция?
-        - Изображение
-        - Теги
-        - Цена
-        - Описание
-        - Контакты
-      
+### Получение справочника gender и level GET /genders-and-levels
 
-### Создание игры 
+Тело ответа
 
-- RESPONSE списка кортов
-    - корт
-        - id
-        - Место (название и адрес)
-        - Дистанция?
-        - Изображение
-        - Теги
-        - Цена
-        - Описание
-        - Контакты
+````json
+{
+  "genders": [
+    {
+      "gender_id": 0,
+      "gender_name": "male"
+    }
+  ],
+  "levels": [
+    {
+      "level_id": 0,
+      "level_name": "light"
+    }
+  ]
+}
+````
 
-- REQUEST созданной игры
-    - id
-    - сообщение
-    - Место (название и адрес)
-    - Дата
-    - Время
-    - Гендер
-    - Уровень игроков
-    - Приватность
-    - Цена за человека
-    - Платежные данные ?
-    - optional Список игроков 
-  
-** Отправка приглашений **
-- RESPONSE списка игроков
-  - Игрок
-    - id
-    - ФИО
-    - Уровень
-    - Favorite для этого пользователя
+### Получение FAQ
 
+````json
+{
+  "faq": "markdown text"
+}
+````
 
-### Создание турнира
+## Авторизация
+### Создание аккаунта или вход в аккаунт POST /user
 
-- RESPONSE списка кортов
-    - корт
-        - id
-        - Место (название и адрес)
-        - Дистанция?
-        - Изображение
-        - Теги
-        - Цена
-        - Описание
-        - Контакты
+Тело запроса
 
-- REQUEST созданного турнира
-    - id
-    - сообщение
-    - Место (название и адрес)
-    - Дата
-    - Время
-    - Тип турнира
-    - Гендер
-    - Уровень игроков
-    - Количество участников или команд
-    - Цена за человека
-    - Платежные данные ?
-    - optional Список игроков
+```json
+{
+  "o_auth_token": "kasdkapodkap0-31931",
+  "avatar": "base_64_img",
+  "first_name": "Adam",
+  "last_name": "Test",
+  "gender": 0,
+  "date_of_birth": "1970-02-20",
+  "level": 0,
+  "country_id": 1,
+  "city_id": 1
+}
+```
 
-### Onboarding
+Тело ответа
+```json
+{
+  "access_token": "asdaskldmacmz",
+  "refresh_token": "sadjaskdand"
+}
+```
 
-Не знаю, что нужно отдавать для регистрации, аутентификации и авторизации через Гугл, Facebook
+### Получение пользователя по токену GET /user
 
-- Response список локация
-  - Страна  
-    - id
-    - список городов или островов
-      - id
-      - город или остров
+Header
+```http
+O_AUTH_TOKEN: kasdkapodkap0-31931
+```
 
-- Request регистрация пользователя
-  - Имя
-  - Фамилия
-  - Гендер
-  - Дата рождения
-  - Уровень
-  - Страна
-  - Город
+Тело ответа
+```json
+{
+  "access_token": "asdaskldmacmz",
+  "refresh_token": "sadjaskdand"
+}
+```
+
+Ошибки
+404 - Пользователь не найден
 
 
-### Profile
+## Профиль
+### Получение пользователя по id GET /user/id
 
-** Главный экран **
-- RESPONSE краткой информации о пользователе
-- Request удаление аккаунта
+Тело ответа
 
-** Personal data **
-- Response информация о пользователе
-- Request информация о пользователе, если что-то поменял
+```json
+{
+  "first_name": "Adam",
+  "last_name": "Test",
+  "gender": "male",
+  "payment_type": 0,
+  "payment_value": "1234?",
+  "date_of_birth": "1970-02-20",
+  "level": "light",
+  "country": "Russia",
+  "city": "Moscow",
+  "avatar_url": "url"
+}
+```
 
-** FAQ **
-- Response строка markdown faq
+### Обновление информации о пользователе PUT /user/id
 
-** About **
-Или хардкодим?
-- Response список участников
-  - Founder - список имен
-  - Designed - список имен
-  - Developed - список имен
+Тело запроса
 
-** Payments **
-Как вообще отдавать, это же чувствительные данные?
+```json
+{
+  "avatar": "base_64_img",
+  "first_name": "Adam",
+  "last_name": "Test",
+  "gender": 0,
+  "payment_type": 0,
+  "payment_value": "1234?",
+  "date_of_birth": "1970-02-20",
+  "level": 0,
+  "country_id": 1,
+  "city_id": 1
+}
+```
 
-- Request платежные данные
-  - тип
-  - номер карты или логин революта
+### Обновление платежных данных PUT /user/payments-method
 
-    
-### Join a game
+Тело запроса
+```json
+{
+  "payment_type": 0,
+  "payment_value": "1234?"
+}
+```
 
-Бек сразу отдает весь список и Free Spot 
-- RESPONSE списка игр и турниров
-    - id
-    - турнир или игра
-    - корт
-        - id
-        - Место (название и адрес)
-        - Дистанция?
-        - Изображение
-        - Теги
-    - Хост
-      - id
-      - ФИО
-      - аватар
-      - уровень
-    - сообщение
-    - дата
-    - время
-    - уровень
-    - гендер
-    - платежные данные
-    - цена за человека 
-    - Список команд - тут определяем по признаку что у нас турнир или игра. Соответственно, если игра, то будет только одна команда
-        - id
-        - команда
-        - список участников
-          - id
-          - ФИО
-          - уровень
+## Пользователи
+### Поиск пользователя по имени фамилии Get /users?search_query=user_name
 
-- Request игрок присоединился к игре
-  - id игры
-  - id игрока
+Тело ответа
+```json
+{
+  "search_result": [
+    {
+      "id": 0,
+      "first_name": "Test",
+      "last_name": "Test",
+      "avatar_url": "url",
+      "is_favorite": false,
+      "level": "Pro"
+    }
+  ]
+}
+```
 
-### Join a tournament
+### Получение информации о пользователе Get /users/id
 
-- RESPONSE списка игр и турниров (см выше)
+Тело ответа
+```json
+{
+  "user": {
+    "id": 0,
+    "first_name": "Test",
+    "last_name": "Test",
+    "avatar_url": "url",
+    "is_favorite": false,
+    "level": "Pro",
+    "latest_activity": [
+      {
+        "event_timestamp": 0,
+        "location": {
+          "longitude": 0.1,
+          "latitude": 0.1,
+          "cort_name": "Karon",
+          "name": "Russia, Moscow"
+        }
+      }
+    ]
+  }
+}
+```
 
-- Request игрок присоединился к турниру
-    - id игры
-    - id команды?
-    - id игрока
+## Игры
 
-### My games
+### Получение списка кортов для создания игры GET /cort-list?search_query=cort_name
 
-** Главный экран **
-- получить приглашения и ближайшую игру
+Тело ответа
+```json
+{
+  "id": 0,
+  "price_description": "20$/60min\n25$/120min",
+  "description": "some",
+  "contacts_list": [
+    {
+      "contact": "+799999999999"
+    },
+    {
+      "contact": "@somebody"
+    },
+    {
+      "contact": "+799999999998"
+    }
+  ],
+  "photo_url": "url",
+  "tag_list": [
+    {
+      "name": "4 courts"
+    },
+    {
+      "name": "Outdoor"
+    }
+  ],
+  "location": {
+    "longitude": 0.1,
+    "latitude": 0.1,
+    "cort_name": "Karon",
+    "name": "Russia, Moscow"
+  }
+}
+```
 
-- Response получить инфу об игре
-  - id
-  - Тип
-  - Хост
-  - Место
-  - Дата
-  - Время
-  - Уровень
-  - Гендер
-  - Платежные данные
-  - Цена
-  - Список участников
+### Создание новой игры PUT /games/create-new-game
 
-### Rate players
+Тело запроса
 
-- Response список участников для оценки
-  - Список пользователей
-    - user_id
-    - ФИО
-    - Аватар
-    - Уровень
+```json
+{
+  "message": "Hi! Just old friends meet at the court, beer afterwards, no entry fee, come see us :)",
+  "location": {
+    "longitude": 0.1,
+    "latitude": 0.1,
+    "cort_name": "Karon",
+    "name": "Russia, Moscow"
+  },
+  "date": {
+    "date": "2025-07-01",
+    "start_time": "14:30",
+    "end_time": "14:30"
+  },
+  "gender": 0,
+  "level": 0,
+  "is_private": "false",
+  "maximum_players": 5,
+  "price_per_person": "5",
+  "payment_type": 0,
+  "payment_value": "1234?",
+  "players" : [
+    {
+      "player_id": 0
+    }
+  ]
+}
+```
 
-- Request результат оценки
-    - Список пользователей
-      - user_id
-      - Признак (ниже уровень, такой же, выше уровень) - Можно ли стрингой: LOW, EQUAL, HIGH или целочисленным
+### Отправка приглашений PUT /invite-players
+
+Тело запроса 
+````json
+{
+  "players": [
+    {
+    "player_id": 0
+    }
+  ]
+}
+````
+
+### Создание турнира PUT /tourneys/create-new-tourney
+
+ Тело запроса
+```json
+{
+  "message": "Hey everyone! Looking forward to seeing you at the tournament. Water and snacks will be provided by the organizers.",
+  "location": {
+    "longitude": 0.1,
+    "latitude": 0.1,
+    "cort_name": "Karon",
+    "name": "Russia, Moscow"
+  },
+  "date": {
+    "date": "2025-07-01",
+    "start_time": "14:30",
+    "end_time": "14:30"
+  },
+  "type || is_individual": 0,
+  "require_gender": 0,
+  "require_level": 0,
+  "maximum_players": 5,
+  "price_per_person": "5",
+  "payment_type": 0,
+  "payment_value": "1234?",
+  "players" : [
+    {
+      "player_id": 0
+    }
+  ]
+}
+```
+
+### Получение предстоящих игр, созданных пользователем GET /games/my-games
+
+Тело ответа
+```json
+{
+  "games": [
+    {
+      "game_id": 0,
+      "host": {
+        "id": 0,
+        "first_name": "Test",
+        "last_name": "Test",
+        "avatar_url": "url",
+        "level": "Pro"
+      },
+      "message": "Hey there!",
+      "location": {
+        "longitude": 0.1,
+        "latitude": 0.1,
+        "cort_name": "Karon",
+        "name": "Russia, Moscow"
+      },
+      "date": {
+        "date": "2025-07-01",
+        "start_time": "14:30",
+        "end_time": "14:30"
+      }
+    }
+  ]
+}
+```
+
+### Получение всех прошедших игр GET /games/archive
+
+Тело ответа
+```json
+{
+  "games": [
+    {
+      "game_id": 0,
+      "host": {
+        "id": 0,
+        "first_name": "Test",
+        "last_name": "Test",
+        "avatar_url": "url",
+        "level": "Pro"
+      },
+      "message": "Hey there!",
+      "location": {
+        "longitude": 0.1,
+        "latitude": 0.1,
+        "cort_name": "Karon",
+        "name": "Russia, Moscow"
+      },
+      "date": {
+        "date": "2025-07-01",
+        "start_time": "14:30",
+        "end_time": "14:30"
+      }
+    }
+  ]
+}
+```
+
+### Получение приглашений на игры, GET /games/invites
+
+Тело ответа
+```json
+{
+  "games": [
+    {
+      "game_id": 0,
+      "host": {
+        "id": 0,
+        "first_name": "Test",
+        "last_name": "Test",
+        "avatar_url": "url",
+        "level": "Pro"
+      },
+      "message": "Hey there!",
+      "location": {
+        "longitude": 0.1,
+        "latitude": 0.1,
+        "cort_name": "Karon",
+        "name": "Russia, Moscow"
+      },
+      "date": {
+        "date": "2025-07-01",
+        "start_time": "14:30",
+        "end_time": "14:30"
+      }
+    }
+  ]
+}
+```
+
+### Получение предстоящих игр GET /games/upcoming
+
+Тело ответа
+```json
+{
+  "games": [
+    {
+      "game_id": 0,
+      "host": {
+        "id": 0,
+        "first_name": "Test",
+        "last_name": "Test",
+        "avatar_url": "url",
+        "level": "Pro"
+      },
+      "message": "Hey there!",
+      "location": {
+        "longitude": 0.1,
+        "latitude": 0.1,
+        "cort_name": "Karon",
+        "name": "Russia, Moscow"
+      },
+      "date": {
+        "date": "2025-07-01",
+        "start_time": "14:30",
+        "end_time": "14:30"
+      }
+    }
+  ]
+}
+```
+
+### Получение детальной информации об игре GET /games/game-details/{game_id}
+
+**Вопросы**
+- Как понять какая игра для отображения кнопок? - выбрать типы
+- Как понять это игра или турнир?
+
+Тело ответа
+```json
+{
+  "game_id": 0,
+  "type": "ПОНЯТЬ КАКАЯ ИГРА ДЛЯ ПРАВИЛЬНОГО ОТОБРАЖЕНИЯ КНОПОК",
+  "host": {
+    "id": 0,
+    "first_name": "Test",
+    "last_name": "Test",
+    "avatar_url": "url",
+    "level": "Pro"
+  },
+  "message": "Hey there!",
+  "location": {
+    "longitude": 0.1,
+    "latitude": 0.1,
+    "cort_name": "Karon",
+    "name": "Russia, Moscow"
+  },
+  "date": {
+    "date": "2025-07-01",
+    "start_time": "14:30",
+    "end_time": "14:30"
+  },
+  "level": 0,
+  "gender": 0,
+  "payment_type": 0,
+  "payment_value": "1234?",
+  "price_per_person": "5$",
+  "players": [
+    {
+      "id": 0,
+      "first_name": "Test",
+      "last_name": "Test",
+      "is_free": false,
+      "level": "Pro"
+    }
+  ]
+}
+```
+
+### Присоединение к игре PUT /games/join-game/{game_id}
+
+### Присоединение к турниру /games/join-tourney/{tourney_id}
 
 
+### Вариант объединить получение детальной информации об игре или о турнире
 
-
-
+```json
+{
+  "game_id": 0,
+  "type": "ПОНЯТЬ КАКАЯ ИГРА ДЛЯ ПРАВИЛЬНОГО ОТОБРАЖЕНИЯ КНОПОК",
+  "is_tourney": false,
+  "host": {
+    "id": 0,
+    "first_name": "Test",
+    "last_name": "Test",
+    "avatar_url": "url",
+    "level": "Pro"
+  },
+  "message": "Hey there!",
+  "location": {
+    "longitude": 0.1,
+    "latitude": 0.1,
+    "cort_name": "Karon",
+    "name": "Russia, Moscow"
+  },
+  "date": {
+    "date": "2025-07-01",
+    "start_time": "14:30",
+    "end_time": "14:30"
+  },
+  "level": 0,
+  "gender": 0,
+  "payment_type": 0,
+  "payment_value": "1234?",
+  "price_per_person": "5$",
+  "teams": [
+    {
+      "team_id": 0,
+      "players": [
+        {
+          "id": 0,
+          "first_name": "Test",
+          "last_name": "Test",
+          "is_free": false,
+          "level": "Pro"
+        }
+      ]
+    }
+  ]
+}
+```
