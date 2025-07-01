@@ -171,7 +171,7 @@ O_AUTH_TOKEN: kasdkapodkap0-31931
 }
 ```
 
-### Получение информации о пользователе Get /users/id
+### Получение информации о пользователе Get /users/{id}
 
 Тело ответа
 ```json
@@ -197,6 +197,8 @@ O_AUTH_TOKEN: kasdkapodkap0-31931
   }
 }
 ```
+
+### Отметить пользователя в избранное PUT /users/add-favorite/{id}
 
 ## Игры
 
