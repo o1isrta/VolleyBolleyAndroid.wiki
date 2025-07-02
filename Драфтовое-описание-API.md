@@ -4,18 +4,22 @@
 
 Для всех запросов
 Header
+
 ```http
 APP_TOKEN: TEST_TOKEN
 ```
 
 Для всех запросов кроме авторизации и справочника дополнительный
 Header
+
 ```http
 Authorization: Bearer access_token
 ```
+
 //jvt
 
 ## Справочники
+
 ### Получение справочника стран с городами GET /countries
 
 // можно создать отдельный эндпоинт для id по стране /countries/{country_id}
@@ -106,11 +110,14 @@ Authorization: Bearer access_token
 }
 ````
 
+| Поле         | Тип    | Описание                            |
+| ------------ | ------ | ----------------------------------- |
+| accessToken  | String | Access-токен для авторизации        |
+| refreshToken | String | Refresh-токен для обновления сессии |
+| user         | User   | Объект с информацией о пользователе |
+
 | Поле          | Тип     | Описание                                                                                                     |
 |---------------|---------|--------------------------------------------------------------------------------------------------------------|
-| access_token  | String  |                                                                                                              |
-| refresh_token | String  |                                                                                                              |
-| user          |         | Сущность, описывающая пользователя                                                                           |
 | user_id       | Int     | Идентификатор пользователя                                                                                   |
 | is_registered | Boolean | Признак, показывающий был ли до этого зарегестрирован пользователь. Если false - вести на экран регистрации. |
 | avatar        | String? | Url изображения пользователя                                                                                 |
@@ -121,7 +128,6 @@ Authorization: Bearer access_token
 | level_id      | Int?    | Идентификатор уровня из справочника                                                                          |
 | country_id    | Int?    | Идентификатор страны из справочника                                                                          |
 | city_id       | Int?    | Идентификатор города из справочника                                                                          |
-
 
 Тело ответа
 
@@ -146,6 +152,17 @@ Authorization: Bearer access_token
 
 ### Регистрация или обновление данных о пользователе PATCH /users/me
 
+| Поле          | Тип    | Описание                                 |
+|---------------|--------|------------------------------------------|
+| avatar        | String | Аватар пользователя в виде base64-строки |
+| first_name    | String | Имя пользователя                         |
+| last_name     | String | Фамилия пользователя                     |
+| gender_id     | Int    | Идентификатор гендера                    |
+| date_of_birth | String | Дата рождения                            |
+| level_id      | Int    | Идентификатор уровня пользователя        |
+| country_id    | Int    | Идентификатор страны                     |
+| city_id       | Int    | Идентификатор города                     |
+
 Тело запроса
 
 ```json
@@ -153,15 +170,36 @@ Authorization: Bearer access_token
   "avatar": "base_64_img",
   "first_name": "Adam",
   "last_name": "Test",
-  "gender": 0,
+  "gender_id": 0,
   "date_of_birth": "1970-02-20",
-  "level": 0,
+  "level_id": 0,
   "country_id": 1,
   "city_id": 1
 }
 ```
 
+| Поле         | Тип    | Описание                            |
+| ------------ | ------ | ----------------------------------- |
+| accessToken  | String | Access-токен для авторизации        |
+| refreshToken | String | Refresh-токен для обновления сессии |
+| user         | User   | Объект с информацией о пользователе |
+
+| Поле          | Тип     | Описание                                                                                                     |
+|---------------|---------|--------------------------------------------------------------------------------------------------------------|
+| user_id       | Int     | Идентификатор пользователя                                                                                   |
+| is_registered | Boolean | Признак, показывающий был ли до этого зарегестрирован пользователь. Если false - вести на экран регистрации. |
+| avatar        | String? | Url изображения пользователя                                                                                 |
+| first_name    | String? | Имя пользователя                                                                                             |
+| last_name     | String? | Фамилия пользователя                                                                                         |
+| gender_id     | Int?    | Идентификатор гендера из справочника                                                                         |
+| date_of_birth | String? | Дата рождения пользователя УТОЧНИТЬ ФОРМАТ                                                                   |
+| level_id      | Int?    | Идентификатор уровня из справочника                                                                          |
+| country_id    | Int?    | Идентификатор страны из справочника                                                                          |
+| city_id       | Int?    | Идентификатор города из справочника                                                                          |
+
+
 Тело ответа
+
 ```json
 {
   "access_token": "asdaskldmacmz",
@@ -184,6 +222,7 @@ Authorization: Bearer access_token
 ### Удаление пользователя DELETE /users/me
 
 ## Профиль
+
 ### Получение пользователя по id GET /users/me
 
 Тело ответа
@@ -206,6 +245,7 @@ Authorization: Bearer access_token
 ### Обновление платежных данных PUT /user/payments-method
 
 Тело запроса
+
 ```json
 {
   "payment_type": 0,
@@ -214,9 +254,11 @@ Authorization: Bearer access_token
 ```
 
 ## Пользователи
+
 ### Получение всех пользователей Get /users
 
 Тело ответа
+
 ```json
 [
   {
@@ -235,6 +277,7 @@ Authorization: Bearer access_token
 Фильтры можно сделать по ФИО, уровеню, местоположению
 
 Тело ответа
+
 ```json
 [
   {
@@ -252,6 +295,7 @@ Authorization: Bearer access_token
 ### Получение избранных игроков GET /users/favorites
 
 Тело ответа
+
 ```json
 [
   {
@@ -264,9 +308,11 @@ Authorization: Bearer access_token
   }
 ]
 ```
+
 ### Поиск по избранным GET /users/favorites?search_query=user_name
 
 Тело ответа
+
 ```json
 [
   {
@@ -338,13 +384,14 @@ Authorization: Bearer access_token
 
 ### Отметить пользователя в избранное PUT /users/add-favorite/{id}
 
-# Остановились тут 
+# Остановились тут
 
 ## Игры
 
 ### Получение списка кортов для создания игры GET /cort-list?search_query=cort_name
 
 Тело ответа
+
 ```json
 {
   "id": 0,
@@ -404,7 +451,7 @@ Authorization: Bearer access_token
   "price_per_person": "5",
   "payment_type": 0,
   "payment_value": "1234?",
-  "players" : [
+  "players": [
     {
       "player_id": 0
     }
@@ -415,6 +462,7 @@ Authorization: Bearer access_token
 ### Отправка приглашений PUT /invite-players
 
 Тело запроса
+
 ````json
 {
   "players": [
@@ -428,6 +476,7 @@ Authorization: Bearer access_token
 ### Создание турнира PUT /tourneys/create-new-tourney
 
 Тело запроса
+
 ```json
 {
   "message": "Hey everyone! Looking forward to seeing you at the tournament. Water and snacks will be provided by the organizers.",
@@ -449,7 +498,7 @@ Authorization: Bearer access_token
   "price_per_person": "5",
   "payment_type": 0,
   "payment_value": "1234?",
-  "players" : [
+  "players": [
     {
       "player_id": 0
     }
@@ -460,6 +509,7 @@ Authorization: Bearer access_token
 ### Получение предстоящих игр, созданных пользователем GET /games/my-games
 
 Тело ответа
+
 ```json
 {
   "games": [
@@ -492,6 +542,7 @@ Authorization: Bearer access_token
 ### Получение всех прошедших игр GET /games/archive
 
 Тело ответа
+
 ```json
 {
   "games": [
@@ -524,6 +575,7 @@ Authorization: Bearer access_token
 ### Получение приглашений на игры, GET /games/invites
 
 Тело ответа
+
 ```json
 {
   "games": [
@@ -556,6 +608,7 @@ Authorization: Bearer access_token
 ### Получение предстоящих игр GET /games/upcoming
 
 Тело ответа
+
 ```json
 {
   "games": [
@@ -588,10 +641,12 @@ Authorization: Bearer access_token
 ### Получение детальной информации об игре GET /games/game-details/{game_id}
 
 **Вопросы**
+
 - Как понять какая игра для отображения кнопок? - выбрать типы
 - Как понять это игра или турнир?
 
 Тело ответа
+
 ```json
 {
   "game_id": 0,
