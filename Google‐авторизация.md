@@ -24,6 +24,7 @@ plugins {
 ![image](https://github.com/user-attachments/assets/04840859-d62c-4102-bec3-5851e0c371ed)
 
 3. Добавить SHA-1 ключ от приложения 
+
 (можно получить с помощью команды в терминале студии _./gradlew signingReport_).
 
 ![image](https://github.com/user-attachments/assets/c32ff35d-96d5-453b-a625-a9273748b77d)
@@ -32,6 +33,7 @@ plugins {
 4. Активировать Google Sign-In в разделе Authentication → Sign-in method.
 
 ![image](https://github.com/user-attachments/assets/8e0696d5-fdb7-4640-8e95-f5618bfcd49c)
+
 5. Скачать google-services.json и добавить его в папку app/.
 
 ![2025-06-30_20-24-03](https://github.com/user-attachments/assets/bf0d5633-5d18-4925-9780-303b38d7a2b9)
