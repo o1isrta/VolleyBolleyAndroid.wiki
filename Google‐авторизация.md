@@ -23,7 +23,7 @@ plugins {
 
 ![image](https://github.com/user-attachments/assets/04840859-d62c-4102-bec3-5851e0c371ed)
 
-3. Добавить SHA-1 ключ от твоего приложения 
+3. Добавить SHA-1 ключ от приложения 
 (можно получить с помощью команды в терминале студии _./gradlew signingReport_).
 
 ![image](https://github.com/user-attachments/assets/c32ff35d-96d5-453b-a625-a9273748b77d)
