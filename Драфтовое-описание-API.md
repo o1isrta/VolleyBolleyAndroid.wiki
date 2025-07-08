@@ -54,6 +54,8 @@ Authorization: Bearer access_token
 
 ### Получение справочника gender и level GET /genders-and-levels
 
+Предложение и вопрос: хранить на беке цвет иконки уровня
+
 | Поле        | Тип    | Описание                        |
 |-------------|--------|---------------------------------|
 | genders     | Array  | Список возможных гендеров       |
@@ -81,6 +83,23 @@ Authorization: Bearer access_token
   ]
 }
 ````
+### Получение валют GET /currency
+
+```json
+{
+  "currency_id": 0,
+  "currency_name": "$"
+}
+```
+
+### Получение способов оплаты GET /payment-types
+
+```json
+{
+  "payment_id": 0,
+  "payment_name": "cash"
+}
+```
 
 ### Получение FAQ GET /faq
 
@@ -276,6 +295,8 @@ Authorization: Bearer access_token
 
 Фильтры можно сделать по ФИО, уровеню, местоположению
 
+**В начале списка должны идти избранные пользователи**
+
 Тело ответа
 
 ```json
@@ -293,23 +314,6 @@ Authorization: Bearer access_token
 ```
 
 ### Получение избранных игроков GET /users/favorites
-
-Тело ответа
-
-```json
-[
-  {
-    "user_id": 0,
-    "first_name": "Test",
-    "last_name": "Test",
-    "avatar_url": "url",
-    "is_favorite": false,
-    "level": "Pro"
-  }
-]
-```
-
-### Поиск по избранным GET /users/favorites?search_query=user_name
 
 Тело ответа
 
@@ -384,28 +388,35 @@ Authorization: Bearer access_token
 
 ### Отметить пользователя в избранное PUT /users/add-favorite/{id}
 
-# Остановились тут
-
 ## Игры
 
-### Получение списка кортов для создания игры GET /cort-list?search_query=cort_name
+### Получение списка кортов для создания игры GET /courts?search_query=court_name
 
 Тело ответа
 
+Вопрос: Какие типы контактов могут быть? Какие оптимальны? Как правильнее положить данные с архитектурной точки зрения, список контаков или список сущностей (телефон, почта и прочее)? Какая информации тут должна быть с точки зрения заказчика?
+
 ```json
 {
-  "id": 0,
+  "court_id": 0,
   "price_description": "20$/60min\n25$/120min",
   "description": "some",
   "contacts_list": [
     {
+      "contact_type": "PHONE",
       "contact": "+799999999999"
     },
     {
-      "contact": "@somebody"
+      "contact_type": "PHONE",
+      "contact": "+799999999999"
     },
     {
-      "contact": "+799999999998"
+      "contact_type": "MAIL",
+      "contact": "sddsds@gmail.com"
+    },
+    {
+      "contact_type": "WHATSAPP",
+      "contact": "+799999999999"
     }
   ],
   "photo_url": "url",
@@ -420,46 +431,51 @@ Authorization: Bearer access_token
   "location": {
     "longitude": 0.1,
     "latitude": 0.1,
-    "cort_name": "Karon",
-    "name": "Russia, Moscow"
+    "court_name": "Karon",
+    "location_name": "Russia, Moscow"
   }
 }
 ```
 
-### Создание новой игры PUT /games/create-new-game
+### Создание новой игры POST /games
+
+Вопрос: Дата и время ждем от бека формат
 
 Тело запроса
 
 ```json
 {
+  "court_id": 0,
   "message": "Hi! Just old friends meet at the court, beer afterwards, no entry fee, come see us :)",
-  "location": {
-    "longitude": 0.1,
-    "latitude": 0.1,
-    "cort_name": "Karon",
-    "name": "Russia, Moscow"
-  },
-  "date": {
-    "date": "2025-07-01",
-    "start_time": "14:30",
-    "end_time": "14:30"
-  },
-  "gender": 0,
-  "level": 0,
+  "start_time": "2025-07-01 14:30",
+  "end_time": "2025-07-01 14:30",
+  "gender_id": 0,
+  "level_id": 0,
   "is_private": "false",
   "maximum_players": 5,
   "price_per_person": "5",
-  "payment_type": 0,
-  "payment_value": "1234?",
+  "currency_id": 0,
+  "payment_id": 0,
+  "payment_account": "1234?",
   "players": [
     {
-      "player_id": 0
+      "user_id": 0
     }
   ]
 }
 ```
 
-### Отправка приглашений PUT /invite-players
+Тело ответа
+
+```json
+{
+  "game_id": 0
+}
+```
+
+### Отправка приглашений к уже созданной игре POST /games/{game_id}/invite-players
+
+Вопрос: в какой момент мы приглашаем игроков на экране Invite players или в момент нажатия на кнопку Save после создания игры?
 
 Тело запроса
 
@@ -467,11 +483,13 @@ Authorization: Bearer access_token
 {
   "players": [
     {
-      "player_id": 0
+      "user_id": 0
     }
   ]
 }
 ````
+
+# Остановились тут 
 
 ### Создание турнира PUT /tourneys/create-new-tourney
 
