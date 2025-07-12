@@ -121,7 +121,8 @@ FirebaseMessaging.getInstance().token.addOnCompleteListener { task ->
         Log.d("FCM Token", token)
         // можно отправить токен на свой сервер
     }
-}```
+}
+```
 
 ## 6. Отправка уведомлений ##
 
