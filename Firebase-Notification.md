@@ -72,10 +72,21 @@ if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
 ```kotlin
 class MyFirebaseMessagingService : FirebaseMessagingService() {
 
+    //Получение токена с сервера на клиенте (Android)
+
+    public override fun onNewToken(token: String?) {
+    super.onNewToken(token)
+       // Отправьте токен на свой сервер
+       sendTokenToServer(token)
+    }
+
+    private fun sendTokenToServer(token: String?) {
+        // Используйте Retrofit/OkHttp или другой способ отправки POST-запроса на сервер
+    }
+
     override fun onMessageReceived(remoteMessage: RemoteMessage) {
         val title = remoteMessage.notification?.title ?: "FCM"
         val message = remoteMessage.notification?.body ?: ""
-
         showNotification(title, message)
     }
 
