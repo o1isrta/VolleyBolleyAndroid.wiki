@@ -457,10 +457,8 @@ Authorization: Bearer access_token
   "currency_id": 0,
   "payment_id": 0,
   "payment_account": "1234?",
-  "players": [
-    {
-      "user_id": 0
-    }
+  "player_id": [
+    0, 1
   ]
 }
 ```
@@ -469,7 +467,23 @@ Authorization: Bearer access_token
 
 ```json
 {
-  "game_id": 0
+  "game_id": 0,
+  "court_id": 0,
+  "message": "Hi! Just old friends meet at the court, beer afterwards, no entry fee, come see us :)",
+  "start_time": "2025-07-01 14:30",
+  "end_time": "2025-07-01 14:30",
+  "gender_id": 0,
+  "level_id": 0,
+  "is_private": "false",
+  "maximum_players": 5,
+  "price_per_person": "5",
+  "currency_id": 0,
+  "payment_id": 0,
+  "payment_account": "1234?",
+  "player_id": [
+    0,
+    1
+  ]
 }
 ```
 
@@ -489,36 +503,177 @@ Authorization: Bearer access_token
 }
 ````
 
-# Остановились тут 
+# Остановились тут
 
-### Создание турнира PUT /tourneys/create-new-tourney
+### Создание турнира POST /tournaments
 
 Тело запроса
 
 ```json
 {
+  "court_id": 0,
   "message": "Hey everyone! Looking forward to seeing you at the tournament. Water and snacks will be provided by the organizers.",
-  "location": {
-    "longitude": 0.1,
-    "latitude": 0.1,
-    "cort_name": "Karon",
-    "name": "Russia, Moscow"
-  },
-  "date": {
-    "date": "2025-07-01",
-    "start_time": "14:30",
-    "end_time": "14:30"
-  },
-  "type || is_individual": 0,
+  "start_time": "2025-07-01 14:30",
+  "end_time": "2025-07-01 14:30",
+  "tournament_type": 0,
   "require_gender": 0,
   "require_level": 0,
   "maximum_players": 5,
   "price_per_person": "5",
-  "payment_type": 0,
-  "payment_value": "1234?",
+  "currency_id": 0,
+  "payment_id": 0,
+  "payment_account": "1234?",
+  "teams": [
+    {
+      "player_id": [
+        0,
+        1
+      ]
+    }
+  ]
+}
+```
+
+Тело ответа
+```json
+{
+  "tournament_id": 0,
+  "court_id": 0,
+  "message": "Hey everyone! Looking forward to seeing you at the tournament. Water and snacks will be provided by the organizers.",
+  "start_time": "2025-07-01 14:30",
+  "end_time": "2025-07-01 14:30",
+  "tournament_type": 0,
+  "require_gender": 0,
+  "require_level": 0,
+  "maximum_players": 5,
+  "price_per_person": "5",
+  "currency_id": 0,
+  "payment_id": 0,
+  "payment_account": "1234?",
+  "teams": [
+    {
+      "player_id": [
+        0,
+        1
+      ]
+    }
+  ]
+}
+```
+### Получение homescreen GET /games/preview
+
+Тело ответа
+
+```json
+{
+  "upcoming_game": {
+    "game_id": 0,
+    "start_time": "14:30 10.03.2025"
+  },
+  "invites": 2
+}
+```
+
+### Получение детальной информации об игре GET /games/{game_id}
+
+**Вопросы**
+
+- Как понять какая игра для отображения кнопок? - выбрать типы
+- Как понять это игра или турнир?
+- Можем ли просматривать профиль игрока?
+
+Написать варианты для type
+
+Тело ответа
+
+```json
+{
+  "game_id": 0,
+  "game_type": "MY GAMES",
+  "host": {
+    "id": 0,
+    "first_name": "Test",
+    "last_name": "Test",
+    "avatar_url": "url",
+    "level_id": 0
+  },
+  "message": "Hey there!",
+  "location": {
+    "court_name": "Karon",
+    "name": "Russia, Moscow",
+    "court_url": "asdfgh"
+  },
+  "start_time": "2025-07-01 14:30",
+  "end_time": "2025-07-01 14:30",
+  "level_id": 0,
+  "gender_id": 0,
+  "price_per_person": "5",
+  "currency_id": 0,
+  "payment_id": 0,
+  "payment_account": "1234?",
+  "maximum_players": 4,
   "players": [
     {
-      "player_id": 0
+      "player_id": 0,
+      "first_name": "Test",
+      "last_name": "Test",
+      "level_id": 0
+    }
+  ]
+}
+```
+
+### Получение детальной информации об игре GET /tournaments/{tournament_id}
+
+**Уточнить по экрану просмотра турнира**
+
+Тело ответа
+
+```json
+{
+  "tournament_id": 0,
+  "tournament_type": 0,
+  "host": {
+    "id": 0,
+    "first_name": "Test",
+    "last_name": "Test",
+    "avatar_url": "url",
+    "level_id": 0
+  },
+  "message": "Hey there!",
+  "location": {
+    "court_name": "Karon",
+    "name": "Russia, Moscow",
+    "court_url": "asdfgh"
+  },
+  "start_time": "2025-07-01 14:30",
+  "end_time": "2025-07-01 14:30",
+  "level_id": 0,
+  "gender_id": 0,
+  "price_per_person": "5",
+  "currency_id": 0,
+  "payment_id": 0,
+  "payment_account": "1234?",
+  "maximum_players": 4,
+  "maximum_teams": 4,
+  "players": [
+    {
+      "player_id": 0,
+      "first_name": "Test",
+      "last_name": "Test",
+      "level_id": 0
+    }
+  ],
+  "teams": [
+    {
+      "player_id": [
+        {
+          "player_id": 0,
+          "first_name": "Test",
+          "last_name": "Test",
+          "level_id": 0
+        }
+      ]
     }
   ]
 }
@@ -534,28 +689,46 @@ Authorization: Bearer access_token
     {
       "game_id": 0,
       "host": {
-        "id": 0,
+        "user_id": 0,
         "first_name": "Test",
         "last_name": "Test",
         "avatar_url": "url",
-        "level": "Pro"
+        "level_id": 0
+      },
+      "location": {
+        "court_name": "Karon",
+        "name": "Russia, Moscow",
+        "court_url": "asdfgh"
       },
       "message": "Hey there!",
-      "location": {
-        "longitude": 0.1,
-        "latitude": 0.1,
-        "cort_name": "Karon",
-        "name": "Russia, Moscow"
+      "start_time": "2025-07-01 14:30",
+      "end_time": "2025-07-01 14:30"
+    }
+  ],
+  "tournaments": [
+    {
+      "tournament_id": 0,
+      "host": {
+        "user_id": 0,
+        "first_name": "Test",
+        "last_name": "Test",
+        "avatar_url": "url",
+        "level_id": 0
       },
-      "date": {
-        "date": "2025-07-01",
-        "start_time": "14:30",
-        "end_time": "14:30"
-      }
+      "location": {
+        "court_name": "Karon",
+        "name": "Russia, Moscow",
+        "court_url": "asdfgh"
+      },
+      "message": "Hey there!",
+      "start_time": "2025-07-01 14:30",
+      "end_time": "2025-07-01 14:30"
     }
   ]
 }
 ```
+
+# Остановились тут
 
 ### Получение всех прошедших игр GET /games/archive
 
@@ -656,54 +829,7 @@ Authorization: Bearer access_token
 }
 ```
 
-### Получение детальной информации об игре GET /games/game-details/{game_id}
 
-**Вопросы**
-
-- Как понять какая игра для отображения кнопок? - выбрать типы
-- Как понять это игра или турнир?
-
-Тело ответа
-
-```json
-{
-  "game_id": 0,
-  "type": "ПОНЯТЬ КАКАЯ ИГРА ДЛЯ ПРАВИЛЬНОГО ОТОБРАЖЕНИЯ КНОПОК",
-  "host": {
-    "id": 0,
-    "first_name": "Test",
-    "last_name": "Test",
-    "avatar_url": "url",
-    "level": "Pro"
-  },
-  "message": "Hey there!",
-  "location": {
-    "longitude": 0.1,
-    "latitude": 0.1,
-    "cort_name": "Karon",
-    "name": "Russia, Moscow"
-  },
-  "date": {
-    "date": "2025-07-01",
-    "start_time": "14:30",
-    "end_time": "14:30"
-  },
-  "level": 0,
-  "gender": 0,
-  "payment_type": 0,
-  "payment_value": "1234?",
-  "price_per_person": "5$",
-  "players": [
-    {
-      "id": 0,
-      "first_name": "Test",
-      "last_name": "Test",
-      "is_free": false,
-      "level": "Pro"
-    }
-  ]
-}
-```
 
 ### Присоединение к игре PUT /games/join-game/{game_id}
 
