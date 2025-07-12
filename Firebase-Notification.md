@@ -75,7 +75,7 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
     //Получение токена с сервера на клиенте (Android)
 
     public override fun onNewToken(token: String?) {
-    super.onNewToken(token)
+       super.onNewToken(token)
        // Отправьте токен на свой сервер
        sendTokenToServer(token)
     }
