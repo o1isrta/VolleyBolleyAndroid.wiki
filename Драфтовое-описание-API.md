@@ -16,8 +16,6 @@ Header
 Authorization: Bearer access_token
 ```
 
-//jvt
-
 ## Справочники
 
 ### Получение справочника стран с городами GET /countries
@@ -54,13 +52,19 @@ Authorization: Bearer access_token
 
 ### Получение справочника gender и level GET /genders-and-levels
 
+Переименовать везде gender_id и level_id на type
+
+0 - male
+1 - female
+2 - mix
+
 | Поле        | Тип    | Описание                        |
 |-------------|--------|---------------------------------|
 | genders     | Array  | Список возможных гендеров       |
-| gender_id   | Int    | Идентификатор гендера           |
+| gender_type | Int    | Идентификатор гендера           |
 | gender_name | String | Название гендера                |
 | levels      | Array  | Список возможных уровней игрока |
-| level_id    | Int    | Идентификатор уровня            |
+| level_type  | Int    | Идентификатор уровня            |
 | level_name  | String | Название уровня                 |
 
 Тело ответа
@@ -86,7 +90,7 @@ Authorization: Bearer access_token
 
 | Поле          | Тип    | Описание                 |
 |---------------|--------|--------------------------|
-| currency_id   | Int    | Идентификатор валюты     |
+| currency_type | Int    | Идентификатор валюты     |
 | currency_name | String | Значение (символ) валюты |
 
 Тело ответа
@@ -102,7 +106,7 @@ Authorization: Bearer access_token
 
 | Поле         | Тип    | Описание                                                          |
 |--------------|--------|-------------------------------------------------------------------|
-| payment_id   | Int    | Идентификатор способа оплаты: 0 - cash, 1 - Revolut, 2 - ThaiBank |
+| payment_type | Int    | Идентификатор способа оплаты: 0 - cash, 1 - Revolut, 2 - ThaiBank |
 | payment_name | String | Имя способа оплаты                                                |
 
 Тело ответа
@@ -670,7 +674,7 @@ Save после создания игры?
 | message          | String       | Сообщение или описание турнира     |
 | start_time       | String       | Время начала                       |
 | end_time         | String       | Время окончания                    |
-| tournament_type  | Int          | Тип турнира                        |
+| is_individual  | Int          | Тип турнира                        |
 | require_gender   | Int          | Требуемый гендер участников        |
 | require_level    | Int          | Требуемый уровень участников       |
 | maximum_players  | Int          | Максимальное количество участников |
@@ -689,7 +693,7 @@ Save после создания игры?
   "message": "Hey everyone! Looking forward to seeing you at the tournament. Water and snacks will be provided by the organizers.",
   "start_time": "2025-07-01 14:30",
   "end_time": "2025-07-01 14:30",
-  "tournament_type": 0,
+  "is_individual": 0,
   "require_gender": 0,
   "require_level": 0,
   "maximum_players": 5,
@@ -716,7 +720,7 @@ Save после создания игры?
 | message          | String       | Сообщение или описание турнира     |
 | start_time       | String       | Время начала                       |
 | end_time         | String       | Время окончания                    |
-| tournament_type  | Int          | Тип турнира                        |
+| is_individual  | Boolean      | Тип турнира                        |
 | require_gender   | Int          | Требуемый гендер участников        |
 | require_level    | Int          | Требуемый уровень участников       |
 | maximum_players  | Int          | Максимальное количество участников |
@@ -736,7 +740,7 @@ Save после создания игры?
   "message": "Hey everyone! Looking forward to seeing you at the tournament. Water and snacks will be provided by the organizers.",
   "start_time": "2025-07-01 14:30",
   "end_time": "2025-07-01 14:30",
-  "tournament_type": 0,
+  "is_individual": false,
   "require_gender": 0,
   "require_level": 0,
   "maximum_players": 5,
@@ -747,6 +751,7 @@ Save после создания игры?
   "payment_account": "1234?",
   "teams": [
     {
+      "team_id": 0,
       "player_id": [
         0,
         1
@@ -865,7 +870,7 @@ Save после создания игры?
 }
 ```
 
-### Получение детальной информации об игре GET /tournaments/{tournament_id}
+### Получение детальной информации о турнире GET /tournaments/{tournament_id}
 
 **Уточнить по экрану просмотра турнира**
 
@@ -874,7 +879,7 @@ Save после создания игры?
 ```json
 {
   "tournament_id": 0,
-  "tournament_type": 0,
+  "is_individual": true,
   "host": {
     "id": 0,
     "first_name": "Test",
@@ -908,6 +913,7 @@ Save после создания игры?
   ],
   "teams": [
     {
+      "team_id": 0,
       "player_id": [
         {
           "player_id": 0,
@@ -1009,6 +1015,15 @@ Save после создания игры?
 
 # Остановились тут
 
+Вопросы:
+Могут ли приглашать участников другие участники (не хост)? Есть ли разница по приглашениям в
+публичную игру и в приватную?
+Может ли присоединиться игрок другого уровня к игре?
+Может ли хост создать игру с несколькими уровнями?
+
+Доработки:
+Ресерч по deeplinks - генерация **рекомендательно желательно** должна происходить на беке
+
 ### Получение всех прошедших игр GET /games/archive
 
 Тело ответа
@@ -1019,30 +1034,46 @@ Save после создания игры?
     {
       "game_id": 0,
       "host": {
-        "id": 0,
+        "user_id": 0,
         "first_name": "Test",
         "last_name": "Test",
         "avatar_url": "url",
-        "level": "Pro"
+        "level_id": 0
+      },
+      "location": {
+        "court_name": "Karon",
+        "name": "Russia, Moscow",
+        "court_url": "asdfgh"
       },
       "message": "Hey there!",
-      "location": {
-        "longitude": 0.1,
-        "latitude": 0.1,
-        "cort_name": "Karon",
-        "name": "Russia, Moscow"
+      "start_time": "2025-07-01 14:30",
+      "end_time": "2025-07-01 14:30"
+    }
+  ],
+  "tournaments": [
+    {
+      "tournament_id": 0,
+      "host": {
+        "user_id": 0,
+        "first_name": "Test",
+        "last_name": "Test",
+        "avatar_url": "url",
+        "level_id": 0
       },
-      "date": {
-        "date": "2025-07-01",
-        "start_time": "14:30",
-        "end_time": "14:30"
-      }
+      "location": {
+        "court_name": "Karon",
+        "name": "Russia, Moscow",
+        "court_url": "asdfgh"
+      },
+      "message": "Hey there!",
+      "start_time": "2025-07-01 14:30",
+      "end_time": "2025-07-01 14:30"
     }
   ]
 }
 ```
 
-### Получение приглашений на игры, GET /games/invites
+### Получение игр, на которые пригласили игрока, GET /games/invites
 
 Тело ответа
 
@@ -1052,24 +1083,40 @@ Save после создания игры?
     {
       "game_id": 0,
       "host": {
-        "id": 0,
+        "user_id": 0,
         "first_name": "Test",
         "last_name": "Test",
         "avatar_url": "url",
-        "level": "Pro"
+        "level_id": 0
+      },
+      "location": {
+        "court_name": "Karon",
+        "name": "Russia, Moscow",
+        "court_url": "asdfgh"
       },
       "message": "Hey there!",
-      "location": {
-        "longitude": 0.1,
-        "latitude": 0.1,
-        "cort_name": "Karon",
-        "name": "Russia, Moscow"
+      "start_time": "2025-07-01 14:30",
+      "end_time": "2025-07-01 14:30"
+    }
+  ],
+  "tournaments": [
+    {
+      "tournament_id": 0,
+      "host": {
+        "user_id": 0,
+        "first_name": "Test",
+        "last_name": "Test",
+        "avatar_url": "url",
+        "level_id": 0
       },
-      "date": {
-        "date": "2025-07-01",
-        "start_time": "14:30",
-        "end_time": "14:30"
-      }
+      "location": {
+        "court_name": "Karon",
+        "name": "Russia, Moscow",
+        "court_url": "asdfgh"
+      },
+      "message": "Hey there!",
+      "start_time": "2025-07-01 14:30",
+      "end_time": "2025-07-01 14:30"
     }
   ]
 }
@@ -1085,77 +1132,105 @@ Save после создания игры?
     {
       "game_id": 0,
       "host": {
-        "id": 0,
+        "user_id": 0,
         "first_name": "Test",
         "last_name": "Test",
         "avatar_url": "url",
-        "level": "Pro"
+        "level_id": 0
+      },
+      "location": {
+        "court_name": "Karon",
+        "name": "Russia, Moscow",
+        "court_url": "asdfgh"
       },
       "message": "Hey there!",
-      "location": {
-        "longitude": 0.1,
-        "latitude": 0.1,
-        "cort_name": "Karon",
-        "name": "Russia, Moscow"
+      "start_time": "2025-07-01 14:30",
+      "end_time": "2025-07-01 14:30"
+    }
+  ],
+  "tournaments": [
+    {
+      "tournament_id": 0,
+      "host": {
+        "user_id": 0,
+        "first_name": "Test",
+        "last_name": "Test",
+        "avatar_url": "url",
+        "level_id": 0
       },
-      "date": {
-        "date": "2025-07-01",
-        "start_time": "14:30",
-        "end_time": "14:30"
-      }
+      "location": {
+        "court_name": "Karon",
+        "name": "Russia, Moscow",
+        "court_url": "asdfgh"
+      },
+      "message": "Hey there!",
+      "start_time": "2025-07-01 14:30",
+      "end_time": "2025-07-01 14:30"
     }
   ]
 }
 ```
 
-### Присоединение к игре PUT /games/join-game/{game_id}
+### Присоединение к игре POST /games/{game_id}/join-game
 
-### Присоединение к турниру /games/join-tourney/{tourney_id}
-
-### Вариант объединить получение детальной информации об игре или о турнире
+Тело ответа
 
 ```json
 {
-  "game_id": 0,
-  "type": "ПОНЯТЬ КАКАЯ ИГРА ДЛЯ ПРАВИЛЬНОГО ОТОБРАЖЕНИЯ КНОПОК",
-  "is_tourney": false,
-  "host": {
-    "id": 0,
-    "first_name": "Test",
-    "last_name": "Test",
-    "avatar_url": "url",
-    "level": "Pro"
-  },
-  "message": "Hey there!",
+  "is_joined": true,
   "location": {
-    "longitude": 0.1,
-    "latitude": 0.1,
-    "cort_name": "Karon",
-    "name": "Russia, Moscow"
+    "court_name": "Karon",
+    "name": "Russia, Moscow",
+    "court_url": "asdfgh"
   },
-  "date": {
-    "date": "2025-07-01",
-    "start_time": "14:30",
-    "end_time": "14:30"
-  },
-  "level": 0,
-  "gender": 0,
+  "start_time": "2025-07-01 14:30",
+  "end_time": "2025-07-01 14:30",
+  "level_type": 0,
+  "gender_type": 0,
   "payment_type": 0,
-  "payment_value": "1234?",
-  "price_per_person": "5$",
-  "teams": [
-    {
-      "team_id": 0,
-      "players": [
-        {
-          "id": 0,
-          "first_name": "Test",
-          "last_name": "Test",
-          "is_free": false,
-          "level": "Pro"
-        }
-      ]
-    }
-  ]
+  "payment_account": "1234?",
+  "currency_type": 0,
+  "price_per_person": "5",
+  "maximum_players": 4,
+  "is_private": false
 }
 ```
+
+### Присоединение к турниру POST /tournaments/{tournament_id}/join-tournament
+Пока пользователь не выбрал команду кнопка Join the Tourney должна быть не активна?
+
+Тело запроса 
+
+```json
+{
+  "is_individual": true,
+  "team_id": 0
+}
+```
+
+Тело ответа
+
+```json
+{
+  "tournament_id": 0,
+  "is_joined": true,
+  "location": {
+    "court_name": "Karon",
+    "name": "Russia, Moscow",
+    "court_url": "asdfgh"
+  },
+  "start_time": "2025-07-01 14:30",
+  "end_time": "2025-07-01 14:30",
+  "level_type": 0,
+  "gender_type": 0,
+  "price_per_person": "5",
+  "currency_type": 0,
+  "payment_type": 0,
+  "payment_account": "1234?",
+  "maximum_players": 4,
+  "maximum_teams": 4,
+  "is_private": false
+}
+```
+
+### Присоединение к игре или турниру через приглашения
