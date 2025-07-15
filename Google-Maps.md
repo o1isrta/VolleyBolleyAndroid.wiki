@@ -26,7 +26,7 @@ ________________________________________________________________________________
 # Возможности определять расстояние от объекта до текущего местоположения
 ## 1. Получение необходимых Runtime permissions для определения локации устройства.
 Для определения локации необходимо получать `ACCESS_COARSE_LOCATION`(приблизительное местоположение) и `ACCESS_FINE_LOCATION`(точное определение локации), которые необходимо указать в Manifest:
-```
+```kotlin
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.awesome.app" >
   ...
@@ -40,11 +40,11 @@ _**Запрос на получение этих разрешений лучше
 ```
 ACCESS_FINE_LOCATION must be requested with ACCESS_COARSE_LOCATION.
 ```
-При парном запросе система покажет специальный опционный диалог:  
+При парном запросе система покажет специальный опциональный диалог:  
 ![image](https://github.com/user-attachments/assets/a0e23294-e546-4ded-a272-ac327638f3c1)
 
 _**Сниппеты для оформления запроса:**_  
-```
+```kotlin
 val locationPermissionRequest = registerForActivityResult(
         ActivityResultContracts.RequestMultiplePermissions()
     ) { permissions ->
@@ -61,7 +61,7 @@ val locationPermissionRequest = registerForActivityResult(
         }
     }
 ```  
-```
+```kotlin
 locationPermissionRequest.launch(
         arrayOf(
             Manifest.permission.ACCESS_FINE_LOCATION,
@@ -72,7 +72,7 @@ locationPermissionRequest.launch(
   
   
 **ВАЖНО** всегда проверять наличие полученных разрешений перед отправкой запроса на разрешения. Например так:
-```
+```kotlin
 if (ContextCompat.checkSelfPermission(
                 context,
                 Manifest.permission.ACCESS_FINE_LOCATION
@@ -91,11 +91,11 @@ if (ContextCompat.checkSelfPermission(
 
 ### 1. Если у нас в проекте уже используются GMS(GoogleMapsServices) и подключен SDK Google Services.
 Нам надо добавить зависимость для возможности использовать `FusedLocationProviderClient`:
-```
+```kotlin
 implementation("com.google.android.gms:play-services-location:version")
 ```
 Таким образом если есть возможность получить Location, то мы её получим:
-```
+```kotlin
 private lateinit var fusedLocationClient: FusedLocationProviderClient
 
 override fun onCreate(savedInstanceState: Bundle?) {
@@ -113,7 +113,7 @@ override fun onCreate(savedInstanceState: Bundle?) {
 Мы можем получить Location стандартным способом через системный `LocationManager` через метод `getLastKnownLocation(provider)` ([смотри тут](https://developer.android.com/reference/android/location/LocationManager#public-methods)).
 ____________________________________________________________________________________________
 ### Util Compose функция для получения и обновления Location (концептуальная версия):
-```
+```kotlin
 import android.Manifest
 import android.annotation.SuppressLint
 import android.content.Context
