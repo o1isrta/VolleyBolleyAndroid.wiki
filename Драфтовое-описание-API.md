@@ -20,8 +20,6 @@ Authorization: Bearer access_token
 
 ### Получение справочника стран с городами GET /countries
 
-// можно создать отдельный эндпоинт для id по стране /countries/{country_id}
-
 | Поле         | Тип    | Описание                    |
 |--------------|--------|-----------------------------|
 | countries    | Array  | Список стран                |
@@ -54,17 +52,26 @@ Authorization: Bearer access_token
 
 Переименовать везде gender_id и level_id на type
 
-0 - male
-1 - female
-2 - mix
+| gender_type | gender_name |
+|-------------|-------------|
+| 0           | Mix         |
+| 1           | Men         |
+| 2           | Women       |
+
+| level_type | level_name |
+|------------|------------|
+| 0          | Light      |
+| 1          | Medium     |
+| 2          | Hard       |
+| 3          | Pro        |
 
 | Поле        | Тип    | Описание                        |
 |-------------|--------|---------------------------------|
 | genders     | Array  | Список возможных гендеров       |
-| gender_type | Int    | Идентификатор гендера           |
+| gender_type | Int    | Тип гендера                     |
 | gender_name | String | Название гендера                |
 | levels      | Array  | Список возможных уровней игрока |
-| level_type  | Int    | Идентификатор уровня            |
+| level_type  | Int    | Тип уровня                      |
 | level_name  | String | Название уровня                 |
 
 Тело ответа
@@ -73,13 +80,13 @@ Authorization: Bearer access_token
 {
   "genders": [
     {
-      "gender_id": 0,
+      "gender_type": 0,
       "gender_name": "male"
     }
   ],
   "levels": [
     {
-      "level_id": 0,
+      "level_type": 0,
       "level_name": "light"
     }
   ]
@@ -90,30 +97,30 @@ Authorization: Bearer access_token
 
 | Поле          | Тип    | Описание                 |
 |---------------|--------|--------------------------|
-| currency_type | Int    | Идентификатор валюты     |
+| currency_type | Int    | Тип валюты               |
 | currency_name | String | Значение (символ) валюты |
 
 Тело ответа
 
 ```json
 {
-  "currency_id": 0,
+  "currency_type": 0,
   "currency_name": "$"
 }
 ```
 
 ### Получение способов оплаты GET /payment-types
 
-| Поле         | Тип    | Описание                                                          |
-|--------------|--------|-------------------------------------------------------------------|
-| payment_type | Int    | Идентификатор способа оплаты: 0 - cash, 1 - Revolut, 2 - ThaiBank |
-| payment_name | String | Имя способа оплаты                                                |
+| Поле         | Тип    | Описание                                                |
+|--------------|--------|---------------------------------------------------------|
+| payment_type | Int    | Тип способа оплаты: 0 - cash, 1 - Revolut, 2 - ThaiBank |
+| payment_name | String | Имя способа оплаты                                      |
 
 Тело ответа
 
 ```json
 {
-  "payment_id": 0,
+  "payment_type": 0,
   "payment_name": "cash"
 }
 ```
@@ -159,9 +166,9 @@ Authorization: Bearer access_token
 | avatar        | String? | Url изображения пользователя                                                                                 |
 | first_name    | String? | Имя пользователя                                                                                             |
 | last_name     | String? | Фамилия пользователя                                                                                         |
-| gender_id     | Int?    | Идентификатор гендера из справочника                                                                         |
+| gender_type   | Int?    | Тип гендера из справочника                                                                                   |
 | date_of_birth | String? | Дата рождения пользователя УТОЧНИТЬ ФОРМАТ                                                                   |
-| level_id      | Int?    | Идентификатор уровня из справочника                                                                          |
+| level_type    | Int?    | Тип уровня из справочника                                                                                    |
 | country_id    | Int?    | Идентификатор страны из справочника                                                                          |
 | city_id       | Int?    | Идентификатор города из справочника                                                                          |
 
@@ -177,9 +184,9 @@ Authorization: Bearer access_token
     "avatar": "url",
     "first_name": "Adam",
     "last_name": "Test",
-    "gender": 0,
+    "gender_type": 0,
     "date_of_birth": "1970-02-20",
-    "level": 0,
+    "level_type": 0,
     "country_id": 1,
     "city_id": 1
   }
@@ -193,9 +200,9 @@ Authorization: Bearer access_token
 | avatar        | String | Аватар пользователя в виде base64-строки |
 | first_name    | String | Имя пользователя                         |
 | last_name     | String | Фамилия пользователя                     |
-| gender_id     | Int    | Идентификатор гендера                    |
+| gender_type   | Int    | Тип гендера                              |
 | date_of_birth | String | Дата рождения                            |
-| level_id      | Int    | Идентификатор уровня пользователя        |
+| level_type    | Int    | Тип уровня пользователя                  |
 | country_id    | Int    | Идентификатор страны                     |
 | city_id       | Int    | Идентификатор города                     |
 
@@ -206,9 +213,9 @@ Authorization: Bearer access_token
   "avatar": "base_64_img",
   "first_name": "Adam",
   "last_name": "Test",
-  "gender_id": 0,
+  "gender_type": 0,
   "date_of_birth": "1970-02-20",
-  "level_id": 0,
+  "level_type": 0,
   "country_id": 1,
   "city_id": 1
 }
@@ -227,9 +234,9 @@ Authorization: Bearer access_token
 | avatar        | String? | Url изображения пользователя                                                                                 |
 | first_name    | String? | Имя пользователя                                                                                             |
 | last_name     | String? | Фамилия пользователя                                                                                         |
-| gender_id     | Int?    | Идентификатор гендера из справочника                                                                         |
+| gender_type   | Int?    | Тип гендера из справочника                                                                                   |
 | date_of_birth | String? | Дата рождения пользователя УТОЧНИТЬ ФОРМАТ                                                                   |
-| level_id      | Int?    | Идентификатор уровня из справочника                                                                          |
+| level_type    | Int?    | Тип уровня из справочника                                                                                    |
 | country_id    | Int?    | Идентификатор страны из справочника                                                                          |
 | city_id       | Int?    | Идентификатор города из справочника                                                                          |
 
@@ -245,9 +252,9 @@ Authorization: Bearer access_token
     "avatar": "url",
     "first_name": "Adam",
     "last_name": "Test",
-    "gender": 0,
+    "gender_type": 0,
     "date_of_birth": "1970-02-20",
-    "level": 0,
+    "level_type": 0,
     "country_id": 1,
     "city_id": 1
   }
@@ -260,18 +267,18 @@ Authorization: Bearer access_token
 
 ### Получение пользователя по id GET /users/me
 
-| Поле            | Тип     | Описание                          |
-|-----------------|---------|-----------------------------------|
-| first_name      | String  | Имя пользователя                  |
-| last_name       | String  | Фамилия пользователя              |
-| gender          | Int     | Пол пользователя                  |
-| payment_id      | Int     | Тип оплаты                        |
-| payment_account | String  | Значение оплаты или реквизиты     |
-| date_of_birth   | String  | Дата рождения пользователя        |
-| level           | Int     | Идентификатор уровня пользователя |
-| country_id      | Int     | Идентификатор страны              |
-| city_id         | Int     | Идентификатор города              |
-| avatar_url      | String? | URL изображения пользователя      |
+| Поле            | Тип     | Описание                      |
+|-----------------|---------|-------------------------------|
+| first_name      | String  | Имя пользователя              |
+| last_name       | String  | Фамилия пользователя          |
+| gender_type     | Int     | Тип пола пользователя         |
+| payment_id      | Int     | Тип оплаты                    |
+| payment_account | String  | Значение оплаты или реквизиты |
+| date_of_birth   | String  | Дата рождения пользователя    |
+| level_type      | Int     | Тип уровня пользователя       |
+| country_id      | Int     | Идентификатор страны          |
+| city_id         | Int     | Идентификатор города          |
+| avatar_url      | String? | URL изображения пользователя  |
 
 Тело ответа
 
@@ -279,11 +286,11 @@ Authorization: Bearer access_token
 {
   "first_name": "Adam",
   "last_name": "Test",
-  "gender": 0,
+  "gender_type": 0,
   "payment_id": 0,
   "payment_account": "1234?",
   "date_of_birth": "1970-02-20",
-  "level": 0,
+  "level_type": 0,
   "country_id": 1,
   "city_id": 1,
   "avatar_url": "url"
@@ -294,14 +301,14 @@ Authorization: Bearer access_token
 
 | Поле            | Тип    | Описание                 |
 |-----------------|--------|--------------------------|
-| payment_id      | Int    | Тип способа оплаты       |
+| payment_type    | Int    | Тип способа оплаты       |
 | payment_account | String | Значение способа опалаты |
 
 Тело запроса
 
 ```json
 {
-  "payment_id": 0,
+  "payment_type": 0,
   "payment_account": "1234?"
 }
 ```
@@ -317,7 +324,7 @@ Authorization: Bearer access_token
 | last_name   | String  | Фамилия пользователя                          |
 | avatar_url  | String  | Url аватара пользователя                      |
 | is_favorite | Boolean | Признак находится ли пользователь в избранном |
-| level       | Int     | Идентификатор уровня                          |
+| level_type  | Int     | Тип уровня                                    |
 
 Тело ответа
 
@@ -329,7 +336,7 @@ Authorization: Bearer access_token
     "last_name": "Test",
     "avatar_url": "url",
     "is_favorite": false,
-    "level": 0
+    "level_type": 0
   }
 ]
 ```
@@ -347,7 +354,7 @@ Authorization: Bearer access_token
 | last_name   | String  | Фамилия пользователя                          |
 | avatar_url  | String  | Url аватара пользователя                      |
 | is_favorite | Boolean | Признак находится ли пользователь в избранном |
-| level       | Int     | Идентификатор уровня                          |
+| level_type  | Int     | Тип уровня                                    |
 
 Тело ответа
 
@@ -359,7 +366,7 @@ Authorization: Bearer access_token
     "last_name": "Test",
     "avatar_url": "url",
     "is_favorite": false,
-    "level": 0
+    "level_type": 0
   }
 ]
 
@@ -376,7 +383,7 @@ Authorization: Bearer access_token
 | last_name   | String  | Фамилия пользователя                          |
 | avatar_url  | String  | Url аватара пользователя                      |
 | is_favorite | Boolean | Признак находится ли пользователь в избранном |
-| level       | Int     | Идентификатор уровня                          |
+| level_type  | Int     | Тип уровня                                    |
 
 ```json
 [
@@ -386,7 +393,7 @@ Authorization: Bearer access_token
     "last_name": "Test",
     "avatar_url": "url",
     "is_favorite": true,
-    "level": 0
+    "level_type": 0
   }
 ]
 ```
@@ -400,7 +407,7 @@ Authorization: Bearer access_token
 | last_name   | String  | Фамилия пользователя                          |
 | avatar_url  | String  | Url аватара пользователя                      |
 | is_favorite | Boolean | Признак находится ли пользователь в избранном |
-| level       | Int     | Идентификатор уровня                          |
+| level_type  | Int     | Тип уровня                                    |
 
 Тело ответа
 
@@ -411,7 +418,7 @@ Authorization: Bearer access_token
   "last_name": "Test",
   "avatar_url": "url",
   "is_favorite": true,
-  "level": 0
+  "level_type": 0
 }
 ```
 
@@ -424,7 +431,7 @@ Authorization: Bearer access_token
 | last_name   | String  | Фамилия пользователя                          |
 | avatar_url  | String  | Url аватара пользователя                      |
 | is_favorite | Boolean | Признак находится ли пользователь в избранном |
-| level       | Int     | Идентификатор уровня                          |
+| level_type  | Int     | Идентификатор уровня                          |
 
 ````json
 {
@@ -433,7 +440,7 @@ Authorization: Bearer access_token
   "last_name": "Test",
   "avatar_url": "url",
   "is_favorite": false,
-  "level": 0
+  "level_type": 0
 }
 ````
 
@@ -447,6 +454,7 @@ Authorization: Bearer access_token
 | last_name       | String  | Фамилия пользователя                                          |
 | avatar_url      | String? | URL аватарки пользователя (может быть null, если не задана)   |
 | is_favorite     | Boolean | Признак, добавлен ли пользователь в избранное                 |
+| level_type      | Boolean | Тип уровня игрока                                             |
 | latest_activity | Array   | Массив последних активностей пользователя (может быть пустым) |
 
 | Поле            | Тип      | Описание                                                                 |
@@ -454,12 +462,12 @@ Authorization: Bearer access_token
 | event_timestamp | String   | Дата и время события в формате ISO 8601 (например, 2025-07-12T14:23:45Z) |
 | location        | Location | Объект с координатами и описанием места проведения активности            |
 
-| Поле        | Тип    | Описание                                             |
-|-------------|--------|------------------------------------------------------|
-| longitude   | Double | Долгота в десятичном формате                         |
-| latitude    | Double | Широта в десятичном формате                          |
-| court\_name | String | Название корта или места, где происходила активность |
-| name        | String | Полное название локации (например, город, страна)    |
+| Поле       | Тип    | Описание                                             |
+|------------|--------|------------------------------------------------------|
+| longitude  | Double | Долгота в десятичном формате                         |
+| latitude   | Double | Широта в десятичном формате                          |
+| court_name | String | Название корта или места, где происходила активность |
+| name       | String | Полное название локации (например, город, страна)    |
 
 Тело ответа
 
@@ -471,7 +479,7 @@ Authorization: Bearer access_token
     "last_name": "Test",
     "avatar_url": "url",
     "is_favorite": false,
-    "level": "Pro",
+    "level_type": 0,
     "latest_activity": [
       {
         "event_timestamp": "2025-07-12T14:23:45Z",
@@ -495,9 +503,14 @@ Authorization: Bearer access_token
 
 Тело ответа
 
-Вопрос: Какие типы контактов могут быть? Какие оптимальны? Как правильнее положить данные с
-архитектурной точки зрения, список контаков или список сущностей (телефон, почта и прочее)? Какая
+Вопрос: Какие типы контактов могут быть? Какие оптимальны? Какая
 информации тут должна быть с точки зрения заказчика?
+
+Ответ: Контакт- в основном номер телефона. Иногда будут инста или тг, сайт. Короче, произвольное
+поле Если речь идет о контактах площадки.
+
+Вопрос к наставникам: Как правильнее положить данные с
+архитектурной точки зрения, список контаков или список сущностей (телефон, почта и прочее)?
 
 | Поле              | Тип            | Описание                                                   |
 |-------------------|----------------|------------------------------------------------------------|
@@ -564,21 +577,19 @@ Authorization: Bearer access_token
 
 ### Создание новой игры POST /games
 
-Вопрос: Дата и время ждем от бека формат
-
-| Поле             | Тип                     | Описание                                                   |
-|------------------|-------------------------|------------------------------------------------------------|
-| court_id         | Int                     | ID корта, на котором будет проходить игра                  |
-| message          | String                  | Сообщение/приглашение к участию                            |
-| start_time       | String                  | Время начала игры (например, `"2025-07-01 14:30"`)         |
-| end_time         | String                  | Время окончания игры                                       |
-| gender_id        | Int                     | Идентификатор предпочтений по полу (например, 0 — неважно) |
-| level_id         | Int                     | Идентификатор уровня (например, 0 — любой уровень)         |
-| is_private       | Boolean (строка в JSON) | Приватная ли игра (`"true"` / `"false"`)                   |
-| maximum_players  | Int                     | Максимальное количество участников                         |
-| price_per_person | String                  | Стоимость участия с человека (в указанной валюте)          |
-| currency_id      | Int                     | Идентификатор валюты                                       |
-| payment_id       | Int                     | Способ оплаты (например, наличный)                         |
+| Поле             | Тип     | Описание                                          |
+|------------------|---------|---------------------------------------------------|
+| court_id         | Int     | ID корта, на котором будет проходить игра         |
+| message          | String  | Сообщение/приглашение к участию                   |
+| start_time       | String  | Время начала игры (`"2025-07-01 14:30"`)          |
+| end_time         | String  | Время окончания игры                              |
+| gender_type      | Int     | Идентификатор предпочтений по полу                |
+| level_type       | Int     | Идентификатор уровня                              |
+| is_private       | Boolean | Приватная ли игра (`"true"` / `"false"`)          |
+| maximum_players  | Int     | Максимальное количество участников                |
+| price_per_person | String  | Стоимость участия с человека (в указанной валюте) |
+| currency_type    | Int     | Тип валюты                                        |
+| payment_type     | Int     | Тип способа оплаты (например, наличный)           |
 
 Тело запроса
 
@@ -588,13 +599,13 @@ Authorization: Bearer access_token
   "message": "Hi! Just old friends meet at the court, beer afterwards, no entry fee, come see us :)",
   "start_time": "2025-07-01 14:30",
   "end_time": "2025-07-01 14:30",
-  "gender_id": 0,
-  "level_id": 0,
+  "gender_type": 0,
+  "level_type": 0,
   "is_private": false,
   "maximum_players": 5,
   "price_per_person": "5",
-  "currency_id": 0,
-  "payment_id": 0,
+  "currency_type": 0,
+  "payment_type": 0,
   "payment_account": "1234?",
   "player_id": [
     0,
@@ -603,22 +614,22 @@ Authorization: Bearer access_token
 }
 ```
 
-| Поле             | Тип        | Описание                                                    |
-|------------------|------------|-------------------------------------------------------------|
-| game_id          | Int        | Уникальный идентификатор игры                               |
-| court_id         | Int        | ID корта, на котором будет проходить игра                   |
-| message          | String     | Сообщение/приглашение к участию                             |
-| start_time       | String     | Время начала игры (например, `"2025-07-01 14:30"`)          |
-| end_time         | String     | Время окончания игры                                        |
-| gender_id        | Int        | Идентификатор предпочтений по полу участников (0 — неважно) |
-| level_id         | Int        | Идентификатор уровня игроков (0 — любой уровень)            |
-| is_private       | Boolean    | Приватная ли игра                                           |
-| maximum_players  | Int        | Максимальное количество участников игры                     |
-| price_per_person | String     | Стоимость участия с человека (в указанной валюте)           |
-| currency_id      | Int        | Идентификатор валюты                                        |
-| payment_id       | Int        | Способ оплаты (например, наличными, переводом и т.д.)       |
-| payment_account  | String     | Реквизиты для перевода или оплаты                           |
-| player_id        | Array<Int> | Список ID игроков, уже присоединившихся к игре              |
+| Поле             | Тип        | Описание                                                   |
+|------------------|------------|------------------------------------------------------------|
+| game_id          | Int        | Уникальный идентификатор игры                              |
+| court_id         | Int        | ID корта, на котором будет проходить игра                  |
+| message          | String     | Сообщение/приглашение к участию                            |
+| start_time       | String     | Время начала игры (например, `"2025-07-01 14:30"`)         |
+| end_time         | String     | Время окончания игры                                       |
+| gender_type      | Int        | Идентификатор предпочтений по полу участников              |
+| level_type       | Int        | Идентификатор уровня игроков                               |
+| is_private       | Boolean    | Приватная ли игра                                          |
+| maximum_players  | Int        | Максимальное количество участников игры                    |
+| price_per_person | String     | Стоимость участия с человека (в указанной валюте)          |
+| currency_type    | Int        | Тип валюты                                                 |
+| payment_type     | Int        | Тип способа оплаты (например, наличными, переводом и т.д.) |
+| payment_account  | String     | Реквизиты для перевода или оплаты                          |
+| player_id        | Array<Int> | Список ID игроков, уже присоединившихся к игре             |
 
 Тело ответа
 
@@ -629,13 +640,13 @@ Authorization: Bearer access_token
   "message": "Hi! Just old friends meet at the court, beer afterwards, no entry fee, come see us :)",
   "start_time": "2025-07-01 14:30",
   "end_time": "2025-07-01 14:30",
-  "gender_id": 0,
-  "level_id": 0,
+  "gender_type": 0,
+  "level_type": 0,
   "is_private": false,
   "maximum_players": 5,
   "price_per_person": "5",
-  "currency_id": 0,
-  "payment_id": 0,
+  "currency_type": 0,
+  "payment_type": 0,
   "payment_account": "1234?",
   "player_id": [
     0,
@@ -668,22 +679,22 @@ Save после создания игры?
 
 ### Создание турнира POST /tournaments
 
-| Поле             | Тип          | Описание                           |
-|------------------|--------------|------------------------------------|
-| court_id         | Int          | Идентификатор корта                |
-| message          | String       | Сообщение или описание турнира     |
-| start_time       | String       | Время начала                       |
-| end_time         | String       | Время окончания                    |
-| is_individual  | Int          | Тип турнира                        |
-| require_gender   | Int          | Требуемый гендер участников        |
-| require_level    | Int          | Требуемый уровень участников       |
-| maximum_players  | Int          | Максимальное количество участников |
-| maximum_teams    | Int          | Максимальное количество команд     |
-| price_per_person | String       | Стоимость участия с человека       |
-| currency_id      | Int          | Идентификатор валюты               |
-| payment_id       | Int          | Идентификатор способа оплаты       |
-| payment_account  | String       | Реквизиты для оплаты               |
-| teams            | Array\<Team> | Список команд                      |
+| Поле                | Тип          | Описание                           |
+|---------------------|--------------|------------------------------------|
+| court_id            | Int          | Идентификатор корта                |
+| message             | String       | Сообщение или описание турнира     |
+| start_time          | String       | Время начала                       |
+| end_time            | String       | Время окончания                    |
+| is_individual       | Int          | Тип турнира                        |
+| require_gender_type | Int          | Требуемый гендер участников        |
+| require_level_type  | Int          | Требуемый уровень участников       |
+| maximum_players     | Int          | Максимальное количество участников |
+| maximum_teams       | Int          | Максимальное количество команд     |
+| price_per_person    | String       | Стоимость участия с человека       |
+| currency_type       | Int          | Тип валюты               |
+| payment_type        | Int          | Тип способа оплаты       |
+| payment_account     | String       | Реквизиты для оплаты               |
+| teams               | Array\<Team> | Список команд                      |
 
 Тело запроса
 
@@ -694,13 +705,13 @@ Save после создания игры?
   "start_time": "2025-07-01 14:30",
   "end_time": "2025-07-01 14:30",
   "is_individual": 0,
-  "require_gender": 0,
-  "require_level": 0,
+  "require_gender_type": 0,
+  "require_level_type": 0,
   "maximum_players": 5,
   "maximum_teams": 0,
   "price_per_person": "5",
-  "currency_id": 0,
-  "payment_id": 0,
+  "currency_type": 0,
+  "payment_type": 0,
   "payment_account": "1234?",
   "teams": [
     {
@@ -713,23 +724,23 @@ Save после создания игры?
 }
 ```
 
-| Поле             | Тип          | Описание                           |
-|------------------|--------------|------------------------------------|
-| tournament_id    | Int          | Идентификатор созданного турнира   |
-| court_id         | Int          | Идентификатор корта                |
-| message          | String       | Сообщение или описание турнира     |
-| start_time       | String       | Время начала                       |
-| end_time         | String       | Время окончания                    |
-| is_individual  | Boolean      | Тип турнира                        |
-| require_gender   | Int          | Требуемый гендер участников        |
-| require_level    | Int          | Требуемый уровень участников       |
-| maximum_players  | Int          | Максимальное количество участников |
-| maximum_teams    | Int          | Максимальное количество команд     |
-| price_per_person | String       | Стоимость участия с человека       |
-| currency_id      | Int          | Идентификатор валюты               |
-| payment_id       | Int          | Идентификатор способа оплаты       |
-| payment_account  | String       | Реквизиты для оплаты               |
-| teams            | Array\<Team> | Список команд                      |
+| Поле                | Тип          | Описание                           |
+|---------------------|--------------|------------------------------------|
+| tournament_id       | Int          | Идентификатор созданного турнира   |
+| court_id            | Int          | Идентификатор корта                |
+| message             | String       | Сообщение или описание турнира     |
+| start_time          | String       | Время начала                       |
+| end_time            | String       | Время окончания                    |
+| is_individual       | Boolean      | Тип турнира                        |
+| require_gender_type | Int          | Требуемый гендер участников        |
+| require_level_type  | Int          | Требуемый уровень участников       |
+| maximum_players     | Int          | Максимальное количество участников |
+| maximum_teams       | Int          | Максимальное количество команд     |
+| price_per_person    | String       | Стоимость участия с человека       |
+| currency_type       | Int          | Тип валюты               |
+| payment_type        | Int          | Тип способа оплаты       |
+| payment_account     | String       | Реквизиты для оплаты               |
+| teams               | Array\<Team> | Список команд                      |
 
 Тело ответа
 
@@ -741,13 +752,13 @@ Save после создания игры?
   "start_time": "2025-07-01 14:30",
   "end_time": "2025-07-01 14:30",
   "is_individual": false,
-  "require_gender": 0,
-  "require_level": 0,
+  "require_gender_type": 0,
+  "require_level_type": 0,
   "maximum_players": 5,
   "maximum_teams": 0,
   "price_per_person": "5",
-  "currency_id": 0,
-  "payment_id": 0,
+  "currency_type": 0,
+  "payment_type": 0,
   "payment_account": "1234?",
   "teams": [
     {
@@ -786,8 +797,6 @@ Save после создания игры?
 
 **Вопросы**
 
-- Как понять какая игра для отображения кнопок? - выбрать типы
-- Как понять это игра или турнир?
 - Можем ли просматривать профиль игрока?
 
 Написать варианты для type
@@ -801,11 +810,11 @@ Save после создания игры?
 | location         | Object         | Местоположение игры                      |
 | start_time       | String         | Время начала                             |
 | end_time         | String         | Время окончания                          |
-| level_id         | Int            | Уровень игры                             |
-| gender_id        | Int            | Гендер                                   |
+| level_type       | Int            | Уровень игры                             |
+| gender_type      | Int            | Гендер                                   |
 | price_per_person | String         | Цена за одного участника                 |
-| currency_id      | Int            | Валюта                                   |
-| payment_id       | Int            | Способ оплаты                            |
+| currency_type    | Int            | Валюта                                   |
+| payment_type     | Int            | Способ оплаты                            |
 | payment_account  | String         | Платёжные реквизиты                      |
 | maximum_players  | Int            | Максимальное количество игроков          |
 | players          | Array\<Player> | Список игроков                           |
@@ -852,11 +861,11 @@ Save после создания игры?
   },
   "start_time": "2025-07-01 14:30",
   "end_time": "2025-07-01 14:30",
-  "level_id": 0,
-  "gender_id": 0,
+  "level_type": 0,
+  "gender_type": 0,
   "price_per_person": "5",
-  "currency_id": 0,
-  "payment_id": 0,
+  "currency_type": 0,
+  "payment_type": 0,
   "payment_account": "1234?",
   "maximum_players": 4,
   "players": [
@@ -895,11 +904,11 @@ Save после создания игры?
   },
   "start_time": "2025-07-01 14:30",
   "end_time": "2025-07-01 14:30",
-  "level_id": 0,
-  "gender_id": 0,
+  "level_type": 0,
+  "gender_type": 0,
   "price_per_person": "5",
-  "currency_id": 0,
-  "payment_id": 0,
+  "currency_type": 0,
+  "payment_type": 0,
   "payment_account": "1234?",
   "maximum_players": 4,
   "maximum_teams": 4,
@@ -958,13 +967,13 @@ Save после создания игры?
 | first_name | String | Имя пользователя           |
 | last_name  | String | Фамилия пользователя       |
 | avatar_url | String | URL аватара                |
-| level_id   | Int    | Уровень пользователя       |
+| level_type | Int    | Уровень пользователя       |
 
-| Поле       | Тип    | Описание                             |
-|------------|--------|--------------------------------------|
+| Поле      | Тип    | Описание                             |
+|-----------|--------|--------------------------------------|
 | court_name | String | Название корта                       |
-| name       | String | Локация (например, "Россия, Москва") |
-| court\_url | String | Ссылка на корт                       |
+| name      | String | Локация (например, "Россия, Москва") |
+| court_url | String | Ссылка на корт                       |
 
 Тело ответа
 
@@ -978,7 +987,7 @@ Save после создания игры?
         "first_name": "Test",
         "last_name": "Test",
         "avatar_url": "url",
-        "level_id": 0
+        "level_type": 0
       },
       "location": {
         "court_name": "Karon",
@@ -998,7 +1007,7 @@ Save после создания игры?
         "first_name": "Test",
         "last_name": "Test",
         "avatar_url": "url",
-        "level_id": 0
+        "level_type": 0
       },
       "location": {
         "court_name": "Karon",
@@ -1038,7 +1047,7 @@ Save после создания игры?
         "first_name": "Test",
         "last_name": "Test",
         "avatar_url": "url",
-        "level_id": 0
+        "level_type": 0
       },
       "location": {
         "court_name": "Karon",
@@ -1058,7 +1067,7 @@ Save после создания игры?
         "first_name": "Test",
         "last_name": "Test",
         "avatar_url": "url",
-        "level_id": 0
+        "level_type": 0
       },
       "location": {
         "court_name": "Karon",
@@ -1087,7 +1096,7 @@ Save после создания игры?
         "first_name": "Test",
         "last_name": "Test",
         "avatar_url": "url",
-        "level_id": 0
+        "level_type": 0
       },
       "location": {
         "court_name": "Karon",
@@ -1136,7 +1145,7 @@ Save после создания игры?
         "first_name": "Test",
         "last_name": "Test",
         "avatar_url": "url",
-        "level_id": 0
+        "level_type": 0
       },
       "location": {
         "court_name": "Karon",
@@ -1156,7 +1165,7 @@ Save после создания игры?
         "first_name": "Test",
         "last_name": "Test",
         "avatar_url": "url",
-        "level_id": 0
+        "level_type": 0
       },
       "location": {
         "court_name": "Karon",
@@ -1197,9 +1206,10 @@ Save после создания игры?
 ```
 
 ### Присоединение к турниру POST /tournaments/{tournament_id}/join-tournament
+
 Пока пользователь не выбрал команду кнопка Join the Tourney должна быть не активна?
 
-Тело запроса 
+Тело запроса
 
 ```json
 {
@@ -1234,3 +1244,8 @@ Save после создания игры?
 ```
 
 ### Присоединение к игре или турниру через приглашения
+
+# Что осталось
+
+- оценка игрока
+- определиться с контактами
