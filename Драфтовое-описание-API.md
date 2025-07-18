@@ -551,10 +551,6 @@ Authorization: Bearer access_token
 | contact_type | String | Тип контакта (`PHONE`, `MAIL`, `WHATSAPP`) УТОЧНЯЕТСЯ |
 | contact      | String | Значение контакта (номер телефона, email и т.п.)      |
 
-| Поле | Тип    | Описание      |
-|------|--------|---------------|
-| name | String | Название тега |
-
 | Поле          | Тип    | Описание                                           |
 |---------------|--------|----------------------------------------------------|
 | longitude     | Double | Долгота в десятичном формате                       |
@@ -583,12 +579,8 @@ Authorization: Bearer access_token
   ],
   "photo_url": "url",
   "tag_list": [
-    {
-      "name": "4 courts"
-    },
-    {
-      "name": "Outdoor"
-    }
+    "4 courts",
+    "Outdoor"
   ],
   "location": {
     "longitude": 0.1,
