@@ -1,3 +1,10 @@
+# Что осталось
+
+- оценка игрока
+- определиться с контактами
+- Написать варианты для type для игр, валют, способов оплаты
+- дизайнеры дорисовали детальную информацию о турнире
+
 # API
 
 ## Headers
@@ -50,28 +57,26 @@ Authorization: Bearer access_token
 
 ### Получение справочника gender и level GET /genders-and-levels
 
-Переименовать везде gender_id и level_id на type
-
 | gender_type | gender_name |
 |-------------|-------------|
-| 0           | Mix         |
-| 1           | Men         |
-| 2           | Women       |
+| MIX         | Mix         |
+| MALE        | Men         |
+| FEMALE      | Women       |
 
 | level_type | level_name |
 |------------|------------|
-| 0          | Light      |
-| 1          | Medium     |
-| 2          | Hard       |
-| 3          | Pro        |
+| LIGHT      | Light      |
+| MEDIUM     | Medium     |
+| HARD       | Hard       |
+| PRO        | Pro        |
 
 | Поле        | Тип    | Описание                        |
 |-------------|--------|---------------------------------|
 | genders     | Array  | Список возможных гендеров       |
-| gender_type | Int    | Тип гендера                     |
+| gender_type | String | Тип гендера                     |
 | gender_name | String | Название гендера                |
 | levels      | Array  | Список возможных уровней игрока |
-| level_type  | Int    | Тип уровня                      |
+| level_type  | String | Тип уровня                      |
 | level_name  | String | Название уровня                 |
 
 Тело ответа
@@ -80,13 +85,13 @@ Authorization: Bearer access_token
 {
   "genders": [
     {
-      "gender_type": 0,
-      "gender_name": "male"
+      "gender_type": "MEN",
+      "gender_name": "Men"
     }
   ],
   "levels": [
     {
-      "level_type": 0,
+      "level_type": "LIGHT",
       "level_name": "light"
     }
   ]
@@ -95,21 +100,23 @@ Authorization: Bearer access_token
 
 ### Получение валют GET /currency
 
+Договориться с беком поменять тут на стринг и как? Предложение просто EUR и THB
+
 | currency_type | currency_name |
 |---------------|---------------|
-| 0             | €             |
-| 1             | ฿             |
+| EUR           | €             |
+| EUR           | ฿             |
 
 | Поле          | Тип    | Описание                 |
 |---------------|--------|--------------------------|
-| currency_type | Int    | Тип валюты               |
+| currency_type | String | Тип валюты               |
 | currency_name | String | Значение (символ) валюты |
 
 Тело ответа
 
 ```json
 {
-  "currency_type": 1,
+  "currency_type": "THB",
   "currency_name": "฿"
 }
 ```
@@ -118,21 +125,21 @@ Authorization: Bearer access_token
 
 | payment_type | payment_name |
 |--------------|--------------|
-| 0            | Cash         |
-| 1            | Revolut      |
-| 2            | ThaiBank     |
+| CASH         | Cash         |
+| REVOLUT      | Revolut      |
+| THAIBANK     | ThaiBank     |
 
 | Поле         | Тип    | Описание           |
 |--------------|--------|--------------------|
-| payment_type | Int    | Тип способа оплаты |
+| payment_type | String | Тип способа оплаты |
 | payment_name | String | Имя способа оплаты |
 
 Тело ответа
 
 ```json
 {
-  "payment_type": 0,
-  "payment_name": "cash"
+  "payment_type": "CASH",
+  "payment_name": "Cash"
 }
 ```
 
@@ -177,9 +184,9 @@ Authorization: Bearer access_token
 | avatar        | String? | Url изображения пользователя                                                                                 |
 | first_name    | String? | Имя пользователя                                                                                             |
 | last_name     | String? | Фамилия пользователя                                                                                         |
-| gender_type   | Int?    | Тип гендера из справочника                                                                                   |
+| gender_type   | String? | Тип гендера из справочника                                                                                   |
 | date_of_birth | String? | Дата рождения пользователя УТОЧНИТЬ ФОРМАТ                                                                   |
-| level_type    | Int?    | Тип уровня из справочника                                                                                    |
+| level_type    | String? | Тип уровня из справочника                                                                                    |
 | country_id    | Int?    | Идентификатор страны из справочника                                                                          |
 | city_id       | Int?    | Идентификатор города из справочника                                                                          |
 
@@ -195,9 +202,9 @@ Authorization: Bearer access_token
     "avatar": "url",
     "first_name": "Adam",
     "last_name": "Test",
-    "gender_type": 0,
+    "gender_type": "MALE",
     "date_of_birth": "1970-02-20",
-    "level_type": 0,
+    "level_type": "LIGHT",
     "country_id": 1,
     "city_id": 1
   }
@@ -211,9 +218,9 @@ Authorization: Bearer access_token
 | avatar        | String | Аватар пользователя в виде base64-строки |
 | first_name    | String | Имя пользователя                         |
 | last_name     | String | Фамилия пользователя                     |
-| gender_type   | Int    | Тип гендера                              |
+| gender_type   | String | Тип гендера                              |
 | date_of_birth | String | Дата рождения                            |
-| level_type    | Int    | Тип уровня пользователя                  |
+| level_type    | String | Тип уровня пользователя                  |
 | country_id    | Int    | Идентификатор страны                     |
 | city_id       | Int    | Идентификатор города                     |
 
@@ -224,9 +231,9 @@ Authorization: Bearer access_token
   "avatar": "base_64_img",
   "first_name": "Adam",
   "last_name": "Test",
-  "gender_type": 0,
+  "gender_type": "MALE",
   "date_of_birth": "1970-02-20",
-  "level_type": 0,
+  "level_type": "LIGHT",
   "country_id": 1,
   "city_id": 1
 }
@@ -245,9 +252,9 @@ Authorization: Bearer access_token
 | avatar        | String? | Url изображения пользователя                                                                                 |
 | first_name    | String? | Имя пользователя                                                                                             |
 | last_name     | String? | Фамилия пользователя                                                                                         |
-| gender_type   | Int?    | Тип гендера из справочника                                                                                   |
+| gender_type   | String? | Тип гендера из справочника                                                                                   |
 | date_of_birth | String? | Дата рождения пользователя УТОЧНИТЬ ФОРМАТ                                                                   |
-| level_type    | Int?    | Тип уровня из справочника                                                                                    |
+| level_type    | String? | Тип уровня из справочника                                                                                    |
 | country_id    | Int?    | Идентификатор страны из справочника                                                                          |
 | city_id       | Int?    | Идентификатор города из справочника                                                                          |
 
@@ -263,9 +270,9 @@ Authorization: Bearer access_token
     "avatar": "url",
     "first_name": "Adam",
     "last_name": "Test",
-    "gender_type": 0,
+    "gender_type": "MALE",
     "date_of_birth": "1970-02-20",
-    "level_type": 0,
+    "level_type": "LIGHT",
     "country_id": 1,
     "city_id": 1
   }
@@ -282,11 +289,11 @@ Authorization: Bearer access_token
 |-----------------|---------|-------------------------------|
 | first_name      | String  | Имя пользователя              |
 | last_name       | String  | Фамилия пользователя          |
-| gender_type     | Int     | Тип пола пользователя         |
+| gender_type     | String  | Тип пола пользователя         |
 | payment_id      | Int     | Тип оплаты                    |
 | payment_account | String  | Значение оплаты или реквизиты |
 | date_of_birth   | String  | Дата рождения пользователя    |
-| level_type      | Int     | Тип уровня пользователя       |
+| level_type      | String  | Тип уровня пользователя       |
 | country_id      | Int     | Идентификатор страны          |
 | city_id         | Int     | Идентификатор города          |
 | avatar_url      | String? | URL изображения пользователя  |
@@ -297,11 +304,11 @@ Authorization: Bearer access_token
 {
   "first_name": "Adam",
   "last_name": "Test",
-  "gender_type": 0,
+  "gender_type": "MALE",
   "payment_id": 0,
   "payment_account": "1234?",
   "date_of_birth": "1970-02-20",
-  "level_type": 0,
+  "level_type": "LIGHT",
   "country_id": 1,
   "city_id": 1,
   "avatar_url": "url"
@@ -312,15 +319,15 @@ Authorization: Bearer access_token
 
 | Поле            | Тип    | Описание                 |
 |-----------------|--------|--------------------------|
-| payment_type    | Int    | Тип способа оплаты       |
+| payment_type    | String | Тип способа оплаты       |
 | payment_account | String | Значение способа опалаты |
 
 Тело запроса
 
 ```json
 {
-  "payment_type": 0,
-  "payment_account": "1234?"
+  "payment_type": "REVOLUT",
+  "payment_account": "@1234?"
 }
 ```
 
@@ -335,7 +342,7 @@ Authorization: Bearer access_token
 | last_name   | String  | Фамилия пользователя                          |
 | avatar_url  | String  | Url аватара пользователя                      |
 | is_favorite | Boolean | Признак находится ли пользователь в избранном |
-| level_type  | Int     | Тип уровня                                    |
+| level_type  | String  | Тип уровня                                    |
 
 Тело ответа
 
@@ -347,7 +354,7 @@ Authorization: Bearer access_token
     "last_name": "Test",
     "avatar_url": "url",
     "is_favorite": false,
-    "level_type": 0
+    "level_type": "LIGHT"
   }
 ]
 ```
@@ -365,7 +372,7 @@ Authorization: Bearer access_token
 | last_name   | String  | Фамилия пользователя                          |
 | avatar_url  | String  | Url аватара пользователя                      |
 | is_favorite | Boolean | Признак находится ли пользователь в избранном |
-| level_type  | Int     | Тип уровня                                    |
+| level_type  | String  | Тип уровня                                    |
 
 Тело ответа
 
@@ -377,7 +384,7 @@ Authorization: Bearer access_token
     "last_name": "Test",
     "avatar_url": "url",
     "is_favorite": false,
-    "level_type": 0
+    "level_type": "PRO"
   }
 ]
 
@@ -394,7 +401,7 @@ Authorization: Bearer access_token
 | last_name   | String  | Фамилия пользователя                          |
 | avatar_url  | String  | Url аватара пользователя                      |
 | is_favorite | Boolean | Признак находится ли пользователь в избранном |
-| level_type  | Int     | Тип уровня                                    |
+| level_type  | String  | Тип уровня                                    |
 
 ```json
 [
@@ -404,7 +411,7 @@ Authorization: Bearer access_token
     "last_name": "Test",
     "avatar_url": "url",
     "is_favorite": true,
-    "level_type": 0
+    "level_type": "PRO"
   }
 ]
 ```
@@ -418,7 +425,7 @@ Authorization: Bearer access_token
 | last_name   | String  | Фамилия пользователя                          |
 | avatar_url  | String  | Url аватара пользователя                      |
 | is_favorite | Boolean | Признак находится ли пользователь в избранном |
-| level_type  | Int     | Тип уровня                                    |
+| level_type  | String  | Тип уровня                                    |
 
 Тело ответа
 
@@ -429,7 +436,7 @@ Authorization: Bearer access_token
   "last_name": "Test",
   "avatar_url": "url",
   "is_favorite": true,
-  "level_type": 0
+  "level_type": "PRO"
 }
 ```
 
@@ -442,7 +449,7 @@ Authorization: Bearer access_token
 | last_name   | String  | Фамилия пользователя                          |
 | avatar_url  | String  | Url аватара пользователя                      |
 | is_favorite | Boolean | Признак находится ли пользователь в избранном |
-| level_type  | Int     | Идентификатор уровня                          |
+| level_type  | String  | Идентификатор уровня                          |
 
 ````json
 {
@@ -451,7 +458,7 @@ Authorization: Bearer access_token
   "last_name": "Test",
   "avatar_url": "url",
   "is_favorite": false,
-  "level_type": 0
+  "level_type": "PRO"
 }
 ````
 
@@ -465,7 +472,7 @@ Authorization: Bearer access_token
 | last_name       | String  | Фамилия пользователя                                          |
 | avatar_url      | String? | URL аватарки пользователя (может быть null, если не задана)   |
 | is_favorite     | Boolean | Признак, добавлен ли пользователь в избранное                 |
-| level_type      | Boolean | Тип уровня игрока                                             |
+| level_type      | String  | Тип уровня игрока                                             |
 | latest_activity | Array   | Массив последних активностей пользователя (может быть пустым) |
 
 | Поле            | Тип      | Описание                                                                 |
@@ -490,7 +497,7 @@ Authorization: Bearer access_token
     "last_name": "Test",
     "avatar_url": "url",
     "is_favorite": false,
-    "level_type": 0,
+    "level_type": "PRO",
     "latest_activity": [
       {
         "event_timestamp": "2025-07-12T14:23:45Z",
@@ -515,7 +522,6 @@ Authorization: Bearer access_token
 | game_type |          |         |         |
 |-----------|----------|---------|---------|
 | MY        | UPCOMING | ARCHIVE | INVITES |
-
 
 ### Получение списка кортов для создания игры GET /courts?search_query=court_name
 
@@ -601,13 +607,14 @@ Authorization: Bearer access_token
 | message          | String  | Сообщение/приглашение к участию                   |
 | start_time       | String  | Время начала игры (`"2025-07-01 14:30"`)          |
 | end_time         | String  | Время окончания игры                              |
-| gender_type      | Int     | Идентификатор предпочтений по полу                |
-| level_type       | Int     | Идентификатор уровня                              |
+| gender_type      | String  | Тип предпочтений по полу                          |
+| levels           | Array   | Массив уровней                                    |
+| level_type       | String  | Тип уровня                                        |
 | is_private       | Boolean | Приватная ли игра (`"true"` / `"false"`)          |
 | maximum_players  | Int     | Максимальное количество участников                |
 | price_per_person | String  | Стоимость участия с человека (в указанной валюте) |
-| currency_type    | Int     | Тип валюты                                        |
-| payment_type     | Int     | Тип способа оплаты (например, наличный)           |
+| currency_type    | String  | Тип валюты                                        |
+| payment_type     | String  | Тип способа оплаты (например, наличный)           |
 
 Тело запроса
 
@@ -617,13 +624,17 @@ Authorization: Bearer access_token
   "message": "Hi! Just old friends meet at the court, beer afterwards, no entry fee, come see us :)",
   "start_time": "2025-07-01 14:30",
   "end_time": "2025-07-01 14:30",
-  "gender_type": 0,
-  "level_type": 0,
+  "gender_type": "MALE",
+  "levels": [
+    {
+      "level_type": "PRO"
+    }
+  ],
   "is_private": false,
   "maximum_players": 5,
   "price_per_person": "5",
-  "currency_type": 0,
-  "payment_type": 0,
+  "currency_type": "THB",
+  "payment_type": "REVOLUT",
   "payment_account": "1234?",
   "player_id": [
     0,
@@ -639,13 +650,14 @@ Authorization: Bearer access_token
 | message          | String     | Сообщение/приглашение к участию                            |
 | start_time       | String     | Время начала игры (например, `"2025-07-01 14:30"`)         |
 | end_time         | String     | Время окончания игры                                       |
-| gender_type      | Int        | Идентификатор предпочтений по полу участников              |
-| level_type       | Int        | Идентификатор уровня игроков                               |
+| gender_type      | String     | Тип предпочтений по полу участников                        |
+| levels           | Array      | Массив уровней                                             |
+| level_type       | String     | Тип уровня игроков                                         |
 | is_private       | Boolean    | Приватная ли игра                                          |
 | maximum_players  | Int        | Максимальное количество участников игры                    |
 | price_per_person | String     | Стоимость участия с человека (в указанной валюте)          |
-| currency_type    | Int        | Тип валюты                                                 |
-| payment_type     | Int        | Тип способа оплаты (например, наличными, переводом и т.д.) |
+| currency_type    | String     | Тип валюты                                                 |
+| payment_type     | String     | Тип способа оплаты (например, наличными, переводом и т.д.) |
 | payment_account  | String     | Реквизиты для перевода или оплаты                          |
 | player_id        | Array<Int> | Список ID игроков, уже присоединившихся к игре             |
 
@@ -658,13 +670,17 @@ Authorization: Bearer access_token
   "message": "Hi! Just old friends meet at the court, beer afterwards, no entry fee, come see us :)",
   "start_time": "2025-07-01 14:30",
   "end_time": "2025-07-01 14:30",
-  "gender_type": 0,
-  "level_type": 0,
+  "gender_type": "MALE",
+  "levels": [
+    {
+      "level_type": "PRO"
+    }
+  ],
   "is_private": false,
   "maximum_players": 5,
   "price_per_person": "5",
-  "currency_type": 0,
-  "payment_type": 0,
+  "currency_type": "THB",
+  "payment_type": "REVOLUT",
   "payment_account": "1234?",
   "player_id": [
     0,
@@ -710,13 +726,14 @@ Save после создания игры?
 | start_time          | String       | Время начала                       |
 | end_time            | String       | Время окончания                    |
 | is_individual       | Int          | Тип турнира                        |
-| require_gender_type | Int          | Требуемый гендер участников        |
-| require_level_type  | Int          | Требуемый уровень участников       |
+| require_gender_type | String       | Требуемый гендер участников        |
+| require_levels      | Array        | Массив требуемых уровней           |
+| require_level_type  | String       | Требуемый уровень участников       |
 | maximum_players     | Int          | Максимальное количество участников |
 | maximum_teams       | Int          | Максимальное количество команд     |
 | price_per_person    | String       | Стоимость участия с человека       |
-| currency_type       | Int          | Тип валюты                         |
-| payment_type        | Int          | Тип способа оплаты                 |
+| currency_type       | String       | Тип валюты                         |
+| payment_type        | String       | Тип способа оплаты                 |
 | payment_account     | String       | Реквизиты для оплаты               |
 | teams               | Array\<Team> | Список команд                      |
 
@@ -729,13 +746,17 @@ Save после создания игры?
   "start_time": "2025-07-01 14:30",
   "end_time": "2025-07-01 14:30",
   "is_individual": 0,
-  "require_gender_type": 0,
-  "require_level_type": 0,
+  "require_gender_type": "MALE",
+  "require_levels": [
+    {
+      "require_level_type": "PRO"
+    }
+  ],
   "maximum_players": 5,
   "maximum_teams": 0,
   "price_per_person": "5",
-  "currency_type": 0,
-  "payment_type": 0,
+  "currency_type": "THB",
+  "payment_type": "REVOLUT",
   "payment_account": "1234?",
   "teams": [
     {
@@ -756,13 +777,14 @@ Save после создания игры?
 | start_time          | String       | Время начала                       |
 | end_time            | String       | Время окончания                    |
 | is_individual       | Boolean      | Тип турнира                        |
-| require_gender_type | Int          | Требуемый гендер участников        |
-| require_level_type  | Int          | Требуемый уровень участников       |
+| require_gender_type | String       | Требуемый гендер участников        |
+| require_levels      | Array        | Массив требуемых уровней           |
+| require_level_type  | String       | Требуемый уровень участников       |
 | maximum_players     | Int          | Максимальное количество участников |
 | maximum_teams       | Int          | Максимальное количество команд     |
 | price_per_person    | String       | Стоимость участия с человека       |
-| currency_type       | Int          | Тип валюты                         |
-| payment_type        | Int          | Тип способа оплаты                 |
+| currency_type       | String       | Тип валюты                         |
+| payment_type        | String       | Тип способа оплаты                 |
 | payment_account     | String       | Реквизиты для оплаты               |
 | teams               | Array\<Team> | Список команд                      |
 
@@ -776,13 +798,17 @@ Save после создания игры?
   "start_time": "2025-07-01 14:30",
   "end_time": "2025-07-01 14:30",
   "is_individual": false,
-  "require_gender_type": 0,
-  "require_level_type": 0,
+  "require_gender_type": "MALE",
+  "require_levels": [
+    {
+      "require_level_type": "PRO"
+    }
+  ],
   "maximum_players": 5,
   "maximum_teams": 0,
   "price_per_person": "5",
-  "currency_type": 0,
-  "payment_type": 0,
+  "currency_type": "EUR",
+  "payment_type": "REVOLUT",
   "payment_account": "1234?",
   "teams": [
     {
@@ -835,11 +861,12 @@ Save после создания игры?
 | location         | Object         | Местоположение игры                      |
 | start_time       | String         | Время начала                             |
 | end_time         | String         | Время окончания                          |
-| level_type       | Int            | Уровень игры                             |
-| gender_type      | Int            | Гендер                                   |
+| levels           | Array          | Массив уровней                           |
+| level_type       | String         | Уровень игры                             |
+| gender_type      | String         | Гендер                                   |
 | price_per_person | String         | Цена за одного участника                 |
-| currency_type    | Int            | Валюта                                   |
-| payment_type     | Int            | Способ оплаты                            |
+| currency_type    | String         | Валюта                                   |
+| payment_type     | String         | Способ оплаты                            |
 | payment_account  | String         | Платёжные реквизиты                      |
 | maximum_players  | Int            | Максимальное количество игроков          |
 | players          | Array\<Player> | Список игроков                           |
@@ -876,7 +903,7 @@ Save после создания игры?
     "first_name": "Test",
     "last_name": "Test",
     "avatar_url": "url",
-    "level_id": 0
+    "level_type": "PRO"
   },
   "message": "Hey there!",
   "location": {
@@ -886,11 +913,15 @@ Save после создания игры?
   },
   "start_time": "2025-07-01 14:30",
   "end_time": "2025-07-01 14:30",
-  "level_type": 0,
-  "gender_type": 0,
+  "levels": [
+    {
+      "level_type": "PRO"
+    }
+  ],
+  "gender_type": "MALE",
   "price_per_person": "5",
-  "currency_type": 0,
-  "payment_type": 0,
+  "currency_type": "EUR",
+  "payment_type": "REVOLUT",
   "payment_account": "1234?",
   "maximum_players": 4,
   "players": [
@@ -898,7 +929,7 @@ Save после создания игры?
       "player_id": 0,
       "first_name": "Test",
       "last_name": "Test",
-      "level_id": 0
+      "level_type": "PRO"
     }
   ]
 }
@@ -919,7 +950,7 @@ Save после создания игры?
     "first_name": "Test",
     "last_name": "Test",
     "avatar_url": "url",
-    "level_id": 0
+    "level_type": "PRO"
   },
   "message": "Hey there!",
   "location": {
@@ -929,11 +960,15 @@ Save после создания игры?
   },
   "start_time": "2025-07-01 14:30",
   "end_time": "2025-07-01 14:30",
-  "level_type": 0,
-  "gender_type": 0,
+  "levels": [
+    {
+      "level_type": "PRO"
+    }
+  ],
+  "gender_type": "MALE",
   "price_per_person": "5",
-  "currency_type": 0,
-  "payment_type": 0,
+  "currency_type": "EUR",
+  "payment_type": "REVOLUT",
   "payment_account": "1234?",
   "maximum_players": 4,
   "maximum_teams": 4,
@@ -942,7 +977,7 @@ Save после создания игры?
       "player_id": 0,
       "first_name": "Test",
       "last_name": "Test",
-      "level_id": 0
+      "level_type": "PRO"
     }
   ],
   "teams": [
@@ -953,7 +988,7 @@ Save после создания игры?
           "player_id": 0,
           "first_name": "Test",
           "last_name": "Test",
-          "level_id": 0
+          "level_type": "PRO"
         }
       ]
     }
@@ -992,7 +1027,7 @@ Save после создания игры?
 | first_name | String | Имя пользователя           |
 | last_name  | String | Фамилия пользователя       |
 | avatar_url | String | URL аватара                |
-| level_type | Int    | Уровень пользователя       |
+| level_type | String | Уровень пользователя       |
 
 | Поле       | Тип    | Описание                             |
 |------------|--------|--------------------------------------|
@@ -1012,7 +1047,7 @@ Save после создания игры?
         "first_name": "Test",
         "last_name": "Test",
         "avatar_url": "url",
-        "level_type": 0
+        "level_type": "PRO"
       },
       "location": {
         "court_name": "Karon",
@@ -1032,7 +1067,7 @@ Save после создания игры?
         "first_name": "Test",
         "last_name": "Test",
         "avatar_url": "url",
-        "level_type": 0
+        "level_type": "PRO"
       },
       "location": {
         "court_name": "Karon",
@@ -1072,7 +1107,7 @@ Save после создания игры?
         "first_name": "Test",
         "last_name": "Test",
         "avatar_url": "url",
-        "level_type": 0
+        "level_type": "PRO"
       },
       "location": {
         "court_name": "Karon",
@@ -1092,7 +1127,7 @@ Save после создания игры?
         "first_name": "Test",
         "last_name": "Test",
         "avatar_url": "url",
-        "level_type": 0
+        "level_type": "PRO"
       },
       "location": {
         "court_name": "Karon",
@@ -1121,7 +1156,7 @@ Save после создания игры?
         "first_name": "Test",
         "last_name": "Test",
         "avatar_url": "url",
-        "level_type": 0
+        "level_type": "PRO"
       },
       "location": {
         "court_name": "Karon",
@@ -1141,7 +1176,7 @@ Save после создания игры?
         "first_name": "Test",
         "last_name": "Test",
         "avatar_url": "url",
-        "level_id": 0
+        "level_type": "PRO"
       },
       "location": {
         "court_name": "Karon",
@@ -1170,7 +1205,7 @@ Save после создания игры?
         "first_name": "Test",
         "last_name": "Test",
         "avatar_url": "url",
-        "level_type": 0
+        "level_type": "PRO"
       },
       "location": {
         "court_name": "Karon",
@@ -1190,7 +1225,7 @@ Save после создания игры?
         "first_name": "Test",
         "last_name": "Test",
         "avatar_url": "url",
-        "level_type": 0
+        "level_type": "PRO"
       },
       "location": {
         "court_name": "Karon",
@@ -1219,11 +1254,11 @@ Save после создания игры?
   },
   "start_time": "2025-07-01 14:30",
   "end_time": "2025-07-01 14:30",
-  "level_type": 0,
-  "gender_type": 0,
-  "payment_type": 0,
+  "level_type": "PRO",
+  "gender_type": "MALE",
+  "payment_type": "REVOLUT",
   "payment_account": "1234?",
-  "currency_type": 0,
+  "currency_type": "EUR",
   "price_per_person": "5",
   "maximum_players": 4,
   "is_private": false
@@ -1256,11 +1291,11 @@ Save после создания игры?
   },
   "start_time": "2025-07-01 14:30",
   "end_time": "2025-07-01 14:30",
-  "level_type": 0,
-  "gender_type": 0,
+  "level_type": "PRO",
+  "gender_type": "MALE",
   "price_per_person": "5",
-  "currency_type": 0,
-  "payment_type": 0,
+  "currency_type": "EUR",
+  "payment_type": "REVOLUT",
   "payment_account": "1234?",
   "maximum_players": 4,
   "maximum_teams": 4,
@@ -1269,9 +1304,3 @@ Save после создания игры?
 ```
 
 ### Присоединение к игре или турниру через приглашения
-
-# Что осталось
-
-- оценка игрока
-- определиться с контактами
-- Написать варианты для type для игр, валют, способов оплаты
