@@ -539,11 +539,11 @@ Authorization: Bearer access_token
 | Поле              | Тип            | Описание                                                   |
 |-------------------|----------------|------------------------------------------------------------|
 | court_id          | Int            | Уникальный идентификатор корта                             |
-| price_description | String         | Описание стоимости аренды (может содержать переносы строк) |
-| description       | String         | Описание корта                                             |
-| contacts_list     | Array<Contact> | Список контактной информации                               |
-| photo_url         | String         | URL фотографии корта                                       |
-| tag_list          | Array<Tag>     | Список тегов, описывающих корт                             |
+| price_description | String?        | Описание стоимости аренды (может содержать переносы строк) |
+| description       | String?        | Описание корта                                             |
+| contacts_list     | Array<Contact>?| Список контактной информации                               |
+| photo_url         | String?        | URL фотографии корта                                       |
+| tag_list          | Array<Tag>?    | Список тегов, описывающих корт                             |
 | location          | Location       | Объект с координатами и описанием места                    |
 
 | Поле         | Тип    | Описание                                              |
