@@ -4,6 +4,11 @@
 - определиться с контактами
 - Написать варианты для type для игр, валют, способов оплаты
 - дизайнеры дорисовали детальную информацию о турнире
+- Добавить запрос по отправке уведомлений
+
+- Убрать запрос на получение избранных
+- С бекенда получать name, а отдавать type - пример в Создание аккаунта
+- Какие валюты могут быть?
 
 # API
 
@@ -184,11 +189,11 @@ Authorization: Bearer access_token
 | avatar        | String? | Url изображения пользователя                                                                                 |
 | first_name    | String? | Имя пользователя                                                                                             |
 | last_name     | String? | Фамилия пользователя                                                                                         |
-| gender_type   | String? | Тип гендера из справочника                                                                                   |
+| gender_name   | String? | Гендер                                                                                                       |
 | date_of_birth | String? | Дата рождения пользователя УТОЧНИТЬ ФОРМАТ                                                                   |
-| level_type    | String? | Тип уровня из справочника                                                                                    |
-| country_id    | Int?    | Идентификатор страны из справочника                                                                          |
-| city_id       | Int?    | Идентификатор города из справочника                                                                          |
+| level_name    | String? | Уровень игрока                                                                                               |
+| country       | String? | Страна                                                                                                       |
+| city          | String? | Город                                                                                                        |
 
 Тело ответа
 
@@ -202,11 +207,11 @@ Authorization: Bearer access_token
     "avatar": "url",
     "first_name": "Adam",
     "last_name": "Test",
-    "gender_type": "MALE",
+    "gender_name": "Men",
     "date_of_birth": "1970-02-20",
-    "level_type": "LIGHT",
-    "country_id": 1,
-    "city_id": 1
+    "level_name": "Light",
+    "country": "Cyprus",
+    "city": "Paphos"
   }
 }
 ```
@@ -513,8 +518,6 @@ Authorization: Bearer access_token
 }
 ```
 
-### Отметить пользователя в избранное PUT /users/add-favorite/{id}
-
 ## Игры
 
 ### Типы игр во вкладке My games
@@ -536,15 +539,15 @@ Authorization: Bearer access_token
 Вопрос к наставникам: Как правильнее положить данные с
 архитектурной точки зрения, список контаков или список сущностей (телефон, почта и прочее)?
 
-| Поле              | Тип            | Описание                                                   |
-|-------------------|----------------|------------------------------------------------------------|
-| court_id          | Int            | Уникальный идентификатор корта                             |
-| price_description | String?        | Описание стоимости аренды (может содержать переносы строк) |
-| description       | String?        | Описание корта                                             |
-| contacts_list     | Array<Contact>?| Список контактной информации                               |
-| photo_url         | String?        | URL фотографии корта                                       |
-| tag_list          | Array<Tag>?    | Список тегов, описывающих корт                             |
-| location          | Location       | Объект с координатами и описанием места                    |
+| Поле              | Тип             | Описание                                                   |
+|-------------------|-----------------|------------------------------------------------------------|
+| court_id          | Int             | Уникальный идентификатор корта                             |
+| price_description | String?         | Описание стоимости аренды (может содержать переносы строк) |
+| description       | String?         | Описание корта                                             |
+| contact_list      | Array<Contact>? | Список контактной информации                               |
+| photo_url         | String?         | URL фотографии корта                                       |
+| tag_list          | Array<Tag>?     | Список тегов, описывающих корт                             |
+| location          | Location        | Объект с координатами и описанием места                    |
 
 | Поле         | Тип    | Описание                                              |
 |--------------|--------|-------------------------------------------------------|
@@ -563,7 +566,7 @@ Authorization: Bearer access_token
   "court_id": 0,
   "price_description": "20$/60min\n25$/120min",
   "description": "some",
-  "contacts_list": [
+  "contact_list": [
     {
       "contact_type": "PHONE",
       "contact": "+799999999999"
