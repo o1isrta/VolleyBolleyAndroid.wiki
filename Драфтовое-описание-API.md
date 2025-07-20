@@ -1,14 +1,16 @@
 # Что осталось
 
-- оценка игрока
-- определиться с контактами
-- Написать варианты для type для игр, валют, способов оплаты
 - дизайнеры дорисовали детальную информацию о турнире
 - Добавить запрос по отправке уведомлений
 
 - Убрать запрос на получение избранных
-- С бекенда получать name, а отдавать type - пример в Создание аккаунта
 - Какие валюты могут быть?
+
+- Поправить:
+  "level_type": [
+  "PRO",
+  "LIGHT"
+  ],
 
 # API
 
@@ -60,57 +62,13 @@ Authorization: Bearer access_token
 }
 ````
 
-### Получение справочника gender и level GET /genders-and-levels
-
-| gender_type | gender_name |
-|-------------|-------------|
-| MIX         | Mix         |
-| MALE        | Men         |
-| FEMALE      | Women       |
-
-| level_type | level_name |
-|------------|------------|
-| LIGHT      | Light      |
-| MEDIUM     | Medium     |
-| HARD       | Hard       |
-| PRO        | Pro        |
-
-| Поле        | Тип    | Описание                        |
-|-------------|--------|---------------------------------|
-| genders     | Array  | Список возможных гендеров       |
-| gender_type | String | Тип гендера                     |
-| gender_name | String | Название гендера                |
-| levels      | Array  | Список возможных уровней игрока |
-| level_type  | String | Тип уровня                      |
-| level_name  | String | Название уровня                 |
-
-Тело ответа
-
-````json
-{
-  "genders": [
-    {
-      "gender_type": "MEN",
-      "gender_name": "Men"
-    }
-  ],
-  "levels": [
-    {
-      "level_type": "LIGHT",
-      "level_name": "light"
-    }
-  ]
-}
-````
-
 ### Получение валют GET /currency
-
-Договориться с беком поменять тут на стринг и как? Предложение просто EUR и THB
 
 | currency_type | currency_name |
 |---------------|---------------|
 | EUR           | €             |
-| EUR           | ฿             |
+| THB           | ฿             |
+| USD           | $             |
 
 | Поле          | Тип    | Описание                 |
 |---------------|--------|--------------------------|
@@ -123,28 +81,6 @@ Authorization: Bearer access_token
 {
   "currency_type": "THB",
   "currency_name": "฿"
-}
-```
-
-### Получение способов оплаты GET /payment-types
-
-| payment_type | payment_name |
-|--------------|--------------|
-| CASH         | Cash         |
-| REVOLUT      | Revolut      |
-| THAIBANK     | ThaiBank     |
-
-| Поле         | Тип    | Описание           |
-|--------------|--------|--------------------|
-| payment_type | String | Тип способа оплаты |
-| payment_name | String | Имя способа оплаты |
-
-Тело ответа
-
-```json
-{
-  "payment_type": "CASH",
-  "payment_name": "Cash"
 }
 ```
 
@@ -207,9 +143,9 @@ Authorization: Bearer access_token
     "avatar": "url",
     "first_name": "Adam",
     "last_name": "Test",
-    "gender_name": "Men",
+    "gender": "MALE",
     "date_of_birth": "1970-02-20",
-    "level_name": "Light",
+    "level_name": "LIGHT",
     "country": "Cyprus",
     "city": "Paphos"
   }
@@ -236,9 +172,9 @@ Authorization: Bearer access_token
   "avatar": "base_64_img",
   "first_name": "Adam",
   "last_name": "Test",
-  "gender_type": "MALE",
+  "gender": "Male",
   "date_of_birth": "1970-02-20",
-  "level_type": "LIGHT",
+  "level": "Light",
   "country_id": 1,
   "city_id": 1
 }
@@ -309,7 +245,7 @@ Authorization: Bearer access_token
 {
   "first_name": "Adam",
   "last_name": "Test",
-  "gender_type": "MALE",
+  "gender_name": "Male",
   "payment_id": 0,
   "payment_account": "1234?",
   "date_of_birth": "1970-02-20",
@@ -530,15 +466,6 @@ Authorization: Bearer access_token
 
 Тело ответа
 
-Вопрос: Какие типы контактов могут быть? Какие оптимальны? Какая
-информации тут должна быть с точки зрения заказчика?
-
-Ответ: Контакт- в основном номер телефона. Иногда будут инста или тг, сайт. Короче, произвольное
-поле Если речь идет о контактах площадки.
-
-Вопрос к наставникам: Как правильнее положить данные с
-архитектурной точки зрения, список контаков или список сущностей (телефон, почта и прочее)?
-
 | Поле              | Тип             | Описание                                                   |
 |-------------------|-----------------|------------------------------------------------------------|
 | court_id          | Int             | Уникальный идентификатор корта                             |
@@ -549,10 +476,10 @@ Authorization: Bearer access_token
 | tag_list          | Array<Tag>?     | Список тегов, описывающих корт                             |
 | location          | Location        | Объект с координатами и описанием места                    |
 
-| Поле         | Тип    | Описание                                              |
-|--------------|--------|-------------------------------------------------------|
-| contact_type | String | Тип контакта (`PHONE`, `MAIL`, `WHATSAPP`) УТОЧНЯЕТСЯ |
-| contact      | String | Значение контакта (номер телефона, email и т.п.)      |
+| Поле         | Тип    | Описание                                         |
+|--------------|--------|--------------------------------------------------|
+| contact_type | String | Тип контакта (`PHONE`)                           |
+| contact      | String | Значение контакта (номер телефона, email и т.п.) |
 
 | Поле          | Тип    | Описание                                           |
 |---------------|--------|----------------------------------------------------|
@@ -569,14 +496,6 @@ Authorization: Bearer access_token
   "contact_list": [
     {
       "contact_type": "PHONE",
-      "contact": "+799999999999"
-    },
-    {
-      "contact_type": "MAIL",
-      "contact": "sddsds@gmail.com"
-    },
-    {
-      "contact_type": "WHATSAPP",
       "contact": "+799999999999"
     }
   ],
@@ -908,10 +827,9 @@ Save после создания игры?
   },
   "start_time": "2025-07-01 14:30",
   "end_time": "2025-07-01 14:30",
-  "levels": [
-    {
-      "level_type": "PRO"
-    }
+  "level_type": [
+    "PRO",
+    "LIGHT"
   ],
   "gender_type": "MALE",
   "price_per_person": "5",
@@ -1262,7 +1180,9 @@ Save после создания игры?
 
 ### Присоединение к турниру POST /tournaments/{tournament_id}/join-tournament
 
-Пока пользователь не выбрал команду кнопка Join the Tourney должна быть не активна?
+Вопрос: Пока пользователь не выбрал команду кнопка Join the Tourney должна быть не активна?
+
+- Да
 
 Тело запроса
 
@@ -1298,4 +1218,59 @@ Save после создания игры?
 }
 ```
 
-### Присоединение к игре или турниру через приглашения
+### Оценка игрока GET /games/{game_id}/rate-players
+
+Вопрос:
+Как ручками попасть на оценку игрока? Стоит продумать этот флоу - не очень юзер френдли без этого
+Можно добавить как и для Invites
+По умолчанию ставится ли Confirm Level? Или просить пользователя подвердить каждого пользователя
+
+Тело ответа
+
+```json
+{
+  "players": [
+    {
+      "player_id": 0,
+      "first_name": "Test",
+      "last_name": "Test",
+      "avatar_url": "url",
+      "level_type": "PRO"
+    }
+  ]
+}
+```
+
+### Оценка игрока POST /games/{game_id}/rate-players
+
+UP, DOWN, CONFIRM
+
+Тело запроса
+
+```json
+{
+  "players": [
+    {
+      "player_id": 0,
+      "level_changed": "UP"
+    }
+  ]
+}
+```
+
+### Получение инфы есть ли сыгранная игра на оценку GET /games/games-to-rate
+
+Вопрос: Если много игр, как это показывать?
+В зависимости от ответа от дизайнеров сделать списко или одну сущность
+
+```json
+{
+  "games": [
+    {
+      "game_id": 0
+    }
+  ]
+}
+```
+
+### Skip оценки POST /games/{game_id}/skip
