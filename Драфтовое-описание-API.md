@@ -343,7 +343,7 @@ Authorization: Bearer access_token
 ]
 ```
 
-### Поиск пользователя по имени и  фамилии Get /users/?search=name
+### Поиск пользователя по имени и  фамилии Get /users?search=name
 
 **В начале списка должны идти избранные пользователи**
 
