@@ -3,28 +3,13 @@
 - Добавить запрос по отправке уведомлений - возможно по deeplinks
 
 Исправить
+
 - user поменять на player?
 - нейминг ручек для авторизации и регистрации
 
 # API
 
-## Headers
-
-Для всех запросов
-Header
-
-```http
-APP_TOKEN: TEST_TOKEN
-```
-
-Для всех запросов кроме авторизации и справочника дополнительный
-Header
-
-```http
-Authorization: Bearer access_token
-```
-
-## Справочники
+## Типы для общения бека и фронта
 
 ### Типы гендера для пользователя и для игр
 
@@ -49,6 +34,30 @@ Authorization: Bearer access_token
 | Payments |          |      |
 |----------|----------|------|
 | REVOLUT  | THAIBANK | CASH |
+
+### Типы оценки игрока
+
+| Оценка |         |      |
+|--------|---------|------|
+| UP     | CONFIRM | DOWN |
+
+## Headers
+
+Для всех запросов
+Header
+
+```http
+APP_TOKEN: TEST_TOKEN
+```
+
+Для всех запросов кроме авторизации и справочника дополнительный
+Header
+
+```http
+Authorization: Bearer access_token
+```
+
+## Справочники
 
 ### Получение справочника стран с городами GET /countries
 
@@ -436,12 +445,12 @@ Authorization: Bearer access_token
 | event_timestamp | String   | Дата и время события                                          |
 | location        | Location | Объект с координатами и описанием места проведения активности |
 
-| Поле       | Тип    | Описание                                             |
-|------------|--------|------------------------------------------------------|
-| longitude  | Double | Долгота в десятичном формате                         |
-| latitude   | Double | Широта в десятичном формате                          |
-| court_name | String | Название корта или места, где происходила активность |
-| name       | String | Полное название локации (например, город, страна)    |
+| Поле          | Тип    | Описание                                             |
+|---------------|--------|------------------------------------------------------|
+| longitude     | Double | Долгота в десятичном формате                         |
+| latitude      | Double | Широта в десятичном формате                          |
+| court_name    | String | Название корта или места, где происходила активность |
+| location_name | String | Полное название локации (например, город, страна)    |
 
 Тело ответа
 
@@ -461,7 +470,7 @@ Authorization: Bearer access_token
           "longitude": 0.1,
           "latitude": 0.1,
           "court_name": "Karon",
-          "name": "Russia, Moscow"
+          "location_name": "Russia, Moscow"
         }
       }
     ]
@@ -645,7 +654,7 @@ Authorization: Bearer access_token
 | require_gender   | String       | Требуемый гендер участников        |
 | require_levels   | Array        | Массив требуемых уровней           |
 | maximum_players  | Int          | Максимальное количество участников |
-| maximum_teams    | Int          | Максимальное количество команд     |
+| maximum_teams    | Int?         | Максимальное количество команд     |
 | price_per_person | String       | Стоимость участия с человека       |
 | currency_type    | String       | Тип валюты                         |
 | payment_type     | String       | Тип способа оплаты                 |
@@ -693,7 +702,7 @@ Authorization: Bearer access_token
 | require_gender   | String       | Требуемый гендер участников        |
 | require_levels   | Array        | Массив требуемых уровней           |
 | maximum_players  | Int          | Максимальное количество участников |
-| maximum_teams    | Int          | Максимальное количество команд     |
+| maximum_teams    | Int?         | Максимальное количество команд     |
 | price_per_person | String       | Стоимость участия с человека       |
 | currency_type    | String       | Тип валюты                         |
 | payment_type     | String       | Тип способа оплаты                 |
@@ -782,11 +791,11 @@ Authorization: Bearer access_token
 | avatar_url | String | URL аватара хозяина       |
 | level_id   | Int    | Уровень хозяина           |
 
-| Поле       | Тип    | Описание                |
-|------------|--------|-------------------------|
-| court_name | String | Название корта          |
-| name       | String | Локация (страна, город) |
-| court_url  | String | Ссылка на корт          |
+| Поле          | Тип    | Описание                |
+|---------------|--------|-------------------------|
+| court_name    | String | Название корта          |
+| location_name | String | Локация (страна, город) |
+| court_url     | String | Ссылка на корт          |
 
 | Поле       | Тип    | Описание             |
 |------------|--------|----------------------|
@@ -811,7 +820,7 @@ Authorization: Bearer access_token
   "message": "Hey there!",
   "location": {
     "court_name": "Karon",
-    "name": "Russia, Moscow",
+    "location_name": "Russia, Moscow",
     "court_url": "asdfgh"
   },
   "start_time": "2025-07-01 14:30",
@@ -858,7 +867,7 @@ Authorization: Bearer access_token
   "message": "Hey there!",
   "location": {
     "court_name": "Karon",
-    "name": "Russia, Moscow",
+    "location_name": "Russia, Moscow",
     "court_url": "asdfgh"
   },
   "start_time": "2025-07-01 14:30",
@@ -891,42 +900,42 @@ Authorization: Bearer access_token
 
 ### Получение предстоящих игр, созданных пользователем GET /games/my-games
 
-| Поле        | Тип                | Описание        |
-|-------------|--------------------|-----------------|
-| games       | Array\<Game>       | Массив игр      |
-| tournaments | Array\<Tournament> | Массив турниров |
+| Поле        | Тип   | Описание                                                 |
+|-------------|-------|----------------------------------------------------------|
+| games       | Array | Массив предстоящих игр, которые пользователь создал      |
+| tournaments | Array | Массив предстоящих турниров, которые пользователь создал |
 
-| Поле       | Тип    | Описание                      |
-|------------|--------|-------------------------------|
-| game_id    | Int    | Уникальный идентификатор игры |
-| host       | Object | Хозяин игры                   |
-| location   | Object | Местоположение игры/турнира   |
-| message    | String | Описание / сообщение          |
-| start_time | String | Время начала                  |
-| end_time   | String | Время окончания               |
+| Поле       | Тип    | Описание                                          |
+|------------|--------|---------------------------------------------------|
+| game_id    | Int    | Идентификатор игры                                |
+| host       | Object | Хост игры                                         |
+| location   | Object | Местоположение                                    |
+| message    | String | Сообщение, которое оставил хост при создание игры |
+| start_time | String | Время и дата начала игры                          |
+| end_time   | String | Время и дата конца игры                           |
 
-| Поле          | Тип    | Описание                         |
-|---------------|--------|----------------------------------|
-| tournament_id | Int    | Уникальный идентификатор турнира |
-| host          | Object | Хозяин игры                      |
-| location      | Object | Местоположение игры/турнира      |
-| message       | String | Описание / сообщение             |
-| start_time    | String | Время начала                     |
-| end_time      | String | Время окончания                  |
+| Поле          | Тип    | Описание                                             |
+|---------------|--------|------------------------------------------------------|
+| tournament_id | Int    | Идентификатор турнира                                |
+| host          | Object | Хост турнира                                         |
+| location      | Object | Местоположение                                       |
+| message       | String | Сообщение, которое оставил хост при создание турнира |
+| start_time    | String | Время и дата начала турнира                          |
+| end_time      | String | Время и дата конца турнира                           |
 
-| Поле       | Тип    | Описание                   |
-|------------|--------|----------------------------|
-| user_id    | Int    | Идентификатор пользователя |
-| first_name | String | Имя пользователя           |
-| last_name  | String | Фамилия пользователя       |
-| avatar_url | String | URL аватара                |
-| level      | String | Уровень пользователя       |
+| Поле       | Тип    | Описание            |
+|------------|--------|---------------------|
+| user_id    | Int    | Идентификатор хоста |
+| first_name | String | Имя хоста           |
+| last_name  | String | Фамилия хоста       |
+| avatar_url | String | URL аватара хоста   |
+| level      | String | Уровень хоста       |
 
-| Поле       | Тип    | Описание                             |
-|------------|--------|--------------------------------------|
-| court_name | String | Название корта                       |
-| name       | String | Локация (например, "Россия, Москва") |
-| court_url  | String | Ссылка на корт                       |
+| Поле          | Тип    | Описание       |
+|---------------|--------|----------------|
+| court_name    | String | Название корта |
+| location_name | String | Локация корта  |
+| court_url     | String | URL корта      |
 
 Тело ответа
 
@@ -944,7 +953,7 @@ Authorization: Bearer access_token
       },
       "location": {
         "court_name": "Karon",
-        "name": "Russia, Moscow",
+        "location_name": "Russia, Moscow",
         "court_url": "asdfgh"
       },
       "message": "Hey there!",
@@ -964,7 +973,7 @@ Authorization: Bearer access_token
       },
       "location": {
         "court_name": "Karon",
-        "name": "Russia, Moscow",
+        "location_name": "Russia, Moscow",
         "court_url": "asdfgh"
       },
       "message": "Hey there!",
@@ -984,6 +993,43 @@ Authorization: Bearer access_token
 
 ### Получение всех прошедших игр GET /games/archive
 
+| Поле        | Тип   | Описание                  |
+|-------------|-------|---------------------------|
+| games       | Array | Массив прошедших игр      |
+| tournaments | Array | Массив прошедших турниров |
+
+| Поле       | Тип    | Описание                                          |
+|------------|--------|---------------------------------------------------|
+| game_id    | Int    | Идентификатор игры                                |
+| host       | Object | Хост игры                                         |
+| location   | Object | Местоположение                                    |
+| message    | String | Сообщение, которое оставил хост при создание игры |
+| start_time | String | Время и дата начала игры                          |
+| end_time   | String | Время и дата конца игры                           |
+
+| Поле          | Тип    | Описание                                             |
+|---------------|--------|------------------------------------------------------|
+| tournament_id | Int    | Идентификатор турнира                                |
+| host          | Object | Хост турнира                                         |
+| location      | Object | Местоположение                                       |
+| message       | String | Сообщение, которое оставил хост при создание турнира |
+| start_time    | String | Время и дата начала турнира                          |
+| end_time      | String | Время и дата конца турнира                           |
+
+| Поле       | Тип    | Описание            |
+|------------|--------|---------------------|
+| user_id    | Int    | Идентификатор хоста |
+| first_name | String | Имя хоста           |
+| last_name  | String | Фамилия хоста       |
+| avatar_url | String | URL аватара хоста   |
+| level      | String | Уровень хоста       |
+
+| Поле          | Тип    | Описание       |
+|---------------|--------|----------------|
+| court_name    | String | Название корта |
+| location_name | String | Локация корта  |
+| court_url     | String | URL корта      |
+
 Тело ответа
 
 ```json
@@ -1000,7 +1046,7 @@ Authorization: Bearer access_token
       },
       "location": {
         "court_name": "Karon",
-        "name": "Russia, Moscow",
+        "location_name": "Russia, Moscow",
         "court_url": "asdfgh"
       },
       "message": "Hey there!",
@@ -1020,7 +1066,7 @@ Authorization: Bearer access_token
       },
       "location": {
         "court_name": "Karon",
-        "name": "Russia, Moscow",
+        "location_name": "Russia, Moscow",
         "court_url": "asdfgh"
       },
       "message": "Hey there!",
@@ -1033,6 +1079,43 @@ Authorization: Bearer access_token
 
 ### Получение игр, на которые пригласили игрока, GET /games/invites
 
+| Поле        | Тип   | Описание                                             |
+|-------------|-------|------------------------------------------------------|
+| games       | Array | Массив игр, в которые пользователя пригласисили      |
+| tournaments | Array | Массив турниров, в которые пользователя пригласисили |
+
+| Поле       | Тип    | Описание                                          |
+|------------|--------|---------------------------------------------------|
+| game_id    | Int    | Идентификатор игры                                |
+| host       | Object | Хост игры                                         |
+| location   | Object | Местоположение                                    |
+| message    | String | Сообщение, которое оставил хост при создание игры |
+| start_time | String | Время и дата начала игры                          |
+| end_time   | String | Время и дата конца игры                           |
+
+| Поле          | Тип    | Описание                                             |
+|---------------|--------|------------------------------------------------------|
+| tournament_id | Int    | Идентификатор турнира                                |
+| host          | Object | Хост турнира                                         |
+| location      | Object | Местоположение                                       |
+| message       | String | Сообщение, которое оставил хост при создание турнира |
+| start_time    | String | Время и дата начала турнира                          |
+| end_time      | String | Время и дата конца турнира                           |
+
+| Поле       | Тип    | Описание            |
+|------------|--------|---------------------|
+| user_id    | Int    | Идентификатор хоста |
+| first_name | String | Имя хоста           |
+| last_name  | String | Фамилия хоста       |
+| avatar_url | String | URL аватара хоста   |
+| level      | String | Уровень хоста       |
+
+| Поле          | Тип    | Описание       |
+|---------------|--------|----------------|
+| court_name    | String | Название корта |
+| location_name | String | Локация корта  |
+| court_url     | String | URL корта      |
+
 Тело ответа
 
 ```json
@@ -1049,7 +1132,7 @@ Authorization: Bearer access_token
       },
       "location": {
         "court_name": "Karon",
-        "name": "Russia, Moscow",
+        "location_name": "Russia, Moscow",
         "court_url": "asdfgh"
       },
       "message": "Hey there!",
@@ -1069,7 +1152,7 @@ Authorization: Bearer access_token
       },
       "location": {
         "court_name": "Karon",
-        "name": "Russia, Moscow",
+        "location_name": "Russia, Moscow",
         "court_url": "asdfgh"
       },
       "message": "Hey there!",
@@ -1082,6 +1165,43 @@ Authorization: Bearer access_token
 
 ### Получение предстоящих игр GET /games/upcoming
 
+| Поле        | Тип   | Описание                    |
+|-------------|-------|-----------------------------|
+| games       | Array | Массив предстоящих игр      |
+| tournaments | Array | Массив предстоящих турниров |
+
+| Поле       | Тип    | Описание                                          |
+|------------|--------|---------------------------------------------------|
+| game_id    | Int    | Идентификатор игры                                |
+| host       | Object | Хост игры                                         |
+| location   | Object | Местоположение                                    |
+| message    | String | Сообщение, которое оставил хост при создание игры |
+| start_time | String | Время и дата начала игры                          |
+| end_time   | String | Время и дата конца игры                           |
+
+| Поле          | Тип    | Описание                                             |
+|---------------|--------|------------------------------------------------------|
+| tournament_id | Int    | Идентификатор турнира                                |
+| host          | Object | Хост турнира                                         |
+| location      | Object | Местоположение                                       |
+| message       | String | Сообщение, которое оставил хост при создание турнира |
+| start_time    | String | Время и дата начала турнира                          |
+| end_time      | String | Время и дата конца турнира                           |
+
+| Поле       | Тип    | Описание            |
+|------------|--------|---------------------|
+| user_id    | Int    | Идентификатор хоста |
+| first_name | String | Имя хоста           |
+| last_name  | String | Фамилия хоста       |
+| avatar_url | String | URL аватара хоста   |
+| level      | String | Уровень хоста       |
+
+| Поле          | Тип    | Описание       |
+|---------------|--------|----------------|
+| court_name    | String | Название корта |
+| location_name | String | Локация корта  |
+| court_url     | String | URL корта      |
+
 Тело ответа
 
 ```json
@@ -1098,7 +1218,7 @@ Authorization: Bearer access_token
       },
       "location": {
         "court_name": "Karon",
-        "name": "Russia, Moscow",
+        "location_name": "Russia, Moscow",
         "court_url": "asdfgh"
       },
       "message": "Hey there!",
@@ -1118,7 +1238,7 @@ Authorization: Bearer access_token
       },
       "location": {
         "court_name": "Karon",
-        "name": "Russia, Moscow",
+        "location_name": "Russia, Moscow",
         "court_url": "asdfgh"
       },
       "message": "Hey there!",
@@ -1131,30 +1251,60 @@ Authorization: Bearer access_token
 
 ### Присоединение к игре POST /games/{game_id}/join-game
 
+| Поле             | Тип     | Описание                               |
+|------------------|---------|----------------------------------------|
+| game_id          | Int     | Идентификатор игры                     |
+| is_joined        | Boolean | Успешно ли игрок присоединился или нет |
+| is_private       | Boolean | Приватная игра или публичная           |
+| location         | Object  | Локация игры                           |
+| start_time       | String  | Дата и время начала игры               |
+| end_time         | String  | Дата и время конца игры                |
+| levels           | Array   | Массив уровней                         |
+| gender           | String  | Требуемый пол для игры                 |
+| payment_type     | String  | Тип оплата                             |
+| payment_account  | String  | Аккаунт для оплаты                     |
+| currency_type    | String  | Тип валюты                             |
+| price_per_person | String  | Цена за человека                       |
+| maximum_players  | Int     | Максимальное количество игроков        |
+
+| Поле          | Тип    | Описание       |
+|---------------|--------|----------------|
+| court_name    | String | Название корта |
+| location_name | String | Локация корта  |
+| court_url     | String | URL корта      |
+
 Тело ответа
 
 ```json
 {
+  "game_id": 0,
   "is_joined": true,
+  "is_private": false,
   "location": {
     "court_name": "Karon",
-    "name": "Russia, Moscow",
+    "location_name": "Russia, Moscow",
     "court_url": "asdfgh"
   },
   "start_time": "2025-07-01 14:30",
   "end_time": "2025-07-01 14:30",
-  "level": "PRO",
+  "levels": [
+    "PRO"
+  ],
   "gender": "MEN",
   "payment_type": "REVOLUT",
   "payment_account": "1234?",
   "currency_type": "EUR",
   "price_per_person": "5",
-  "maximum_players": 4,
-  "is_private": false
+  "maximum_players": 4
 }
 ```
 
 ### Присоединение к турниру POST /tournaments/{tournament_id}/join-tournament
+
+| Поле          | Тип     | Описание                                          |
+|---------------|---------|---------------------------------------------------|
+| is_individual | Boolean | Индивидуальный или командный турнир               |
+| team_id       | Int?    | Если командный, то передать идентификатор команды |
 
 Тело запроса
 
@@ -1165,32 +1315,68 @@ Authorization: Bearer access_token
 }
 ```
 
+| Поле             | Тип     | Описание                               |
+|------------------|---------|----------------------------------------|
+| tournament_id    | Int     | Идентификатор турнира                  |
+| is_joined        | Boolean | Успешно ли игрок присоединился или нет |
+| is_individual    | Boolean | Индивидуальный или командный турнир    |
+| location         | Object  | Локация турнира                        |
+| start_time       | String  | Дата и время начала турнира            |
+| end_time         | String  | Дата и время конца турнира             |
+| levels           | Array   | Массив уровней                         |
+| gender           | String  | Требуемый пол для турнира              |
+| payment_type     | String  | Тип оплата                             |
+| payment_account  | String  | Аккаунт для оплаты                     |
+| currency_type    | String  | Тип валюты                             |
+| price_per_person | String  | Цена за человека                       |
+| maximum_players  | Int     | Максимальное количество игроков        |
+| maximum_teams    | Int?    | Максимальное количество команд         |
+
+| Поле          | Тип    | Описание       |
+|---------------|--------|----------------|
+| court_name    | String | Название корта |
+| location_name | String | Локация корта  |
+| court_url     | String | URL корта      |
+
 Тело ответа
 
 ```json
 {
   "tournament_id": 0,
   "is_joined": true,
+  "is_individual": true,
   "location": {
     "court_name": "Karon",
-    "name": "Russia, Moscow",
+    "location_name": "Russia, Moscow",
     "court_url": "asdfgh"
   },
   "start_time": "2025-07-01 14:30",
   "end_time": "2025-07-01 14:30",
-  "level": "PRO",
+  "levels": [
+    "PRO"
+  ],
   "gender": "MEN",
   "price_per_person": "5",
   "currency_type": "EUR",
   "payment_type": "REVOLUT",
   "payment_account": "1234?",
   "maximum_players": 4,
-  "maximum_teams": 4,
-  "is_private": false
+  "maximum_teams": 4
 }
 ```
 
 ### Оценка игрока GET /games/{game_id}/rate-players
+
+| Поле    | Тип   | Описание                  |
+|---------|-------|---------------------------|
+| players | Array | Массив игроков для оценки |
+
+| Поле       | Тип    | Описание               |
+|------------|--------|------------------------|
+| player_id  | Int    | Идентификатор игрока   |
+| first_name | String | Имя игрока             |
+| last_name  | String | Фамилия игрока         |
+| level      | String | Текущий уровень игрока |
 
 Тело ответа
 
@@ -1210,7 +1396,16 @@ Authorization: Bearer access_token
 
 ### Оценка игрока POST /games/{game_id}/rate-players
 
-UP, DOWN, CONFIRM
+Типы для оценки: UP, DOWN, CONFIRM
+
+| Поле    | Тип   | Описание                 |
+|---------|-------|--------------------------|
+| players | Array | Массив оцененных игроков |
+
+| Поле          | Тип    | Описание             |
+|---------------|--------|----------------------|
+| player_id     | Int    | Идентификатор игрока |
+| level_changed | String | Оценка игрока        |
 
 Тело запроса
 
@@ -1226,6 +1421,14 @@ UP, DOWN, CONFIRM
 ```
 
 ### Получение инфы есть ли сыгранная игра на оценку GET /games/games-to-rate
+
+| Поле  | Тип   | Описание              |
+|-------|-------|-----------------------|
+| games | Array | Массив игр для оценки |
+
+| Поле    | Тип | Описание           |
+|---------|-----|--------------------|
+| game_id | Int | Идентификатор игры |
 
 ```json
 {
