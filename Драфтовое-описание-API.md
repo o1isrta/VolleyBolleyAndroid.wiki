@@ -477,7 +477,7 @@ Authorization: Bearer access_token
 |-----------|----------|---------|---------|
 | MY        | UPCOMING | ARCHIVE | INVITES |
 
-### Получение списка кортов для создания игры GET /courts?search_query=court_name
+### Получение списка кортов для создания игры GET /courts?search=court_name
 
 Тело ответа
 
