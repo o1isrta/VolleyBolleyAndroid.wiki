@@ -26,9 +26,9 @@ Authorization: Bearer access_token
 
 ## Справочники
 
-### Типы гендера для пользователя и для игр
+### Типы гендера дл игрока и для игр
 
-| Для пользователя |       | Для игр |      |        |
+| Для игрока       |       | Для игр |      |        |
 |------------------|-------|---------|------|--------|
 | MEN              | WOMEN | MIX     | MALE | FEMALE |
 
@@ -50,7 +50,7 @@ Authorization: Bearer access_token
 |----------|----------|------|
 | REVOLUT  | THAIBANK | CASH |
 
-### Получение справочника стран с городами GET /countries
+### Получение справочника стран с городами GET /countries/
 
 | Поле         | Тип    | Описание                    |
 |--------------|--------|-----------------------------|
@@ -80,7 +80,7 @@ Authorization: Bearer access_token
 }
 ````
 
-### Получение валют GET /currency
+### Получение валют GET /currencies/
 
 | currency_type | currency_name |
 |---------------|---------------|
@@ -96,8 +96,17 @@ Authorization: Bearer access_token
 
 ```json
 {
-  "currency_type": "THB",
-  "currency_name": "฿"
+  "currencies": [
+    {
+      "currency_id": 0,
+      "currency_type": "THB",
+      "currency_name": "฿",
+      "country":
+        {
+          "country_id": 0,
+        } 
+    },
+  ]
 }
 ```
 
@@ -115,7 +124,7 @@ Authorization: Bearer access_token
 
 ## Авторизация
 
-### Создание аккаунта или вход в аккаунт POST /users
+### Авторизация через Google POST /auth/google/login/
 
 | Поле     | Тип    | Описание                                              |
 |----------|--------|-------------------------------------------------------|
@@ -129,24 +138,15 @@ Authorization: Bearer access_token
 }
 ````
 
-| Поле         | Тип    | Описание                            |
-|--------------|--------|-------------------------------------|
-| accessToken  | String | Access-токен для авторизации        |
-| refreshToken | String | Refresh-токен для обновления сессии |
-| user         | Object | Объект с информацией о пользователе |
+| Поле          | Тип     | Описание                                                    |
+|---------------|---------|-------------------------------------------------------------|
+| access_token  | str     | Токен для входа в приложение                                |
+| refresh_token | str     | Токен для обновления access_token                           |
+| user_id       | Int     | Идентификатор пользователя                                  |
+| has_player    | Boolean | Признак, показывающий был ли до этого зарегистрирован игрок.|
+| first_name    | String  | Имя пользователя                                            |
+| last_name     | String  | Фамилия пользователя                                        |
 
-| Поле          | Тип     | Описание                                                                                                     |
-|---------------|---------|--------------------------------------------------------------------------------------------------------------|
-| user_id       | Int     | Идентификатор пользователя                                                                                   |
-| is_registered | Boolean | Признак, показывающий был ли до этого зарегестрирован пользователь. Если false - вести на экран регистрации. |
-| avatar        | String? | Url изображения пользователя                                                                                 |
-| first_name    | String? | Имя пользователя                                                                                             |
-| last_name     | String? | Фамилия пользователя                                                                                         |
-| gender        | String? | Гендер                                                                                                       |
-| date_of_birth | String? | Дата рождения пользователя УТОЧНИТЬ ФОРМАТ                                                                   |
-| level         | String? | Уровень игрока                                                                                               |
-| country       | String? | Страна                                                                                                       |
-| city          | String? | Город                                                                                                        |
 
 Тело ответа
 
@@ -156,133 +156,272 @@ Authorization: Bearer access_token
   "refresh_token": "sadjaskdand",
   "user": {
     "user_id": 0,
-    "is_registered": false,
-    "avatar": "url",
     "first_name": "Adam",
     "last_name": "Test",
-    "gender": "MALE",
-    "date_of_birth": "1970-02-20",
-    "level": "LIGHT",
-    "country": "Cyprus",
-    "city": "Paphos"
+    "has_player": false
   }
 }
 ```
+Если has_player == true, то открываем стартовую страницу приложения  
+для аутентифицированного игрока.  
+Если has_player == false, то переадресуем на страницу регистрации.  
 
-### Регистрация или обновление данных о пользователе PATCH /users/me
 
-| Поле          | Тип    | Описание                                 |
-|---------------|--------|------------------------------------------|
-| avatar        | String | Аватар пользователя в виде base64-строки |
-| first_name    | String | Имя пользователя                         |
-| last_name     | String | Фамилия пользователя                     |
-| gender        | String | Гендер                                   |
-| date_of_birth | String | Дата рождения                            |
-| level         | String | Уровень пользователя                     |
-| country_id    | Int    | Идентификатор страны                     |
-| city_id       | Int    | Идентификатор города                     |
+### Регистрация игрока - получение данных для заполнения формы GET /players/register
+
+Заголовок запроса
+```http
+Authorization: Bearer access_token
+```
+
+Тело ответа
+
+````json
+{
+  "user": {
+    "user_id": 0,
+    "first_name": "Adam",
+    "last_name": "Test"
+  }
+}
+````
+
+Далее на фронте предзаполняются поля регистрации игрока  
+(используются first_name, last_name и, например, первая в списке страна и первый ее город.  
+В другие поля подставляются данные по умолчанию)  
+Пользователь может скорректировать все значения.  
+
+
+### Регистрация игрока - отправка данных на бэк для завершения регистрации POST /players/register
+
+
+| Поле          | Тип     | Описание                                              |
+|---------------|---------|-------------------------------------------------------|
+| first_name    | String  | Имя игрока                                            |
+| last_name     | String  | Фамилия игрока                                        |
+| gender        | String  | Гендер                                                |
+| date_of_birth | String  | Дата рождения игрока ФОРМАТ json, как в примере       |
+| level         | String  | Уровень игрока                                        |
+| country_id    | Int     | Идентификатор страны                                  |
+| city_id       | Int     | Идентификатор города                                  |
 
 Тело запроса
 
 ```json
 {
-  "avatar": "base_64_img",
-  "first_name": "Adam",
-  "last_name": "Test",
-  "gender": "MALE",
-  "date_of_birth": "1970-02-20",
-  "level": "LIGHT",
-  "country_id": 1,
-  "city_id": 1
-}
-```
-
-| Поле         | Тип    | Описание                            |
-|--------------|--------|-------------------------------------|
-| accessToken  | String | Access-токен для авторизации        |
-| refreshToken | String | Refresh-токен для обновления сессии |
-| user         | Object | Объект с информацией о пользователе |
-
-| Поле          | Тип     | Описание                                                                                                     |
-|---------------|---------|--------------------------------------------------------------------------------------------------------------|
-| user_id       | Int     | Идентификатор пользователя                                                                                   |
-| is_registered | Boolean | Признак, показывающий был ли до этого зарегестрирован пользователь. Если false - вести на экран регистрации. |
-| avatar        | String? | Url изображения пользователя                                                                                 |
-| first_name    | String? | Имя пользователя                                                                                             |
-| last_name     | String? | Фамилия пользователя                                                                                         |
-| gender        | String? | Гендер                                                                                                       |
-| date_of_birth | String? | Дата рождения пользователя УТОЧНИТЬ ФОРМАТ                                                                   |
-| level         | String? | Уровень                                                                                                      |
-| country       | String? | Страна                                                                                                       |
-| city          | String? | Город                                                                                                        |
-
-Тело ответа
-
-```json
-{
-  "access_token": "asdaskldmacmz",
-  "refresh_token": "sadjaskdand",
-  "user": {
-    "user_id": 0,
-    "is_registered": true,
-    "avatar": "url",
+  "player": {
     "first_name": "Adam",
     "last_name": "Test",
     "gender": "MALE",
     "date_of_birth": "1970-02-20",
     "level": "LIGHT",
-    "country": "Cyprus",
-    "city": "Paphos"
+    "player_location": {
+      "country_id": 0,
+      "cities": {
+        "city_id": 0 
+      }
+    }
+  }
+}
+```
+Тело ответа
+
+```json
+{
+  "player": {
+    "player_id": 0,
+    "first_name": "Adam",
+    "last_name": "Test",
+    "gender": "MALE",
+    "date_of_birth": "1970-02-20",
+    "level": "LIGHT",
+    "player_location": {
+      "country_id": 0,
+      "cities": {
+        "city_id": 0 
+      }
+    },
+    "avatar": "url",
   }
 }
 ```
 
-### Удаление пользователя DELETE /users/me
-
 ## Профиль
 
-### Получение пользователя по id GET /users/me
+### Получение собственного профиля игроком GET /players/me
 
 | Поле            | Тип     | Описание                      |
 |-----------------|---------|-------------------------------|
-| first_name      | String  | Имя пользователя              |
-| last_name       | String  | Фамилия пользователя          |
-| gender          | String  | Пол пользователя              |
+| first_name      | String  | Имя игрока                    |
+| last_name       | String  | Фамилия игрока                |
+| gender          | String  | Пол игрока                    |
 | payment_type    | String  | Тип оплаты                    |
 | payment_account | String  | Значение оплаты или реквизиты |
-| date_of_birth   | String  | Дата рождения пользователя    |
-| level           | String  | Уровень пользователя          |
+| date_of_birth   | String  | Дата рождения игрока          |
+| level           | String  | Уровень игрока                |
 | country         | String  | Страна                        |
 | city            | String  | Город                         |
-| avatar_url      | String? | URL изображения пользователя  |
+| avatar_url      | String  | URL изображения игрока        |
+
 
 Тело ответа
 
 ```json
 {
-  "first_name": "Adam",
-  "last_name": "Test",
-  "gender": "MALE",
-  "payments": [
-    {
-      "payment_type": "REVOLUT",
-      "payment_account": "1234?"
-    }
-  ],
-  "date_of_birth": "1970-02-20",
-  "level": "LIGHT",
-  "country": "Cyprus",
-  "city": "Paphos",
-  "avatar_url": "url"
+  "player": {
+    "player_id": 0,
+    "first_name": "Adam",
+    "last_name": "Test",
+    "gender": "MALE",
+    "date_of_birth": "1970-02-20",
+    "level": "LIGHT",
+    "player_location": {
+      "country_id": 0,
+      "cities": {
+        "city_id": 0 
+      }
+    },
+    "avatar": "url",
+  }
 }
 ```
 
-### Получение платежных данных GET /users/payments
+### Обновление данных собственного профиля игроком PATCH /players/me
 
-| Поле            | Тип    | Описание                 |
-|-----------------|--------|--------------------------|
-| payment_type    | String | Тип способа оплаты       |
-| payment_account | String | Значение способа опалаты |
+| Поле          | Тип    | Описание                                 |
+|---------------|--------|------------------------------------------|
+| first_name    | String | Имя игрока                               |
+| last_name     | String | Фамилия игрока                           |
+| gender        | String | Гендер                                   |
+| date_of_birth | String | Дата рождения                            |
+| level         | String | Уровень игрока                           |
+| country_id    | Int    | Идентификатор страны                     |
+| city_id       | Int    | Идентификатор города                     |
+
+
+Тело запроса
+Все поля опциональны, т.е. можно передать лишь некоторые из них.
+
+```json
+{
+  "player": {
+    "first_name": "Adam",
+    "last_name": "Test",
+    "gender": "MALE",
+    "date_of_birth": "1970-02-20",
+    "level": "LIGHT",
+    "player_location": {
+      "country_id": 0,
+      "cities": {
+        "city_id": 0 
+      }
+    }
+  }
+}
+```
+
+Тело ответа
+
+```json
+{
+  "player": {
+    "player_id": 0,
+    "first_name": "Adam",
+    "last_name": "Test",
+    "gender": "MALE",
+    "date_of_birth": "1970-02-20",
+    "level": "LIGHT",
+    "player_location": {
+      "country_id": 0,
+      "cities": {
+        "city_id": 0 
+      }
+    },
+    "avatar": "url",
+  }
+}
+```
+
+### Удаление игрока DELETE /players/me
+
+Без тела запроса
+
+## Редактирование и удаление аватара
+
+### Редактирование аватара PUT /players/me/avatar
+
+| Поле          | Тип    | Описание                                |
+|---------------|--------|-----------------------------------------|
+| avatar        | String | Авата игрока в виде base64-строки или   |
+|               |        | url-строки                              |
+
+
+Если нужно отредактировать аватар
+Тело запроса
+
+```json
+{
+  "avatar": "base-64 str"
+}
+```
+Тело ответа
+
+```json
+{
+  "avatar": "url"
+}
+```
+Если нужно удалить аватар
+Тело запроса
+
+```json
+{
+  "avatar": null
+}
+```
+Тело ответа
+
+```json
+{
+  "avatar": null
+}
+```
+
+
+## Просмотр и редактирование платежных данных игрока
+
+### Получение платежных данных GET /players/me/payments
+
+| Поле            | Тип    | Описание                               |
+|-----------------|--------|----------------------------------------|
+| payment_id      | Int    | идентификатор способа оплаты           |
+| payment_type    | String | Тип способа оплаты                     |
+| payment_account | String | Номер счета или id в платежной системе |
+| is_preferred    | Boolean| Предпочитаемый способ оплаты           |
+
+Тело запроса
+
+```json 
+{
+  "payments": [
+    {
+      "payment_id": 0,
+      "payment_type": "REVOLUT",
+      "payment_account": "1234?",
+      "is_preferred": false
+    }
+  ]
+}
+```
+
+### Обновление платежных данных PUT /players/me/payments
+
+| Поле            | Тип    | Описание                               |
+|-----------------|--------|----------------------------------------|
+| payment_id      | Int    | идентификатор способа оплаты           |
+| payment_type    | String | Тип способа оплаты                     |
+| payment_account | String | Номер счета или id в платежной системе |
+| is_preferred    | Boolean| Предпочитаемый способ оплаты           |
 
 Тело запроса
 
@@ -298,174 +437,190 @@ Authorization: Bearer access_token
 }
 ```
 
-### Обновление платежных данных PUT /users/payments
+Тело ответа
 
-| Поле            | Тип    | Описание                 |
-|-----------------|--------|--------------------------|
-| payment_type    | String | Тип способа оплаты       |
-| payment_account | String | Значение способа опалаты |
-
-Тело запроса
-
-```json
+```json 
 {
-  "payment_type": "REVOLUT",
-  "payment_account": "@1234?",
-  "is_preferred": false
+  "payments": [
+    {
+      "payment_id": 0,
+      "payment_type": "REVOLUT",
+      "payment_account": "1234?",
+      "is_preferred": false
+    }
+  ]
 }
 ```
 
-## Пользователи
+## Игроки
 
-### Получение всех пользователей GET /users
+### Получение всех игроков GET /players
 
 | Поле        | Тип     | Описание                                      |
 |-------------|---------|-----------------------------------------------|
-| user_id     | Int     | Идентификатор пользователя                    |
-| first_name  | String  | Имя пользователя                              |
-| last_name   | String  | Фамилия пользователя                          |
-| avatar_url  | String  | Url аватара пользователя                      |
-| is_favorite | Boolean | Признак находится ли пользователь в избранном |
+| player_id   | Int     | Идентификатор игрока                          |
+| first_name  | String  | Имя игрока                                    |
+| last_name   | String  | Фамилия игрока                                |
+| avatar      | String  | Url аватар игрока                             |
+| is_favorite | Boolean | Признак находится ли игрок в избранном        |
 | level       | String  | Уровень                                       |
 
 Тело ответа
 
 ```json
-[
-  {
-    "user_id": 0,
-    "first_name": "Test",
-    "last_name": "Test",
-    "avatar_url": "url",
-    "is_favorite": false,
-    "level": "LIGHT"
-  }
-]
+{
+  "players": [
+    {
+      "player_id": 0,
+      "first_name": "Test",
+      "last_name": "Test",
+      "avatar": "url",
+      "is_favorite": false,
+      "level": "LIGHT"
+    },
+  ]
+}
 ```
 
-### Поиск пользователя по имени и  фамилии Get /users/?search=name
+### Поиск игрока по Имени и Фамилии Get /players/?search=name 
 
-**В начале списка должны идти избранные пользователи**
+**В начале списка должны идти избранные игроки**
 
 | Поле        | Тип     | Описание                                      |
 |-------------|---------|-----------------------------------------------|
-| user_id     | Int     | Идентификатор пользователя                    |
-| first_name  | String  | Имя пользователя                              |
-| last_name   | String  | Фамилия пользователя                          |
-| avatar_url  | String  | Url аватара пользователя                      |
+| player_id   | Int     | Идентификатор игрок                           |
+| first_name  | String  | Имя игрока                                    |
+| last_name   | String  | Фамилия игрока                                |
+| avatar_url  | String  | Url аватар игрока                             |
 | is_favorite | Boolean | Признак находится ли пользователь в избранном |
 | level       | String  | Уровень                                       |
 
 Тело ответа
 
 ```json
-[
-  {
-    "user_id": 0,
+{
+  "players": [
+    {
+      "player_id": 0,
+      "first_name": "Test",
+      "last_name": "Test",
+      "avatar": "url",
+      "is_favorite": false,
+      "level": "LIGHT"
+    },
+  ]
+}
+```
+
+### Добавить в избранное POST /players/{player_id}/favorite
+
+| Поле        | Тип     | Описание                                      |
+|-------------|---------|-----------------------------------------------|
+| player_id   | Int     | Идентификатор игрока                          |
+| first_name  | String  | Имя игрока                                    |
+| last_name   | String  | Фамилия игрока                                |
+| avatar_url  | String  | Url аватар игрока                             |
+| is_favorite | Boolean | Признак находится ли игрок в избранном        |
+| level       | String  | Уровень                                       |
+
+Тело запроса пустое
+
+Тело ответа
+
+```json
+{
+  "player": {
+    "player_id": 0,
     "first_name": "Test",
     "last_name": "Test",
     "avatar_url": "url",
-    "is_favorite": false,
+    "is_favorite": true,
     "level": "PRO"
   }
-]
-
+}
 ```
 
-### Добавить в избранное POST /users/{user_id}/favorite
+### Удалить из избранного DELETE /players/{player_id}/favorite
 
-| Поле        | Тип     | Описание                                      |
-|-------------|---------|-----------------------------------------------|
-| user_id     | Int     | Идентификатор пользователя                    |
-| first_name  | String  | Имя пользователя                              |
-| last_name   | String  | Фамилия пользователя                          |
-| avatar_url  | String  | Url аватара пользователя                      |
-| is_favorite | Boolean | Признак находится ли пользователь в избранном |
-| level       | String  | Уровень                                       |
+| Поле        | Тип     | Описание                               |
+|-------------|---------|----------------------------------------|
+| player_id   | Int     | Идентификатор игрока                   |
+| first_name  | String  | Имя игрока                             |
+| last_name   | String  | Фамилия игрока                         |
+| avatar_url  | String  | Url аватар игрока                      |
+| is_favorite | Boolean | Признак находится ли игрок в избранном |
+| level       | String  | Уровень                                |
+
+Тело запроса пустое
 
 Тело ответа
 
 ```json
 {
-  "user_id": 0,
-  "first_name": "Test",
-  "last_name": "Test",
-  "avatar_url": "url",
-  "is_favorite": true,
-  "level": "PRO"
+  "player": {
+    "player_id": 0,
+    "first_name": "Test",
+    "last_name": "Test",
+    "avatar_url": "url",
+    "is_favorite": true,
+    "level": "PRO"
+  }
 }
 ```
 
-### Удалить из избранного DELETE /users/{user_id}/favorite
-
-| Поле        | Тип     | Описание                                      |
-|-------------|---------|-----------------------------------------------|
-| user_id     | Int     | Идентификатор пользователя                    |
-| first_name  | String  | Имя пользователя                              |
-| last_name   | String  | Фамилия пользователя                          |
-| avatar_url  | String  | Url аватара пользователя                      |
-| is_favorite | Boolean | Признак находится ли пользователь в избранном |
-| level       | String  | Уровень                                       |
-
-````json
-{
-  "user_id": 0,
-  "first_name": "Test",
-  "last_name": "Test",
-  "avatar_url": "url",
-  "is_favorite": false,
-  "level": "PRO"
-}
-````
-
-### Получение информации о пользователе Get /users/{user_id}
+### Получение информации об игроке Get /players/{player_id}
 
 | Поле            | Тип     | Описание                                                      |
 |-----------------|---------|---------------------------------------------------------------|
-| User            | Object  | Сущность пользователя                                         |
-| user_id         | Int     | Уникальный идентификатор пользователя                         |
-| first_name      | String  | Имя пользователя                                              |
-| last_name       | String  | Фамилия пользователя                                          |
-| avatar_url      | String? | URL аватарки пользователя (может быть null, если не задана)   |
+| player          | Object  | Сущность игрока                                               |
+| player_id       | Int     | Уникальный идентификатор игрока                               |
+| first_name      | String  | Имя игрока                                                    |
+| last_name       | String  | Фамилия игрока                                                |
+| avatar          | String  | URL аватарка игрока (может быть null, если не задана)         |
 | is_favorite     | Boolean | Признак, добавлен ли пользователь в избранное                 |
 | level           | String  | Уровень                                                       |
-| latest_activity | Array   | Массив последних активностей пользователя (может быть пустым) |
+| latest_activity | Array   | Массив последних активностей игрока (может быть пустым)       |
 
 | Поле            | Тип      | Описание                                                      |
 |-----------------|----------|---------------------------------------------------------------|
 | event_timestamp | String   | Дата и время события                                          |
-| location        | Location | Объект с координатами и описанием места проведения активности |
+| court           | Object   | Корт с описанием места проведения активности                  |
 
-| Поле       | Тип    | Описание                                             |
-|------------|--------|------------------------------------------------------|
-| longitude  | Double | Долгота в десятичном формате                         |
-| latitude   | Double | Широта в десятичном формате                          |
-| court_name | String | Название корта или места, где происходила активность |
-| name       | String | Полное название локации (например, город, страна)    |
+| Поле           | Тип    | Описание                                             |
+|----------------|--------|------------------------------------------------------|
+| coordinates    | Object | Объект с координатами                                |
+| longitude      | Float  | Долгота в десятичном формате                         |
+| latitude       | Float  | Широта в десятичном формате                          |
+| court_name     | String | Название корта или места, где происходила активность |
+| court_location | String | Полное название локации (например, город, страна)    |
 
 Тело ответа
 
 ```json
 {
-  "user": {
-    "user_id": 0,
+  "player": {
+    "player_id": 0,
     "first_name": "Test",
     "last_name": "Test",
-    "avatar_url": "url",
+    "avatar": "url",
     "is_favorite": false,
     "level": "PRO",
-    "latest_activity": [
-      {
-        "event_timestamp": "2025-07-12T14:23:45Z",
-        "location": {
+  },
+  "latest_activities": [
+    {
+      "event_timestamp": "2025-07-12T14:23:45Z",
+      "court": {
+        "court_id": 0,
+        "coordinates": {
+          "coordinate_id": 0,
           "longitude": 0.1,
           "latitude": 0.1,
-          "court_name": "Karon",
-          "name": "Russia, Moscow"
-        }
+        },
+        "court_name": "Karon",
+        "court_location": "66 Kata Rd, Karon, Mueang"
       }
-    ]
-  }
+    }
+  ]
 }
 ```
 
@@ -477,7 +632,10 @@ Authorization: Bearer access_token
 |-----------|----------|---------|---------|
 | MY        | UPCOMING | ARCHIVE | INVITES |
 
-### Получение списка кортов для создания игры GET /courts?search_query=court_name
+### Получение списка кортов для создания игры GET /courts/?search_query=court_name
+
+TODO: Требуется уточнить порядок формирования URL для поиска и фильтрации,  
+исходя из локации пользователя и его текущих координат
 
 Тело ответа
 
@@ -486,10 +644,10 @@ Authorization: Bearer access_token
 | court_id          | Int             | Уникальный идентификатор корта                             |
 | price_description | String?         | Описание стоимости аренды (может содержать переносы строк) |
 | description       | String?         | Описание корта                                             |
-| contact_list      | Array<Contact>? | Список контактной информации                               |
-| photo_url         | String?         | URL фотографии корта                                       |
-| tag_list          | Array<Tag>?     | Список тегов, описывающих корт                             |
-| location          | Location        | Объект с координатами и описанием места                    |
+| contacts          | Array<Contact>? | Список контактной информации                               |
+| photo             | String?         | URL фотографии корта                                       |
+| tags              | Array<Tag>?     | Список тегов, описывающих корт                             |
+| coordinates       | Location        | Объект с координатами и описанием места                    |
 
 | Поле         | Тип    | Описание                                         |
 |--------------|--------|--------------------------------------------------|
@@ -505,26 +663,33 @@ Authorization: Bearer access_token
 
 ```json
 {
-  "court_id": 0,
-  "price_description": "20$/60min\n25$/120min",
-  "description": "some",
-  "contact_list": [
+  "courts": [
     {
-      "contact_type": "PHONE",
-      "contact": "+799999999999"
+      "court_id": 0,
+      "price_description": "20$/60min\n25$/120min",
+      "description": "some",
+      "contacts": [
+        { 
+          "contact_id": 0,
+          "contact_type": "PHONE",
+          "contact": "+799999999999"
+        }
+      ],
+      "photo": "url",
+      "tags": [
+        {
+          "tag_id": 0,
+          "tag_name": "4 courts",
+        },
+      ],
+      "coordinates": {
+        "longitude": 0.1,
+        "latitude": 0.1,
+      },
+      "court_name": "Karon",
+      "court_location": "66 Kata Rd, Karon, Mueang"
     }
-  ],
-  "photo_url": "url",
-  "tag_list": [
-    "4 courts",
-    "Outdoor"
-  ],
-  "location": {
-    "longitude": 0.1,
-    "latitude": 0.1,
-    "court_name": "Karon",
-    "location_name": "Russia, Moscow"
-  }
+  ]
 }
 ```
 
@@ -545,28 +710,43 @@ Authorization: Bearer access_token
 | currency_type    | String  | Тип валюты                                        |
 | payment_type     | String  | Тип способа оплаты (например, наличный)           |
 
+
+*При запросе нужно подгрузить данные о предпочтительном виде оплаты игрока и о валюте в стране, где находится корт*
+*Если у игрока это кеш, то нужно дать ему возможность добавить другой способ оплаты*
+*В результате в форму нужно подставить currency_type, payment_type, payment_account для показа на странице*
+*А также currency_id и payment_id в скрытые поля для отправки на бэк*
+*На бэке создатель игры добавляется также в список игроков с пометкой is_host=true*
 Тело запроса
 
 ```json
 {
-  "court_id": 0,
-  "message": "Hi! Just old friends meet at the court, beer afterwards, no entry fee, come see us :)",
-  "start_time": "2025-07-01 14:30",
-  "end_time": "2025-07-01 14:30",
-  "gender": "MEN",
-  "levels": [
-    "PRO"
-  ],
-  "is_private": false,
-  "maximum_players": 5,
-  "price_per_person": "5",
-  "currency_type": "THB",
-  "payment_type": "REVOLUT",
-  "payment_account": "1234?",
-  "player_id": [
-    0,
-    1
-  ]
+  "game": {
+    "court_id": 0,
+    "message": "Hi! Just old friends meet at the court, beer afterwards, no entry fee, come see us :)",
+    "start_time": "2025-07-01 14:30",
+    "end_time": "2025-07-01 14:30",
+    "gender": "MEN",
+    "levels": [
+      "PRO"
+    ],
+    "is_private": false,
+    "maximum_players": 5,
+    "price_per_person": "5",
+    "currency": {
+      "currency_id": 0,
+    },
+    "payment": {
+      "payment_id": 0
+    },
+    "players": [
+      {
+        "player_id": 1,
+      },
+      {
+        "player_id": 2,
+      },
+    ]
+  }
 }
 ```
 
@@ -592,25 +772,45 @@ Authorization: Bearer access_token
 
 ```json
 {
-  "game_id": 0,
-  "court_id": 0,
-  "message": "Hi! Just old friends meet at the court, beer afterwards, no entry fee, come see us :)",
-  "start_time": "2025-07-01 14:30",
-  "end_time": "2025-07-01 14:30",
-  "gender": "MEN",
-  "levels": [
-    "PRO"
-  ],
-  "is_private": false,
-  "maximum_players": 5,
-  "price_per_person": "5",
-  "currency_type": "THB",
-  "payment_type": "REVOLUT",
-  "payment_account": "1234?",
-  "player_id": [
-    0,
-    1
-  ]
+  "game": {
+    "game_id": 0,
+    "court_id": 0,
+    "message": "Hi! Just old friends meet at the court, beer afterwards, no entry fee, come see us :)",
+    "start_time": "2025-07-01 14:30",
+    "end_time": "2025-07-01 14:30",
+    "gender": "MEN",
+    "levels": [
+      "PRO"
+    ],
+    "is_private": false,
+    "maximum_players": 5,
+    "price_per_person": "5",
+    "currency": {
+      "currency_id": 0,
+      "currency_type": "THB"
+    },
+    "payment": {
+      "payment_id": 0,
+      "payment_type": "REVOLUT",
+      "payment_account": "1234?"
+    },
+    "players": [
+      {
+        "player_id": 1,
+        "first_name": "Name",
+        "last_name": "Surname",
+        "level": "PRO",
+        "is_host": true
+      },
+      {
+        "player_id": 2,
+        "first_name": "Name2",
+        "last_name": "Surname2",
+        "level": "PRO",
+        "is_host": false
+      },
+    ]
+  }
 }
 ```
 
@@ -619,19 +819,37 @@ Authorization: Bearer access_token
 | Поле    | Тип            | Описание                    |
 |---------|----------------|-----------------------------|
 | players | Array\<Object> | Список приглашённых игроков |
-| user_id | Int            | Идентификатор пользователя  |
+| player_id | Int            |  игрока  |
 
 Тело запроса
 
-````json
+```json
 {
   "players": [
     {
-      "user_id": 0
+      "player_id": 0
     }
   ]
 }
-````
+```
+
+Тело ответа
+
+```json
+{
+  "players": [
+    {
+      "player_id": 0,
+      "first_name": "Test",
+      "last_name": "Test",
+      "level": "PRO",
+      "is_favorite": true,
+      "is_invited": false,
+    }
+  ]
+}
+```
+# Остановился здесь 
 
 ### Создание турнира POST /tournaments
 
@@ -776,7 +994,7 @@ Authorization: Bearer access_token
 
 | Поле       | Тип    | Описание                  |
 |------------|--------|---------------------------|
-| id         | Int    | ID пользователя (хозяина) |
+| id         | Int    | I игрока (хозяина) |
 | first_name | String | Имя хозяина               |
 | last_name  | String | Фамилия хозяина           |
 | avatar_url | String | URL аватара хозяина       |
@@ -916,11 +1134,11 @@ Authorization: Bearer access_token
 
 | Поле       | Тип    | Описание                   |
 |------------|--------|----------------------------|
-| user_id    | Int    | Идентификатор пользователя |
-| first_name | String | Имя пользователя           |
-| last_name  | String | Фамилия пользователя       |
+| user_id    | Int    |  игрока |
+| first_name | String | я игрока           |
+| last_name  | String | Фамилия игрока       |
 | avatar_url | String | URL аватара                |
-| level      | String | Уровень пользователя       |
+| level      | String | ь игрока       |
 
 | Поле       | Тип    | Описание                             |
 |------------|--------|--------------------------------------|
