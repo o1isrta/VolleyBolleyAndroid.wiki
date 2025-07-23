@@ -41,10 +41,10 @@ sealed interface FeatureResponse {
 ```kotlin
 class FeatureKtorNetworkClient : KtorNetworkClient<FeatureRequest, FeatureResponse >()
 ```
-Далее необходимо переопределить методы `sendResponseByType()` и `getResponseBodyByRequestType()`. В первом методе нужно описать структуру запроса к серверу в зависимости от конкретного FeatureRequest, а второй метод описывает какой именно FeatureResponse будет собран и возвращён, основываясь опять таки на FeatureRequest. Выглядеть это условно будет так:
+Далее необходимо переопределить методы `sendRequestByType()` и `getResponseBodyByRequestType()`. В первом методе нужно описать структуру запроса к серверу в зависимости от конкретного FeatureRequest, а второй метод описывает какой именно FeatureResponse будет собран и возвращён, основываясь опять таки на FeatureRequest. Выглядеть это условно будет так:
 ```kotlin
 class FeatureKtorNetworkClient : KtorNetworkClient<FeatureRequest, FeatureResponse >() {
-override suspend fun sendResponseByType(request: FeatureRequest): HttpResponse {
+override suspend fun sendRequestByType(request: FeatureRequest): HttpResponse {
         return httpClient.get("https://baseurl.net/") {
             when (request) {
                 is FeatureRequest.SomeFeatureRequest-> {
@@ -83,7 +83,7 @@ sealed class ApiRequest {
     ): ApiRequest()
 }
 
-//обработка в методе sendResponseByType()
+//обработка в методе sendRequestByType()
     private suspend fun sendValidRequestByType(request: ApiRequest): HttpResponse {
         return httpClient.request {
             when(request) {
