@@ -1,6 +1,7 @@
 # Что осталось
 
 - Добавить запрос по отправке уведомлений - возможно по deeplinks
+- Добавить получение модалки через запрос
 
 Исправить
 
@@ -74,18 +75,18 @@ Authorization: Bearer access_token
 
 ````json
 {
-  "countries": [
-    {
-      "country_id": 0,
-      "country_name": "Cyprus",
-      "cities": [
+    "countries": [
         {
-          "city_id": 0,
-          "city_name": "Paphos"
+            "country_id": 0,
+            "country_name": "Cyprus",
+            "cities": [
+                {
+                    "city_id": 0,
+                    "city_name": "Paphos"
+                }
+            ]
         }
-      ]
-    }
-  ]
+    ]
 }
 ````
 
@@ -105,8 +106,8 @@ Authorization: Bearer access_token
 
 ```json
 {
-  "currency_type": "THB",
-  "currency_name": "฿"
+    "currency_type": "THB",
+    "currency_name": "฿"
 }
 ```
 
@@ -118,13 +119,13 @@ Authorization: Bearer access_token
 
 ````json
 {
-  "faq": "markdown text"
+    "faq": "markdown text"
 }
 ````
 
 ## Авторизация
 
-### Создание аккаунта или вход в аккаунт POST /users
+### Авторизация через Google POST /auth/google/login/
 
 | Поле     | Тип    | Описание                                              |
 |----------|--------|-------------------------------------------------------|
@@ -134,7 +135,7 @@ Authorization: Bearer access_token
 
 ````json
 {
-  "id_token": "kasdkapodkap0-31931"
+    "id_token": "kasdkapodkap0-31931"
 }
 ````
 
@@ -146,7 +147,7 @@ Authorization: Bearer access_token
 
 | Поле          | Тип     | Описание                                                                                                     |
 |---------------|---------|--------------------------------------------------------------------------------------------------------------|
-| user_id       | Int     | Идентификатор пользователя                                                                                   |
+| player_id     | Int     | Идентификатор пользователя                                                                                   |
 | is_registered | Boolean | Признак, показывающий был ли до этого зарегестрирован пользователь. Если false - вести на экран регистрации. |
 | avatar        | String? | Url изображения пользователя                                                                                 |
 | first_name    | String? | Имя пользователя                                                                                             |
@@ -161,20 +162,20 @@ Authorization: Bearer access_token
 
 ```json
 {
-  "access_token": "asdaskldmacmz",
-  "refresh_token": "sadjaskdand",
-  "user": {
-    "user_id": 0,
-    "is_registered": false,
-    "avatar": "url",
-    "first_name": "Adam",
-    "last_name": "Test",
-    "gender": "MALE",
-    "date_of_birth": "1970-02-20",
-    "level": "LIGHT",
-    "country": "Cyprus",
-    "city": "Paphos"
-  }
+    "access_token": "asdaskldmacmz",
+    "refresh_token": "sadjaskdand",
+    "is_registered": true,
+    "player": {
+        "player_id": 0,
+        "avatar": "url",
+        "first_name": "Adam",
+        "last_name": "Test",
+        "gender": "MALE",
+        "date_of_birth": "1970-02-20",
+        "level": "LIGHT",
+        "country": "Cyprus",
+        "city": "Paphos"
+    }
 }
 ```
 
@@ -195,14 +196,14 @@ Authorization: Bearer access_token
 
 ```json
 {
-  "avatar": "base_64_img",
-  "first_name": "Adam",
-  "last_name": "Test",
-  "gender": "MALE",
-  "date_of_birth": "1970-02-20",
-  "level": "LIGHT",
-  "country_id": 1,
-  "city_id": 1
+    "avatar": "base_64_img",
+    "first_name": "Adam",
+    "last_name": "Test",
+    "gender": "MALE",
+    "date_of_birth": "1970-02-20",
+    "level": "LIGHT",
+    "country_id": 1,
+    "city_id": 1
 }
 ```
 
@@ -229,24 +230,69 @@ Authorization: Bearer access_token
 
 ```json
 {
-  "access_token": "asdaskldmacmz",
-  "refresh_token": "sadjaskdand",
-  "user": {
-    "user_id": 0,
-    "is_registered": true,
-    "avatar": "url",
-    "first_name": "Adam",
-    "last_name": "Test",
-    "gender": "MALE",
-    "date_of_birth": "1970-02-20",
-    "level": "LIGHT",
-    "country": "Cyprus",
-    "city": "Paphos"
-  }
+    "access_token": "asdaskldmacmz",
+    "refresh_token": "sadjaskdand",
+    "user": {
+        "user_id": 0,
+        "is_registered": true,
+        "avatar": "url",
+        "first_name": "Adam",
+        "last_name": "Test",
+        "gender": "MALE",
+        "date_of_birth": "1970-02-20",
+        "level": "LIGHT",
+        "country": "Cyprus",
+        "city": "Paphos"
+    }
 }
 ```
 
 ### Удаление пользователя DELETE /users/me
+
+Без тела запроса
+
+### Редактирование аватара PUT /players/me/avatar
+
+| Поле   | Тип    | Описание                              |
+|--------|--------|---------------------------------------|
+| avatar | String | Авата игрока в виде base64-строки или |
+|        |        | url-строки                            |
+
+Если нужно отредактировать аватар
+
+Тело запроса
+
+```json
+{
+    "avatar": "base-64 str"
+}
+```
+
+Тело ответа
+
+```json
+{
+    "avatar": "url"
+}
+```
+
+Если нужно удалить аватар
+
+Тело запроса
+
+```json
+{
+    "avatar": null
+}
+```
+
+Тело ответа
+
+```json
+{
+    "avatar": null
+}
+```
 
 ## Профиль
 
@@ -269,68 +315,94 @@ Authorization: Bearer access_token
 
 ```json
 {
-  "first_name": "Adam",
-  "last_name": "Test",
-  "gender": "MALE",
-  "payments": [
-    {
-      "payment_type": "REVOLUT",
-      "payment_account": "1234?"
-    }
-  ],
-  "date_of_birth": "1970-02-20",
-  "level": "LIGHT",
-  "country": "Cyprus",
-  "city": "Paphos",
-  "avatar_url": "url"
+    "first_name": "Adam",
+    "last_name": "Test",
+    "gender": "MALE",
+    "payments": [
+        {
+            "payment_type": "REVOLUT",
+            "payment_account": "1234?"
+        }
+    ],
+    "date_of_birth": "1970-02-20",
+    "level": "LIGHT",
+    "country": "Cyprus",
+    "city": "Paphos",
+    "avatar_url": "url"
 }
 ```
 
-### Получение платежных данных GET /users/payments
+## Просмотр и редактирование платежных данных игрока
 
-| Поле            | Тип    | Описание                 |
-|-----------------|--------|--------------------------|
-| payment_type    | String | Тип способа оплаты       |
-| payment_account | String | Значение способа опалаты |
+### Получение платежных данных GET /players/me/payments
+
+| Поле            | Тип     | Описание                     |
+|-----------------|---------|------------------------------|
+| payment_type    | String  | Тип способа оплаты           |
+| payment_account | String  | Значение способа опалаты     |
+| is_preferred    | Boolean | Предпочитаемый способ оплаты |
 
 Тело запроса
 
 ```json 
 {
-  "payments": [
-    {
-      "payment_type": "REVOLUT",
-      "payment_account": "1234?",
-      "is_preferred": false
-    }
-  ]
+    "payments": [
+        {
+            "payment_id": 0,
+            "payment_type": "REVOLUT",
+            "payment_account": "1234?",
+            "is_preferred": false
+        }
+    ]
 }
 ```
 
-### Обновление платежных данных PUT /users/payments
+### Обновление платежных данных PUT /players/me/payments
 
-| Поле            | Тип    | Описание                 |
-|-----------------|--------|--------------------------|
-| payment_type    | String | Тип способа оплаты       |
-| payment_account | String | Значение способа опалаты |
+| Поле            | Тип     | Описание                               |
+|-----------------|---------|----------------------------------------|
+| payment_id      | Int     | идентификатор способа оплаты           |
+| payment_type    | String  | Тип способа оплаты                     |
+| payment_account | String  | Номер счета или id в платежной системе |
+| is_preferred    | Boolean | Предпочитаемый способ оплаты           |
 
 Тело запроса
 
-```json
+```json 
 {
-  "payment_type": "REVOLUT",
-  "payment_account": "@1234?",
-  "is_preferred": false
+    "payments": [
+        {
+            "payment_id": 0,
+            "payment_type": "REVOLUT",
+            "payment_account": "1234?",
+            "is_preferred": false
+        }
+    ]
 }
 ```
 
-## Пользователи
+Тело ответа
 
-### Получение всех пользователей GET /users
+```json 
+{
+    "payments": [
+        {
+            "payment_id": 0,
+            "payment_type": "REVOLUT",
+            "payment_account": "1234?",
+            "is_preferred": false
+        }
+    ]
+}
+```
+
+## Игроки
+
+### Получение всех пользователей GET /players
 
 | Поле        | Тип     | Описание                                      |
 |-------------|---------|-----------------------------------------------|
-| user_id     | Int     | Идентификатор пользователя                    |
+| player_id   | Int     | Идентификатор пользователя                    |
 | first_name  | String  | Имя пользователя                              |
 | last_name   | String  | Фамилия пользователя                          |
 | avatar_url  | String  | Url аватара пользователя                      |
@@ -340,16 +412,18 @@ Authorization: Bearer access_token
 Тело ответа
 
 ```json
-[
-  {
-    "user_id": 0,
-    "first_name": "Test",
-    "last_name": "Test",
-    "avatar_url": "url",
-    "is_favorite": false,
-    "level": "LIGHT"
-  }
-]
+{
+    "players": [
+        {
+            "player_id": 0,
+            "first_name": "Test",
+            "last_name": "Test",
+            "avatar_url": "url",
+            "is_favorite": false,
+            "level": "LIGHT"
+        }
+    ]
+}
 ```
 
 ### Поиск пользователя по имени и  фамилии Get /users?search=name
@@ -358,7 +432,7 @@ Authorization: Bearer access_token
 
 | Поле        | Тип     | Описание                                      |
 |-------------|---------|-----------------------------------------------|
-| user_id     | Int     | Идентификатор пользователя                    |
+| player_id   | Int     | Идентификатор пользователя                    |
 | first_name  | String  | Имя пользователя                              |
 | last_name   | String  | Фамилия пользователя                          |
 | avatar_url  | String  | Url аватара пользователя                      |
@@ -368,24 +442,25 @@ Authorization: Bearer access_token
 Тело ответа
 
 ```json
-[
-  {
-    "user_id": 0,
-    "first_name": "Test",
-    "last_name": "Test",
-    "avatar_url": "url",
-    "is_favorite": false,
-    "level": "PRO"
-  }
-]
-
+{
+    "players": [
+        {
+            "user_id": 0,
+            "first_name": "Test",
+            "last_name": "Test",
+            "avatar_url": "url",
+            "is_favorite": false,
+            "level": "PRO"
+        }
+    ]
+}
 ```
 
 ### Добавить в избранное POST /users/{user_id}/favorite
 
 | Поле        | Тип     | Описание                                      |
 |-------------|---------|-----------------------------------------------|
-| user_id     | Int     | Идентификатор пользователя                    |
+| player_id   | Int     | Идентификатор пользователя                    |
 | first_name  | String  | Имя пользователя                              |
 | last_name   | String  | Фамилия пользователя                          |
 | avatar_url  | String  | Url аватара пользователя                      |
@@ -396,16 +471,16 @@ Authorization: Bearer access_token
 
 ```json
 {
-  "user_id": 0,
-  "first_name": "Test",
-  "last_name": "Test",
-  "avatar_url": "url",
-  "is_favorite": true,
-  "level": "PRO"
+    "player_id": 0,
+    "first_name": "Test",
+    "last_name": "Test",
+    "avatar_url": "url",
+    "is_favorite": true,
+    "level": "PRO"
 }
 ```
 
-### Удалить из избранного DELETE /users/{user_id}/favorite
+### Удалить из избранного DELETE /users/{player_id}/favorite
 
 | Поле        | Тип     | Описание                                      |
 |-------------|---------|-----------------------------------------------|
@@ -416,18 +491,22 @@ Authorization: Bearer access_token
 | is_favorite | Boolean | Признак находится ли пользователь в избранном |
 | level       | String  | Уровень                                       |
 
+Тело ответа
+
 ````json
 {
-  "user_id": 0,
-  "first_name": "Test",
-  "last_name": "Test",
-  "avatar_url": "url",
-  "is_favorite": false,
-  "level": "PRO"
+    "player": {
+        "player_id": 0,
+        "first_name": "Test",
+        "last_name": "Test",
+        "avatar_url": "url",
+        "is_favorite": true,
+        "level": "PRO"
+    }
 }
 ````
 
-### Получение информации о пользователе Get /users/{user_id}
+### Получение информации о пользователе Get /players/{player_id}
 
 | Поле            | Тип     | Описание                                                      |
 |-----------------|---------|---------------------------------------------------------------|
@@ -456,25 +535,25 @@ Authorization: Bearer access_token
 
 ```json
 {
-  "user": {
-    "user_id": 0,
-    "first_name": "Test",
-    "last_name": "Test",
-    "avatar_url": "url",
-    "is_favorite": false,
-    "level": "PRO",
-    "latest_activity": [
-      {
-        "event_timestamp": "2025-07-12T14:23:45Z",
-        "location": {
-          "longitude": 0.1,
-          "latitude": 0.1,
-          "court_name": "Karon",
-          "location_name": "Russia, Moscow"
-        }
-      }
-    ]
-  }
+    "player": {
+        "player_id": 0,
+        "first_name": "Test",
+        "last_name": "Test",
+        "avatar_url": "url",
+        "is_favorite": false,
+        "level": "PRO",
+        "latest_activity": [
+            {
+                "event_timestamp": "2025-07-12T14:23:45Z",
+                "location": {
+                    "longitude": 0.1,
+                    "latitude": 0.1,
+                    "court_name": "Karon",
+                    "location_name": "Russia, Moscow"
+                }
+            }
+        ]
+    }
 }
 ```
 
@@ -487,6 +566,8 @@ Authorization: Bearer access_token
 | MY        | UPCOMING | ARCHIVE | INVITES |
 
 ### Получение списка кортов для создания игры GET /courts?search=court_name
+
+Бек присылает нам список кортов фильтрованных по локации игрока - либо Кипр, либо остров Тайланда (их сейчас два)
 
 Тело ответа
 
@@ -514,26 +595,26 @@ Authorization: Bearer access_token
 
 ```json
 {
-  "court_id": 0,
-  "price_description": "20$/60min\n25$/120min",
-  "description": "some",
-  "contact_list": [
-    {
-      "contact_type": "PHONE",
-      "contact": "+799999999999"
+    "court_id": 0,
+    "price_description": "20$/60min\n25$/120min",
+    "description": "some",
+    "contact_list": [
+        {
+            "contact_type": "PHONE",
+            "contact": "+799999999999"
+        }
+    ],
+    "photo_url": "url",
+    "tags": [
+        "4 courts",
+        "Outdoor"
+    ],
+    "location": {
+        "longitude": 0.1,
+        "latitude": 0.1,
+        "court_name": "Karon",
+        "location_name": "Russia, Moscow"
     }
-  ],
-  "photo_url": "url",
-  "tag_list": [
-    "4 courts",
-    "Outdoor"
-  ],
-  "location": {
-    "longitude": 0.1,
-    "latitude": 0.1,
-    "court_name": "Karon",
-    "location_name": "Russia, Moscow"
-  }
 }
 ```
 
@@ -558,24 +639,26 @@ Authorization: Bearer access_token
 
 ```json
 {
-  "court_id": 0,
-  "message": "Hi! Just old friends meet at the court, beer afterwards, no entry fee, come see us :)",
-  "start_time": "2025-07-01 14:30",
-  "end_time": "2025-07-01 14:30",
-  "gender": "MEN",
-  "levels": [
-    "PRO"
-  ],
-  "is_private": false,
-  "maximum_players": 5,
-  "price_per_person": "5",
-  "currency_type": "THB",
-  "payment_type": "REVOLUT",
-  "payment_account": "1234?",
-  "player_id": [
-    0,
-    1
-  ]
+    "court_id": 0,
+    "message": "Hi! Just old friends meet at the court, beer afterwards, no entry fee, come see us :)",
+    "start_time": "2025-07-01 14:30",
+    "end_time": "2025-07-01 14:30",
+    "gender": "MEN",
+    "levels": [
+        "PRO"
+    ],
+    "is_private": false,
+    "maximum_players": 5,
+    "price_per_person": "5",
+    "payment_type": "REVOLUT",
+    "players": [
+        {
+            "player_id": 1
+        },
+        {
+            "player_id": 2
+        }
+    ]
 }
 ```
 
@@ -601,25 +684,25 @@ Authorization: Bearer access_token
 
 ```json
 {
-  "game_id": 0,
-  "court_id": 0,
-  "message": "Hi! Just old friends meet at the court, beer afterwards, no entry fee, come see us :)",
-  "start_time": "2025-07-01 14:30",
-  "end_time": "2025-07-01 14:30",
-  "gender": "MEN",
-  "levels": [
-    "PRO"
-  ],
-  "is_private": false,
-  "maximum_players": 5,
-  "price_per_person": "5",
-  "currency_type": "THB",
-  "payment_type": "REVOLUT",
-  "payment_account": "1234?",
-  "player_id": [
-    0,
-    1
-  ]
+    "game_id": 0,
+    "court_id": 0,
+    "message": "Hi! Just old friends meet at the court, beer afterwards, no entry fee, come see us :)",
+    "start_time": "2025-07-01 14:30",
+    "end_time": "2025-07-01 14:30",
+    "gender": "MEN",
+    "levels": [
+        "PRO"
+    ],
+    "is_private": false,
+    "maximum_players": 5,
+    "price_per_person": "5",
+    "currency_type": "THB",
+    "payment_type": "REVOLUT",
+    "payment_account": "1234?",
+    "player_id": [
+        0,
+        1
+    ]
 }
 ```
 
@@ -634,11 +717,11 @@ Authorization: Bearer access_token
 
 ````json
 {
-  "players": [
-    {
-      "user_id": 0
-    }
-  ]
+    "players": [
+        {
+            "user_id": 0
+        }
+    ]
 }
 ````
 
@@ -665,29 +748,29 @@ Authorization: Bearer access_token
 
 ```json
 {
-  "court_id": 0,
-  "message": "Hey everyone! Looking forward to seeing you at the tournament. Water and snacks will be provided by the organizers.",
-  "start_time": "2025-07-01 14:30",
-  "end_time": "2025-07-01 14:30",
-  "is_individual": true,
-  "require_gender": "MEN",
-  "require_levels": [
-    "PRO"
-  ],
-  "maximum_players": 5,
-  "maximum_teams": 0,
-  "price_per_person": "5",
-  "currency_type": "THB",
-  "payment_type": "REVOLUT",
-  "payment_account": "1234?",
-  "teams": [
-    {
-      "player_id": [
-        0,
-        1
-      ]
-    }
-  ]
+    "court_id": 0,
+    "message": "Hey everyone! Looking forward to seeing you at the tournament. Water and snacks will be provided by the organizers.",
+    "start_time": "2025-07-01 14:30",
+    "end_time": "2025-07-01 14:30",
+    "is_individual": true,
+    "require_gender": "MEN",
+    "require_levels": [
+        "PRO"
+    ],
+    "maximum_players": 5,
+    "maximum_teams": 0,
+    "price_per_person": "5",
+    "currency_type": "THB",
+    "payment_type": "REVOLUT",
+    "payment_account": "1234?",
+    "teams": [
+        {
+            "player_id": [
+                0,
+                1
+            ]
+        }
+    ]
 }
 ```
 
@@ -713,31 +796,31 @@ Authorization: Bearer access_token
 
 ```json
 {
-  "tournament_id": 0,
-  "court_id": 0,
-  "message": "Hey everyone! Looking forward to seeing you at the tournament. Water and snacks will be provided by the organizers.",
-  "start_time": "2025-07-01 14:30",
-  "end_time": "2025-07-01 14:30",
-  "is_individual": false,
-  "require_gender": "MEN",
-  "require_levels": [
-    "PRO"
-  ],
-  "maximum_players": 5,
-  "maximum_teams": 0,
-  "price_per_person": "5",
-  "currency_type": "EUR",
-  "payment_type": "REVOLUT",
-  "payment_account": "1234?",
-  "teams": [
-    {
-      "team_id": 0,
-      "player_id": [
-        0,
-        1
-      ]
-    }
-  ]
+    "tournament_id": 0,
+    "court_id": 0,
+    "message": "Hey everyone! Looking forward to seeing you at the tournament. Water and snacks will be provided by the organizers.",
+    "start_time": "2025-07-01 14:30",
+    "end_time": "2025-07-01 14:30",
+    "is_individual": false,
+    "require_gender": "MEN",
+    "require_levels": [
+        "PRO"
+    ],
+    "maximum_players": 5,
+    "maximum_teams": 0,
+    "price_per_person": "5",
+    "currency_type": "EUR",
+    "payment_type": "REVOLUT",
+    "payment_account": "1234?",
+    "teams": [
+        {
+            "team_id": 0,
+            "player_id": [
+                0,
+                1
+            ]
+        }
+    ]
 }
 ```
 
@@ -754,11 +837,11 @@ Authorization: Bearer access_token
 
 ```json
 {
-  "upcoming_game": {
-    "game_id": 0,
-    "start_time": "14:30 10.03.2025"
-  },
-  "invites": 2
+    "upcoming_game": {
+        "game_id": 0,
+        "start_time": "14:30 10.03.2025"
+    },
+    "invites": 2
 }
 ```
 
@@ -808,41 +891,41 @@ Authorization: Bearer access_token
 
 ```json
 {
-  "game_id": 0,
-  "game_type": "MY GAMES",
-  "host": {
-    "id": 0,
-    "first_name": "Test",
-    "last_name": "Test",
-    "avatar_url": "url",
-    "level_type": "PRO"
-  },
-  "message": "Hey there!",
-  "location": {
-    "court_name": "Karon",
-    "location_name": "Russia, Moscow",
-    "court_url": "asdfgh"
-  },
-  "start_time": "2025-07-01 14:30",
-  "end_time": "2025-07-01 14:30",
-  "levels": [
-    "PRO",
-    "LIGHT"
-  ],
-  "gender": "MEN",
-  "price_per_person": "5",
-  "currency_type": "EUR",
-  "payment_type": "REVOLUT",
-  "payment_account": "1234?",
-  "maximum_players": 4,
-  "players": [
-    {
-      "player_id": 0,
-      "first_name": "Test",
-      "last_name": "Test",
-      "level": "PRO"
-    }
-  ]
+    "game_id": 0,
+    "game_type": "MY GAMES",
+    "host": {
+        "id": 0,
+        "first_name": "Test",
+        "last_name": "Test",
+        "avatar_url": "url",
+        "level_type": "PRO"
+    },
+    "message": "Hey there!",
+    "location": {
+        "court_name": "Karon",
+        "location_name": "Russia, Moscow",
+        "court_url": "asdfgh"
+    },
+    "start_time": "2025-07-01 14:30",
+    "end_time": "2025-07-01 14:30",
+    "levels": [
+        "PRO",
+        "LIGHT"
+    ],
+    "gender": "MEN",
+    "price_per_person": "5",
+    "currency_type": "EUR",
+    "payment_type": "REVOLUT",
+    "payment_account": "1234?",
+    "maximum_players": 4,
+    "players": [
+        {
+            "player_id": 0,
+            "first_name": "Test",
+            "last_name": "Test",
+            "level": "PRO"
+        }
+    ]
 }
 ```
 
@@ -854,47 +937,47 @@ Authorization: Bearer access_token
 
 ```json
 {
-  "tournament_id": 0,
-  "is_individual": true,
-  "tournament_type": "INVITES",
-  "host": {
-    "id": 0,
-    "first_name": "Test",
-    "last_name": "Test",
-    "avatar_url": "url",
-    "level": "PRO"
-  },
-  "message": "Hey there!",
-  "location": {
-    "court_name": "Karon",
-    "location_name": "Russia, Moscow",
-    "court_url": "asdfgh"
-  },
-  "start_time": "2025-07-01 14:30",
-  "end_time": "2025-07-01 14:30",
-  "levels": [
-    "PRO"
-  ],
-  "gender": "MEN",
-  "price_per_person": "5",
-  "currency_type": "EUR",
-  "payment_type": "REVOLUT",
-  "payment_account": "1234?",
-  "maximum_players": 4,
-  "maximum_teams": 4,
-  "teams": [
-    {
-      "team_id": 0,
-      "player_id": [
+    "tournament_id": 0,
+    "is_individual": true,
+    "tournament_type": "INVITES",
+    "host": {
+        "id": 0,
+        "first_name": "Test",
+        "last_name": "Test",
+        "avatar_url": "url",
+        "level": "PRO"
+    },
+    "message": "Hey there!",
+    "location": {
+        "court_name": "Karon",
+        "location_name": "Russia, Moscow",
+        "court_url": "asdfgh"
+    },
+    "start_time": "2025-07-01 14:30",
+    "end_time": "2025-07-01 14:30",
+    "levels": [
+        "PRO"
+    ],
+    "gender": "MEN",
+    "price_per_person": "5",
+    "currency_type": "EUR",
+    "payment_type": "REVOLUT",
+    "payment_account": "1234?",
+    "maximum_players": 4,
+    "maximum_teams": 4,
+    "teams": [
         {
-          "player_id": 0,
-          "first_name": "Test",
-          "last_name": "Test",
-          "level": "PRO"
+            "team_id": 0,
+            "player_id": [
+                {
+                    "player_id": 0,
+                    "first_name": "Test",
+                    "last_name": "Test",
+                    "level": "PRO"
+                }
+            ]
         }
-      ]
-    }
-  ]
+    ]
 }
 ```
 
@@ -941,46 +1024,46 @@ Authorization: Bearer access_token
 
 ```json
 {
-  "games": [
-    {
-      "game_id": 0,
-      "host": {
-        "user_id": 0,
-        "first_name": "Test",
-        "last_name": "Test",
-        "avatar_url": "url",
-        "level": "PRO"
-      },
-      "location": {
-        "court_name": "Karon",
-        "location_name": "Russia, Moscow",
-        "court_url": "asdfgh"
-      },
-      "message": "Hey there!",
-      "start_time": "2025-07-01 14:30",
-      "end_time": "2025-07-01 14:30"
-    }
-  ],
-  "tournaments": [
-    {
-      "tournament_id": 0,
-      "host": {
-        "user_id": 0,
-        "first_name": "Test",
-        "last_name": "Test",
-        "avatar_url": "url",
-        "level": "PRO"
-      },
-      "location": {
-        "court_name": "Karon",
-        "location_name": "Russia, Moscow",
-        "court_url": "asdfgh"
-      },
-      "message": "Hey there!",
-      "start_time": "2025-07-01 14:30",
-      "end_time": "2025-07-01 14:30"
-    }
-  ]
+    "games": [
+        {
+            "game_id": 0,
+            "host": {
+                "user_id": 0,
+                "first_name": "Test",
+                "last_name": "Test",
+                "avatar_url": "url",
+                "level": "PRO"
+            },
+            "location": {
+                "court_name": "Karon",
+                "location_name": "Russia, Moscow",
+                "court_url": "asdfgh"
+            },
+            "message": "Hey there!",
+            "start_time": "2025-07-01 14:30",
+            "end_time": "2025-07-01 14:30"
+        }
+    ],
+    "tournaments": [
+        {
+            "tournament_id": 0,
+            "host": {
+                "user_id": 0,
+                "first_name": "Test",
+                "last_name": "Test",
+                "avatar_url": "url",
+                "level": "PRO"
+            },
+            "location": {
+                "court_name": "Karon",
+                "location_name": "Russia, Moscow",
+                "court_url": "asdfgh"
+            },
+            "message": "Hey there!",
+            "start_time": "2025-07-01 14:30",
+            "end_time": "2025-07-01 14:30"
+        }
+    ]
 }
 ```
 
@@ -1034,46 +1117,46 @@ Authorization: Bearer access_token
 
 ```json
 {
-  "games": [
-    {
-      "game_id": 0,
-      "host": {
-        "user_id": 0,
-        "first_name": "Test",
-        "last_name": "Test",
-        "avatar_url": "url",
-        "level": "PRO"
-      },
-      "location": {
-        "court_name": "Karon",
-        "location_name": "Russia, Moscow",
-        "court_url": "asdfgh"
-      },
-      "message": "Hey there!",
-      "start_time": "2025-07-01 14:30",
-      "end_time": "2025-07-01 14:30"
-    }
-  ],
-  "tournaments": [
-    {
-      "tournament_id": 0,
-      "host": {
-        "user_id": 0,
-        "first_name": "Test",
-        "last_name": "Test",
-        "avatar_url": "url",
-        "level": "PRO"
-      },
-      "location": {
-        "court_name": "Karon",
-        "location_name": "Russia, Moscow",
-        "court_url": "asdfgh"
-      },
-      "message": "Hey there!",
-      "start_time": "2025-07-01 14:30",
-      "end_time": "2025-07-01 14:30"
-    }
-  ]
+    "games": [
+        {
+            "game_id": 0,
+            "host": {
+                "user_id": 0,
+                "first_name": "Test",
+                "last_name": "Test",
+                "avatar_url": "url",
+                "level": "PRO"
+            },
+            "location": {
+                "court_name": "Karon",
+                "location_name": "Russia, Moscow",
+                "court_url": "asdfgh"
+            },
+            "message": "Hey there!",
+            "start_time": "2025-07-01 14:30",
+            "end_time": "2025-07-01 14:30"
+        }
+    ],
+    "tournaments": [
+        {
+            "tournament_id": 0,
+            "host": {
+                "user_id": 0,
+                "first_name": "Test",
+                "last_name": "Test",
+                "avatar_url": "url",
+                "level": "PRO"
+            },
+            "location": {
+                "court_name": "Karon",
+                "location_name": "Russia, Moscow",
+                "court_url": "asdfgh"
+            },
+            "message": "Hey there!",
+            "start_time": "2025-07-01 14:30",
+            "end_time": "2025-07-01 14:30"
+        }
+    ]
 }
 ```
 
@@ -1120,46 +1203,46 @@ Authorization: Bearer access_token
 
 ```json
 {
-  "games": [
-    {
-      "game_id": 0,
-      "host": {
-        "user_id": 0,
-        "first_name": "Test",
-        "last_name": "Test",
-        "avatar_url": "url",
-        "level": "PRO"
-      },
-      "location": {
-        "court_name": "Karon",
-        "location_name": "Russia, Moscow",
-        "court_url": "asdfgh"
-      },
-      "message": "Hey there!",
-      "start_time": "2025-07-01 14:30",
-      "end_time": "2025-07-01 14:30"
-    }
-  ],
-  "tournaments": [
-    {
-      "tournament_id": 0,
-      "host": {
-        "user_id": 0,
-        "first_name": "Test",
-        "last_name": "Test",
-        "avatar_url": "url",
-        "level": "PRO"
-      },
-      "location": {
-        "court_name": "Karon",
-        "location_name": "Russia, Moscow",
-        "court_url": "asdfgh"
-      },
-      "message": "Hey there!",
-      "start_time": "2025-07-01 14:30",
-      "end_time": "2025-07-01 14:30"
-    }
-  ]
+    "games": [
+        {
+            "game_id": 0,
+            "host": {
+                "user_id": 0,
+                "first_name": "Test",
+                "last_name": "Test",
+                "avatar_url": "url",
+                "level": "PRO"
+            },
+            "location": {
+                "court_name": "Karon",
+                "location_name": "Russia, Moscow",
+                "court_url": "asdfgh"
+            },
+            "message": "Hey there!",
+            "start_time": "2025-07-01 14:30",
+            "end_time": "2025-07-01 14:30"
+        }
+    ],
+    "tournaments": [
+        {
+            "tournament_id": 0,
+            "host": {
+                "user_id": 0,
+                "first_name": "Test",
+                "last_name": "Test",
+                "avatar_url": "url",
+                "level": "PRO"
+            },
+            "location": {
+                "court_name": "Karon",
+                "location_name": "Russia, Moscow",
+                "court_url": "asdfgh"
+            },
+            "message": "Hey there!",
+            "start_time": "2025-07-01 14:30",
+            "end_time": "2025-07-01 14:30"
+        }
+    ]
 }
 ```
 
@@ -1206,46 +1289,46 @@ Authorization: Bearer access_token
 
 ```json
 {
-  "games": [
-    {
-      "game_id": 0,
-      "host": {
-        "user_id": 0,
-        "first_name": "Test",
-        "last_name": "Test",
-        "avatar_url": "url",
-        "level": "PRO"
-      },
-      "location": {
-        "court_name": "Karon",
-        "location_name": "Russia, Moscow",
-        "court_url": "asdfgh"
-      },
-      "message": "Hey there!",
-      "start_time": "2025-07-01 14:30",
-      "end_time": "2025-07-01 14:30"
-    }
-  ],
-  "tournaments": [
-    {
-      "tournament_id": 0,
-      "host": {
-        "user_id": 0,
-        "first_name": "Test",
-        "last_name": "Test",
-        "avatar_url": "url",
-        "level": "PRO"
-      },
-      "location": {
-        "court_name": "Karon",
-        "location_name": "Russia, Moscow",
-        "court_url": "asdfgh"
-      },
-      "message": "Hey there!",
-      "start_time": "2025-07-01 14:30",
-      "end_time": "2025-07-01 14:30"
-    }
-  ]
+    "games": [
+        {
+            "game_id": 0,
+            "host": {
+                "user_id": 0,
+                "first_name": "Test",
+                "last_name": "Test",
+                "avatar_url": "url",
+                "level": "PRO"
+            },
+            "location": {
+                "court_name": "Karon",
+                "location_name": "Russia, Moscow",
+                "court_url": "asdfgh"
+            },
+            "message": "Hey there!",
+            "start_time": "2025-07-01 14:30",
+            "end_time": "2025-07-01 14:30"
+        }
+    ],
+    "tournaments": [
+        {
+            "tournament_id": 0,
+            "host": {
+                "user_id": 0,
+                "first_name": "Test",
+                "last_name": "Test",
+                "avatar_url": "url",
+                "level": "PRO"
+            },
+            "location": {
+                "court_name": "Karon",
+                "location_name": "Russia, Moscow",
+                "court_url": "asdfgh"
+            },
+            "message": "Hey there!",
+            "start_time": "2025-07-01 14:30",
+            "end_time": "2025-07-01 14:30"
+        }
+    ]
 }
 ```
 
@@ -1277,25 +1360,25 @@ Authorization: Bearer access_token
 
 ```json
 {
-  "game_id": 0,
-  "is_joined": true,
-  "is_private": false,
-  "location": {
-    "court_name": "Karon",
-    "location_name": "Russia, Moscow",
-    "court_url": "asdfgh"
-  },
-  "start_time": "2025-07-01 14:30",
-  "end_time": "2025-07-01 14:30",
-  "levels": [
-    "PRO"
-  ],
-  "gender": "MEN",
-  "payment_type": "REVOLUT",
-  "payment_account": "1234?",
-  "currency_type": "EUR",
-  "price_per_person": "5",
-  "maximum_players": 4
+    "game_id": 0,
+    "is_joined": true,
+    "is_private": false,
+    "location": {
+        "court_name": "Karon",
+        "location_name": "Russia, Moscow",
+        "court_url": "asdfgh"
+    },
+    "start_time": "2025-07-01 14:30",
+    "end_time": "2025-07-01 14:30",
+    "levels": [
+        "PRO"
+    ],
+    "gender": "MEN",
+    "payment_type": "REVOLUT",
+    "payment_account": "1234?",
+    "currency_type": "EUR",
+    "price_per_person": "5",
+    "maximum_players": 4
 }
 ```
 
@@ -1310,8 +1393,8 @@ Authorization: Bearer access_token
 
 ```json
 {
-  "is_individual": true,
-  "team_id": 0
+    "is_individual": true,
+    "team_id": 0
 }
 ```
 
@@ -1342,26 +1425,26 @@ Authorization: Bearer access_token
 
 ```json
 {
-  "tournament_id": 0,
-  "is_joined": true,
-  "is_individual": true,
-  "location": {
-    "court_name": "Karon",
-    "location_name": "Russia, Moscow",
-    "court_url": "asdfgh"
-  },
-  "start_time": "2025-07-01 14:30",
-  "end_time": "2025-07-01 14:30",
-  "levels": [
-    "PRO"
-  ],
-  "gender": "MEN",
-  "price_per_person": "5",
-  "currency_type": "EUR",
-  "payment_type": "REVOLUT",
-  "payment_account": "1234?",
-  "maximum_players": 4,
-  "maximum_teams": 4
+    "tournament_id": 0,
+    "is_joined": true,
+    "is_individual": true,
+    "location": {
+        "court_name": "Karon",
+        "location_name": "Russia, Moscow",
+        "court_url": "asdfgh"
+    },
+    "start_time": "2025-07-01 14:30",
+    "end_time": "2025-07-01 14:30",
+    "levels": [
+        "PRO"
+    ],
+    "gender": "MEN",
+    "price_per_person": "5",
+    "currency_type": "EUR",
+    "payment_type": "REVOLUT",
+    "payment_account": "1234?",
+    "maximum_players": 4,
+    "maximum_teams": 4
 }
 ```
 
@@ -1382,15 +1465,15 @@ Authorization: Bearer access_token
 
 ```json
 {
-  "players": [
-    {
-      "player_id": 0,
-      "first_name": "Test",
-      "last_name": "Test",
-      "avatar_url": "url",
-      "level": "PRO"
-    }
-  ]
+    "players": [
+        {
+            "player_id": 0,
+            "first_name": "Test",
+            "last_name": "Test",
+            "avatar_url": "url",
+            "level": "PRO"
+        }
+    ]
 }
 ```
 
@@ -1411,12 +1494,12 @@ Authorization: Bearer access_token
 
 ```json
 {
-  "players": [
-    {
-      "player_id": 0,
-      "level_changed": "UP"
-    }
-  ]
+    "players": [
+        {
+            "player_id": 0,
+            "level_changed": "UP"
+        }
+    ]
 }
 ```
 
@@ -1432,11 +1515,11 @@ Authorization: Bearer access_token
 
 ```json
 {
-  "games": [
-    {
-      "game_id": 0
-    }
-  ]
+    "games": [
+        {
+            "game_id": 0
+        }
+    ]
 }
 ```
 
