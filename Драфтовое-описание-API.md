@@ -1,7 +1,7 @@
 # Что осталось
 
 - Добавить запрос по отправке уведомлений - решаем с Женей через FCM
-- Deeplinks 
+- Deeplinks
 
 # API
 
@@ -753,7 +753,6 @@ Authorization: Bearer access_token
 | price_per_person | String       | Стоимость участия с человека       |
 | currency_type    | String       | Тип валюты                         |
 | payment_type     | String       | Тип способа оплаты                 |
-| payment_account  | String       | Реквизиты для оплаты               |
 | teams            | Array\<Team> | Список команд                      |
 
 Тело запроса
@@ -774,7 +773,6 @@ Authorization: Bearer access_token
     "price_per_person": "5",
     "currency_type": "THB",
     "payment_type": "REVOLUT",
-    "payment_account": "1234?",
     "teams": [
         {
             "players": [
