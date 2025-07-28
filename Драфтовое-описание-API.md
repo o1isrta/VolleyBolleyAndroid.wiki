@@ -1,12 +1,7 @@
 # Что осталось
 
-- Добавить запрос по отправке уведомлений - возможно по deeplinks
-- Добавить получение модалки через запрос
-
-Исправить
-
-- user поменять на player?
-- нейминг ручек для авторизации и регистрации
+- Добавить запрос по отправке уведомлений - решаем с Женей через FCM
+- Deeplinks 
 
 # API
 
@@ -143,7 +138,7 @@ Authorization: Bearer access_token
 |--------------|--------|-------------------------------------|
 | accessToken  | String | Access-токен для авторизации        |
 | refreshToken | String | Refresh-токен для обновления сессии |
-| user         | Object | Объект с информацией о пользователе |
+| player       | Object | Объект с информацией о пользователе |
 
 | Поле          | Тип     | Описание                                                                                                     |
 |---------------|---------|--------------------------------------------------------------------------------------------------------------|
@@ -179,18 +174,18 @@ Authorization: Bearer access_token
 }
 ```
 
-### Регистрация или обновление данных о пользователе PATCH /users/me
+### Регистрация игрока - отправка данных на бэк для завершения регистрации POST /players/register
 
-| Поле          | Тип    | Описание                                 |
-|---------------|--------|------------------------------------------|
-| avatar        | String | Аватар пользователя в виде base64-строки |
-| first_name    | String | Имя пользователя                         |
-| last_name     | String | Фамилия пользователя                     |
-| gender        | String | Гендер                                   |
-| date_of_birth | String | Дата рождения                            |
-| level         | String | Уровень пользователя                     |
-| country_id    | Int    | Идентификатор страны                     |
-| city_id       | Int    | Идентификатор города                     |
+| Поле          | Тип     | Описание                                 |
+|---------------|---------|------------------------------------------|
+| avatar        | String? | Аватар пользователя в виде base64-строки |
+| first_name    | String  | Имя пользователя                         |
+| last_name     | String  | Фамилия пользователя                     |
+| gender        | String  | Гендер                                   |
+| date_of_birth | String  | Дата рождения                            |
+| level         | String  | Уровень пользователя                     |
+| country_id    | Int     | Идентификатор страны                     |
+| city_id       | Int     | Идентификатор города                     |
 
 Тело запроса
 
@@ -211,11 +206,11 @@ Authorization: Bearer access_token
 |--------------|--------|-------------------------------------|
 | accessToken  | String | Access-токен для авторизации        |
 | refreshToken | String | Refresh-токен для обновления сессии |
-| user         | Object | Объект с информацией о пользователе |
+| player       | Object | Объект с информацией о пользователе |
 
 | Поле          | Тип     | Описание                                                                                                     |
 |---------------|---------|--------------------------------------------------------------------------------------------------------------|
-| user_id       | Int     | Идентификатор пользователя                                                                                   |
+| player_id       | Int     | Идентификатор пользователя                                                                                   |
 | is_registered | Boolean | Признак, показывающий был ли до этого зарегестрирован пользователь. Если false - вести на экран регистрации. |
 | avatar        | String? | Url изображения пользователя                                                                                 |
 | first_name    | String? | Имя пользователя                                                                                             |
@@ -230,11 +225,8 @@ Authorization: Bearer access_token
 
 ```json
 {
-    "access_token": "asdaskldmacmz",
-    "refresh_token": "sadjaskdand",
-    "user": {
-        "user_id": 0,
-        "is_registered": true,
+    "player": {
+        "player_id": 0,
         "avatar": "url",
         "first_name": "Adam",
         "last_name": "Test",
@@ -247,7 +239,37 @@ Authorization: Bearer access_token
 }
 ```
 
-### Удаление пользователя DELETE /users/me
+### Обновление данных собственного профиля игроком PATCH /players/me
+
+| Поле          | Тип    | Описание             |
+|---------------|--------|----------------------|
+| first_name    | String | Имя игрока           |
+| last_name     | String | Фамилия игрока       |
+| gender        | String | Гендер               |
+| date_of_birth | String | Дата рождения        |
+| level         | String | Уровень игрока       |
+| country_id    | Int    | Идентификатор страны |
+| city_id       | Int    | Идентификатор города |
+
+Тело запроса
+Все поля опциональны, т.е. можно передать лишь некоторые из них.
+
+```json
+{
+    "player": {
+        "avatar": "url",
+        "first_name": "Adam",
+        "last_name": "Test",
+        "gender": "MALE",
+        "date_of_birth": "1970-02-20",
+        "level": "LIGHT",
+        "country_id": 0,
+        "city_id": 0
+    }
+}
+```
+
+### Удаление пользователя DELETE /players/me
 
 Без тела запроса
 
@@ -296,7 +318,7 @@ Authorization: Bearer access_token
 
 ## Профиль
 
-### Получение пользователя по id GET /users/me
+### Получение собственного профиля  GET /players/me
 
 | Поле            | Тип     | Описание                      |
 |-----------------|---------|-------------------------------|
@@ -318,17 +340,11 @@ Authorization: Bearer access_token
     "first_name": "Adam",
     "last_name": "Test",
     "gender": "MALE",
-    "payments": [
-        {
-            "payment_type": "REVOLUT",
-            "payment_account": "1234?"
-        }
-    ],
     "date_of_birth": "1970-02-20",
     "level": "LIGHT",
     "country": "Cyprus",
     "city": "Paphos",
-    "avatar_url": "url"
+    "avatar": "url"
 }
 ```
 
@@ -348,7 +364,6 @@ Authorization: Bearer access_token
 {
     "payments": [
         {
-            "payment_id": 0,
             "payment_type": "REVOLUT",
             "payment_account": "1234?",
             "is_preferred": false
@@ -372,7 +387,6 @@ Authorization: Bearer access_token
 {
     "payments": [
         {
-            "payment_id": 0,
             "payment_type": "REVOLUT",
             "payment_account": "1234?",
             "is_preferred": false
@@ -387,7 +401,6 @@ Authorization: Bearer access_token
 {
     "payments": [
         {
-            "payment_id": 0,
             "payment_type": "REVOLUT",
             "payment_account": "1234?",
             "is_preferred": false
@@ -412,21 +425,19 @@ Authorization: Bearer access_token
 Тело ответа
 
 ```json
-{
-    "players": [
-        {
-            "player_id": 0,
-            "first_name": "Test",
-            "last_name": "Test",
-            "avatar_url": "url",
-            "is_favorite": false,
-            "level": "LIGHT"
-        }
-    ]
-}
+[
+    {
+        "player_id": 0,
+        "first_name": "Test",
+        "last_name": "Test",
+        "avatar_url": "url",
+        "is_favorite": false,
+        "level": "LIGHT"
+    }
+]
 ```
 
-### Поиск пользователя по имени и  фамилии Get /users?search=name
+### Поиск пользователя по имени и  фамилии Get /players/?search=name
 
 **В начале списка должны идти избранные пользователи**
 
@@ -442,21 +453,20 @@ Authorization: Bearer access_token
 Тело ответа
 
 ```json
-{
-    "players": [
-        {
-            "user_id": 0,
-            "first_name": "Test",
-            "last_name": "Test",
-            "avatar_url": "url",
-            "is_favorite": false,
-            "level": "PRO"
-        }
-    ]
-}
+[
+    {
+        "player_id": 0,
+        "first_name": "Test",
+        "last_name": "Test",
+        "avatar_url": "url",
+        "is_favorite": false,
+        "level": "PRO"
+    }
+]
+
 ```
 
-### Добавить в избранное POST /users/{user_id}/favorite
+### Добавить в избранное POST /players/{player_id}/favorite
 
 | Поле        | Тип     | Описание                                      |
 |-------------|---------|-----------------------------------------------|
@@ -480,11 +490,11 @@ Authorization: Bearer access_token
 }
 ```
 
-### Удалить из избранного DELETE /users/{player_id}/favorite
+### Удалить из избранного DELETE /player/{player_id}/favorite
 
 | Поле        | Тип     | Описание                                      |
 |-------------|---------|-----------------------------------------------|
-| user_id     | Int     | Идентификатор пользователя                    |
+| player_id   | Int     | Идентификатор пользователя                    |
 | first_name  | String  | Имя пользователя                              |
 | last_name   | String  | Фамилия пользователя                          |
 | avatar_url  | String  | Url аватара пользователя                      |
@@ -495,23 +505,21 @@ Authorization: Bearer access_token
 
 ````json
 {
-    "player": {
-        "player_id": 0,
-        "first_name": "Test",
-        "last_name": "Test",
-        "avatar_url": "url",
-        "is_favorite": true,
-        "level": "PRO"
-    }
+    "player_id": 0,
+    "first_name": "Test",
+    "last_name": "Test",
+    "avatar_url": "url",
+    "is_favorite": true,
+    "level": "PRO"
 }
 ````
 
-### Получение информации о пользователе Get /players/{player_id}
+### Получение информации об игроке Get /players/{player_id}
 
 | Поле            | Тип     | Описание                                                      |
 |-----------------|---------|---------------------------------------------------------------|
-| User            | Object  | Сущность пользователя                                         |
-| user_id         | Int     | Уникальный идентификатор пользователя                         |
+| Player          | Object  | Сущность пользователя                                         |
+| player_id       | Int     | Уникальный идентификатор пользователя                         |
 | first_name      | String  | Имя пользователя                                              |
 | last_name       | String  | Фамилия пользователя                                          |
 | avatar_url      | String? | URL аватарки пользователя (может быть null, если не задана)   |
@@ -565,7 +573,7 @@ Authorization: Bearer access_token
 |-----------|----------|---------|---------|
 | MY        | UPCOMING | ARCHIVE | INVITES |
 
-### Получение списка кортов для создания игры GET /courts?search=court_name
+### Получение списка кортов для создания игры GET /courts/?search=court_name
 
 Бек присылает нам список кортов фильтрованных по локации игрока - либо Кипр, либо остров Тайланда (их сейчас два)
 
@@ -700,18 +708,22 @@ Authorization: Bearer access_token
     "payment_type": "REVOLUT",
     "payment_account": "1234?",
     "player_id": [
-        0,
-        1
+        {
+            "player_id": 1
+        },
+        {
+            "player_id": 2
+        }
     ]
 }
 ```
 
 ### Отправка приглашений к уже созданной игре POST /games/{game_id}/invite-players
 
-| Поле    | Тип            | Описание                    |
-|---------|----------------|-----------------------------|
-| players | Array\<Object> | Список приглашённых игроков |
-| user_id | Int            | Идентификатор пользователя  |
+| Поле      | Тип            | Описание                    |
+|-----------|----------------|-----------------------------|
+| players   | Array\<Object> | Список приглашённых игроков |
+| player_id | Int            | Идентификатор пользователя  |
 
 Тело запроса
 
@@ -719,7 +731,7 @@ Authorization: Bearer access_token
 {
     "players": [
         {
-            "user_id": 0
+            "player_id": 0
         }
     ]
 }
@@ -765,9 +777,10 @@ Authorization: Bearer access_token
     "payment_account": "1234?",
     "teams": [
         {
-            "player_id": [
-                0,
-                1
+            "players": [
+                {
+                    "player_id": 0
+                }
             ]
         }
     ]
@@ -815,9 +828,10 @@ Authorization: Bearer access_token
     "teams": [
         {
             "team_id": 0,
-            "player_id": [
-                0,
-                1
+            "players": [
+                {
+                    "player_id": 0
+                }
             ]
         }
     ]
@@ -1008,7 +1022,7 @@ Authorization: Bearer access_token
 
 | Поле       | Тип    | Описание            |
 |------------|--------|---------------------|
-| user_id    | Int    | Идентификатор хоста |
+| player_id  | Int    | Идентификатор хоста |
 | first_name | String | Имя хоста           |
 | last_name  | String | Фамилия хоста       |
 | avatar_url | String | URL аватара хоста   |
@@ -1028,7 +1042,7 @@ Authorization: Bearer access_token
         {
             "game_id": 0,
             "host": {
-                "user_id": 0,
+                "player_id": 0,
                 "first_name": "Test",
                 "last_name": "Test",
                 "avatar_url": "url",
@@ -1048,7 +1062,7 @@ Authorization: Bearer access_token
         {
             "tournament_id": 0,
             "host": {
-                "user_id": 0,
+                "player_id": 0,
                 "first_name": "Test",
                 "last_name": "Test",
                 "avatar_url": "url",
@@ -1066,13 +1080,6 @@ Authorization: Bearer access_token
     ]
 }
 ```
-
-# Вопросы
-
-Вопросы:
-
-Доработки:
-Ресерч по deeplinks - генерация **рекомендательно желательно** должна происходить на беке
 
 ### Получение всех прошедших игр GET /games/archive
 
@@ -1101,7 +1108,7 @@ Authorization: Bearer access_token
 
 | Поле       | Тип    | Описание            |
 |------------|--------|---------------------|
-| user_id    | Int    | Идентификатор хоста |
+| player_id  | Int    | Идентификатор хоста |
 | first_name | String | Имя хоста           |
 | last_name  | String | Фамилия хоста       |
 | avatar_url | String | URL аватара хоста   |
@@ -1121,7 +1128,7 @@ Authorization: Bearer access_token
         {
             "game_id": 0,
             "host": {
-                "user_id": 0,
+                "player_id": 0,
                 "first_name": "Test",
                 "last_name": "Test",
                 "avatar_url": "url",
@@ -1141,7 +1148,7 @@ Authorization: Bearer access_token
         {
             "tournament_id": 0,
             "host": {
-                "user_id": 0,
+                "player_id": 0,
                 "first_name": "Test",
                 "last_name": "Test",
                 "avatar_url": "url",
@@ -1187,7 +1194,7 @@ Authorization: Bearer access_token
 
 | Поле       | Тип    | Описание            |
 |------------|--------|---------------------|
-| user_id    | Int    | Идентификатор хоста |
+| player_id    | Int    | Идентификатор хоста |
 | first_name | String | Имя хоста           |
 | last_name  | String | Фамилия хоста       |
 | avatar_url | String | URL аватара хоста   |
@@ -1207,7 +1214,7 @@ Authorization: Bearer access_token
         {
             "game_id": 0,
             "host": {
-                "user_id": 0,
+                "player_id": 0,
                 "first_name": "Test",
                 "last_name": "Test",
                 "avatar_url": "url",
@@ -1227,7 +1234,7 @@ Authorization: Bearer access_token
         {
             "tournament_id": 0,
             "host": {
-                "user_id": 0,
+                "player_id": 0,
                 "first_name": "Test",
                 "last_name": "Test",
                 "avatar_url": "url",
@@ -1273,7 +1280,7 @@ Authorization: Bearer access_token
 
 | Поле       | Тип    | Описание            |
 |------------|--------|---------------------|
-| user_id    | Int    | Идентификатор хоста |
+| player_id    | Int    | Идентификатор хоста |
 | first_name | String | Имя хоста           |
 | last_name  | String | Фамилия хоста       |
 | avatar_url | String | URL аватара хоста   |
@@ -1293,7 +1300,7 @@ Authorization: Bearer access_token
         {
             "game_id": 0,
             "host": {
-                "user_id": 0,
+                "player_id": 0,
                 "first_name": "Test",
                 "last_name": "Test",
                 "avatar_url": "url",
@@ -1313,7 +1320,7 @@ Authorization: Bearer access_token
         {
             "tournament_id": 0,
             "host": {
-                "user_id": 0,
+                "player_id": 0,
                 "first_name": "Test",
                 "last_name": "Test",
                 "avatar_url": "url",
