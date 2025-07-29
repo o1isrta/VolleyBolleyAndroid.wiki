@@ -1,17 +1,19 @@
 # Что осталось
 
 - Добавить запрос по отправке уведомлений - решаем с Женей через FCM
+- Добавить обновление access_token и refresh_token
 - Deeplinks
+- если где-то тело ответа пусто - пометить
 
 # API
 
 ## Типы для общения бека и фронта
 
-### Типы гендера для пользователя и для игр
+### Типы гендера для игрока и для игр
 
-| Для пользователя |       | Для игр |      |        |
-|------------------|-------|---------|------|--------|
-| MEN              | WOMEN | MIX     | MALE | FEMALE |
+| Для игрока |       | Для игр |      |        |
+|------------|-------|---------|------|--------|
+| MEN        | WOMEN | MIX     | MALE | FEMALE |
 
 ### Типы уровней
 
@@ -39,14 +41,8 @@
 
 ## Headers
 
-Для всех запросов
-Header
+Для всех запросов кроме авторизации и справочника
 
-```http
-APP_TOKEN: TEST_TOKEN
-```
-
-Для всех запросов кроме авторизации и справочника дополнительный
 Header
 
 ```http
@@ -85,24 +81,36 @@ Authorization: Bearer access_token
 }
 ````
 
-### Получение валют GET /currency
+### Получение валют GET /currencies/
 
 | currency_type | currency_name |
 |---------------|---------------|
 | EUR           | €             |
 | THB           | ฿             |
 
-| Поле          | Тип    | Описание                 |
-|---------------|--------|--------------------------|
-| currency_type | String | Тип валюты               |
-| currency_name | String | Значение (символ) валюты |
+| Поле          | Тип    | Описание                    |
+|---------------|--------|-----------------------------|
+| currencies    | Array  | Массив валют                |
+| currency_id   | Int    | Идентификатор валюты        |
+| currency_type | String | Тип валюты                  |
+| currency_name | String | Значение (символ) валюты    |
+| country       | Object | Страна валюты               |
+| country_id    | Int    | Идентификатор страны валюты |
 
 Тело ответа
 
 ```json
 {
-    "currency_type": "THB",
-    "currency_name": "฿"
+    "currencies": [
+        {
+            "currency_id": 0,
+            "currency_type": "THB",
+            "currency_name": "฿",
+            "country": {
+                "country_id": 0
+            }
+        }
+    ]
 }
 ```
 
@@ -111,6 +119,8 @@ Authorization: Bearer access_token
 | Поле | Тип    | Описание                   |
 |------|--------|----------------------------|
 | faq  | String | Markdown текст со всем FAQ |
+
+Тело ответа
 
 ````json
 {
@@ -122,9 +132,13 @@ Authorization: Bearer access_token
 
 ### Авторизация через Google POST /auth/google/login/
 
-| Поле     | Тип    | Описание                                              |
-|----------|--------|-------------------------------------------------------|
-| id_token | String | Токен переданный сервисом с информации о пользователе |
+В будущем добавятся другие ручки для авторизации через Facebook и телефон
+
+Аватар в ответе передавать как null
+
+| Поле     | Тип    | Описание                                         |
+|----------|--------|--------------------------------------------------|
+| id_token | String | Токен переданный сервисом с информации об игроке |
 
 Тело запроса
 
@@ -138,20 +152,20 @@ Authorization: Bearer access_token
 |--------------|--------|-------------------------------------|
 | accessToken  | String | Access-токен для авторизации        |
 | refreshToken | String | Refresh-токен для обновления сессии |
-| player       | Object | Объект с информацией о пользователе |
+| player       | Object | Объект с информацией об игроке      |
 
-| Поле          | Тип     | Описание                                                                                                     |
-|---------------|---------|--------------------------------------------------------------------------------------------------------------|
-| player_id     | Int     | Идентификатор пользователя                                                                                   |
-| is_registered | Boolean | Признак, показывающий был ли до этого зарегестрирован пользователь. Если false - вести на экран регистрации. |
-| avatar        | String? | Url изображения пользователя                                                                                 |
-| first_name    | String? | Имя пользователя                                                                                             |
-| last_name     | String? | Фамилия пользователя                                                                                         |
-| gender        | String? | Гендер                                                                                                       |
-| date_of_birth | String? | Дата рождения пользователя УТОЧНИТЬ ФОРМАТ                                                                   |
-| level         | String? | Уровень игрока                                                                                               |
-| country       | String? | Страна                                                                                                       |
-| city          | String? | Город                                                                                                        |
+| Поле          | Тип     | Описание                                                                                              |
+|---------------|---------|-------------------------------------------------------------------------------------------------------|
+| player_id     | Int     | Идентификатор игрока                                                                                  |
+| is_registered | Boolean | Признак, показывающий был ли до этого зарегестрирован игрок. Если false - вести на экран регистрации. |
+| avatar        | String? | Url изображения игрока                                                                                |
+| first_name    | String? | Имя игрока                                                                                            |
+| last_name     | String? | Фамилия игрока                                                                                        |
+| gender        | String? | Гендер                                                                                                |
+| date_of_birth | String? | Дата рождения игрока                                                                                  |
+| level         | String? | Уровень игрока                                                                                        |
+| country       | String? | Страна                                                                                                |
+| city          | String? | Город                                                                                                 |
 
 Тело ответа
 
@@ -174,72 +188,26 @@ Authorization: Bearer access_token
 }
 ```
 
-### Регистрация игрока - отправка данных на бэк для завершения регистрации POST /players/register
-
-| Поле          | Тип     | Описание                                 |
-|---------------|---------|------------------------------------------|
-| avatar        | String? | Аватар пользователя в виде base64-строки |
-| first_name    | String  | Имя пользователя                         |
-| last_name     | String  | Фамилия пользователя                     |
-| gender        | String  | Гендер                                   |
-| date_of_birth | String  | Дата рождения                            |
-| level         | String  | Уровень пользователя                     |
-| country_id    | Int     | Идентификатор страны                     |
-| city_id       | Int     | Идентификатор города                     |
+### Обновление access_token ДОБАВИТЬ РУЧКУ
 
 Тело запроса
 
 ```json
 {
-    "avatar": "base_64_img",
-    "first_name": "Adam",
-    "last_name": "Test",
-    "gender": "MALE",
-    "date_of_birth": "1970-02-20",
-    "level": "LIGHT",
-    "country_id": 1,
-    "city_id": 1
+    "refresh_token": "fghjhgdfgh"
 }
 ```
 
-| Поле         | Тип    | Описание                            |
-|--------------|--------|-------------------------------------|
-| accessToken  | String | Access-токен для авторизации        |
-| refreshToken | String | Refresh-токен для обновления сессии |
-| player       | Object | Объект с информацией о пользователе |
-
-| Поле          | Тип     | Описание                                                                                                     |
-|---------------|---------|--------------------------------------------------------------------------------------------------------------|
-| player_id       | Int     | Идентификатор пользователя                                                                                   |
-| is_registered | Boolean | Признак, показывающий был ли до этого зарегестрирован пользователь. Если false - вести на экран регистрации. |
-| avatar        | String? | Url изображения пользователя                                                                                 |
-| first_name    | String? | Имя пользователя                                                                                             |
-| last_name     | String? | Фамилия пользователя                                                                                         |
-| gender        | String? | Гендер                                                                                                       |
-| date_of_birth | String? | Дата рождения пользователя УТОЧНИТЬ ФОРМАТ                                                                   |
-| level         | String? | Уровень                                                                                                      |
-| country       | String? | Страна                                                                                                       |
-| city          | String? | Город                                                                                                        |
-
-Тело ответа
+Тело запроса
 
 ```json
 {
-    "player": {
-        "player_id": 0,
-        "avatar": "url",
-        "first_name": "Adam",
-        "last_name": "Test",
-        "gender": "MALE",
-        "date_of_birth": "1970-02-20",
-        "level": "LIGHT",
-        "country": "Cyprus",
-        "city": "Paphos"
-    }
+    "refresh_token": "fghjhgdfgh",
+    "access_token": "fghjhgdfgh"
 }
 ```
 
-### Обновление данных собственного профиля игроком PATCH /players/me
+### Регистрация игрока - отправка данных на бэк для завершения регистрации POST /players/register
 
 | Поле          | Тип    | Описание             |
 |---------------|--------|----------------------|
@@ -252,33 +220,32 @@ Authorization: Bearer access_token
 | city_id       | Int    | Идентификатор города |
 
 Тело запроса
-Все поля опциональны, т.е. можно передать лишь некоторые из них.
 
 ```json
 {
-    "player": {
-        "avatar": "url",
-        "first_name": "Adam",
-        "last_name": "Test",
-        "gender": "MALE",
-        "date_of_birth": "1970-02-20",
-        "level": "LIGHT",
-        "country_id": 0,
-        "city_id": 0
-    }
+    "first_name": "Adam",
+    "last_name": "Test",
+    "gender": "MALE",
+    "date_of_birth": "1970-02-20",
+    "level": "LIGHT",
+    "country_id": 1,
+    "city_id": 1
 }
 ```
 
-### Удаление пользователя DELETE /players/me
+Тело ответа пустое, смотрим на код ответа
+
+### Удаление игрока DELETE /players/me
 
 Без тела запроса
 
+Тело ответа пустое, смотрим на код ответа
+
 ### Редактирование аватара PUT /players/me/avatar
 
-| Поле   | Тип    | Описание                              |
-|--------|--------|---------------------------------------|
-| avatar | String | Авата игрока в виде base64-строки или |
-|        |        | url-строки                            |
+| Поле   | Тип    | Описание                                         |
+|--------|--------|--------------------------------------------------|
+| avatar | String | Авата игрока в виде base64-строки или url-строки |
 
 Если нужно отредактировать аватар
 
@@ -322,16 +289,16 @@ Authorization: Bearer access_token
 
 | Поле            | Тип     | Описание                      |
 |-----------------|---------|-------------------------------|
-| first_name      | String  | Имя пользователя              |
-| last_name       | String  | Фамилия пользователя          |
-| gender          | String  | Пол пользователя              |
+| first_name      | String  | Имя игрока                    |
+| last_name       | String  | Фамилия игрока                |
+| gender          | String  | Пол игрока                    |
 | payment_type    | String  | Тип оплаты                    |
 | payment_account | String  | Значение оплаты или реквизиты |
-| date_of_birth   | String  | Дата рождения пользователя    |
-| level           | String  | Уровень пользователя          |
+| date_of_birth   | String  | Дата рождения игрока          |
+| level           | String  | Уровень игрока                |
 | country         | String  | Страна                        |
 | city            | String  | Город                         |
-| avatar_url      | String? | URL изображения пользователя  |
+| avatar_url      | String? | URL изображения игрока        |
 
 Тело ответа
 
@@ -348,6 +315,36 @@ Authorization: Bearer access_token
 }
 ```
 
+### Обновление данных собственного профиля игроком PATCH /players/me
+
+| Поле          | Тип    | Описание             |
+|---------------|--------|----------------------|
+| first_name    | String | Имя игрока           |
+| last_name     | String | Фамилия игрока       |
+| gender        | String | Гендер               |
+| date_of_birth | String | Дата рождения        |
+| level         | String | Уровень игрока       |
+| country_id    | Int    | Идентификатор страны |
+| city_id       | Int    | Идентификатор города |
+
+Тело запроса
+
+Все поля опциональны, т.е. можно передать лишь некоторые из них.
+
+```json
+{
+    "first_name": "Adam",
+    "last_name": "Test",
+    "gender": "MALE",
+    "date_of_birth": "1970-02-20",
+    "level": "LIGHT",
+    "country_id": 0,
+    "city_id": 0
+}
+```
+
+Тело ответа пустое, смотрим на код ответа
+
 ## Просмотр и редактирование платежных данных игрока
 
 ### Получение платежных данных GET /players/me/payments
@@ -358,7 +355,7 @@ Authorization: Bearer access_token
 | payment_account | String  | Значение способа опалаты     |
 | is_preferred    | Boolean | Предпочитаемый способ оплаты |
 
-Тело запроса
+Тело ответа
 
 ```json 
 {
@@ -376,7 +373,6 @@ Authorization: Bearer access_token
 
 | Поле            | Тип     | Описание                               |
 |-----------------|---------|----------------------------------------|
-| payment_id      | Int     | идентификатор способа оплаты           |
 | payment_type    | String  | Тип способа оплаты                     |
 | payment_account | String  | Номер счета или id в платежной системе |
 | is_preferred    | Boolean | Предпочитаемый способ оплаты           |
@@ -395,32 +391,22 @@ Authorization: Bearer access_token
 }
 ```
 
-Тело ответа
-
-```json 
-{
-    "payments": [
-        {
-            "payment_type": "REVOLUT",
-            "payment_account": "1234?",
-            "is_preferred": false
-        }
-    ]
-}
-```
+Тело ответа пустое, смотрим на код ответа
 
 ## Игроки
 
-### Получение всех пользователей GET /players
+### Получение всех игроков GET /players
 
-| Поле        | Тип     | Описание                                      |
-|-------------|---------|-----------------------------------------------|
-| player_id   | Int     | Идентификатор пользователя                    |
-| first_name  | String  | Имя пользователя                              |
-| last_name   | String  | Фамилия пользователя                          |
-| avatar_url  | String  | Url аватара пользователя                      |
-| is_favorite | Boolean | Признак находится ли пользователь в избранном |
-| level       | String  | Уровень                                       |
+Бек присылает нам список игроков фильтрованных по локации игрока - либо Кипр, либо остров Тайланда (их сейчас два)
+
+| Поле        | Тип     | Описание                                |
+|-------------|---------|-----------------------------------------|
+| player_id   | Int     | Идентификатор игрока                    |
+| first_name  | String  | Имя игрока                              |
+| last_name   | String  | Фамилия игрока                          |
+| avatar_url  | String? | Url аватара игрока                      |
+| is_favorite | Boolean | Признак находится ли игрока в избранном |
+| level       | String  | Уровень                                 |
 
 Тело ответа
 
@@ -437,18 +423,18 @@ Authorization: Bearer access_token
 ]
 ```
 
-### Поиск пользователя по имени и  фамилии Get /players/?search=name
+### Поиск игрока по имени и  фамилии Get /players/?search=name
 
-**В начале списка должны идти избранные пользователи**
+**В начале списка должны идти избранные игрока**
 
-| Поле        | Тип     | Описание                                      |
-|-------------|---------|-----------------------------------------------|
-| player_id   | Int     | Идентификатор пользователя                    |
-| first_name  | String  | Имя пользователя                              |
-| last_name   | String  | Фамилия пользователя                          |
-| avatar_url  | String  | Url аватара пользователя                      |
-| is_favorite | Boolean | Признак находится ли пользователь в избранном |
-| level       | String  | Уровень                                       |
+| Поле        | Тип     | Описание                               |
+|-------------|---------|----------------------------------------|
+| player_id   | Int     | Идентификатор игрока                   |
+| first_name  | String  | Имя игрока                             |
+| last_name   | String  | Фамилия игрока                         |
+| avatar_url  | String? | Url аватара игрока                     |
+| is_favorite | Boolean | Признак находится ли игрок в избранном |
+| level       | String  | Уровень                                |
 
 Тело ответа
 
@@ -468,14 +454,14 @@ Authorization: Bearer access_token
 
 ### Добавить в избранное POST /players/{player_id}/favorite
 
-| Поле        | Тип     | Описание                                      |
-|-------------|---------|-----------------------------------------------|
-| player_id   | Int     | Идентификатор пользователя                    |
-| first_name  | String  | Имя пользователя                              |
-| last_name   | String  | Фамилия пользователя                          |
-| avatar_url  | String  | Url аватара пользователя                      |
-| is_favorite | Boolean | Признак находится ли пользователь в избранном |
-| level       | String  | Уровень                                       |
+| Поле        | Тип     | Описание                               |
+|-------------|---------|----------------------------------------|
+| player_id   | Int     | Идентификатор игрока                   |
+| first_name  | String  | Имя игрока                             |
+| last_name   | String  | Фамилия игрока                         |
+| avatar_url  | String? | Url аватара игрока                     |
+| is_favorite | Boolean | Признак находится ли игрок в избранном |
+| level       | String  | Уровень                                |
 
 Тело ответа
 
@@ -492,40 +478,20 @@ Authorization: Bearer access_token
 
 ### Удалить из избранного DELETE /player/{player_id}/favorite
 
-| Поле        | Тип     | Описание                                      |
-|-------------|---------|-----------------------------------------------|
-| player_id   | Int     | Идентификатор пользователя                    |
-| first_name  | String  | Имя пользователя                              |
-| last_name   | String  | Фамилия пользователя                          |
-| avatar_url  | String  | Url аватара пользователя                      |
-| is_favorite | Boolean | Признак находится ли пользователь в избранном |
-| level       | String  | Уровень                                       |
-
-Тело ответа
-
-````json
-{
-    "player_id": 0,
-    "first_name": "Test",
-    "last_name": "Test",
-    "avatar_url": "url",
-    "is_favorite": true,
-    "level": "PRO"
-}
-````
+Тело ответа пустое, смотрим на код ответа
 
 ### Получение информации об игроке Get /players/{player_id}
 
-| Поле            | Тип     | Описание                                                      |
-|-----------------|---------|---------------------------------------------------------------|
-| Player          | Object  | Сущность пользователя                                         |
-| player_id       | Int     | Уникальный идентификатор пользователя                         |
-| first_name      | String  | Имя пользователя                                              |
-| last_name       | String  | Фамилия пользователя                                          |
-| avatar_url      | String? | URL аватарки пользователя (может быть null, если не задана)   |
-| is_favorite     | Boolean | Признак, добавлен ли пользователь в избранное                 |
-| level           | String  | Уровень                                                       |
-| latest_activity | Array   | Массив последних активностей пользователя (может быть пустым) |
+| Поле            | Тип     | Описание                                                |
+|-----------------|---------|---------------------------------------------------------|
+| player          | Object  | Сущность игрока                                         |
+| player_id       | Int     | Уникальный идентификатор игрока                         |
+| first_name      | String  | Имя игрока                                              |
+| last_name       | String  | Фамилия игрока                                          |
+| avatar_url      | String? | URL аватарки игрока (может быть null, если не задана)   |
+| is_favorite     | Boolean | Признак, добавлен ли игрок в избранное                  |
+| level           | String  | Уровень                                                 |
+| latest_activity | Array   | Массив последних активностей игрока (может быть пустым) |
 
 | Поле            | Тип      | Описание                                                      |
 |-----------------|----------|---------------------------------------------------------------|
@@ -553,7 +519,7 @@ Authorization: Bearer access_token
         "latest_activity": [
             {
                 "event_timestamp": "2025-07-12T14:23:45Z",
-                "location": {
+                "court_location": {
                     "longitude": 0.1,
                     "latitude": 0.1,
                     "court_name": "Karon",
@@ -602,28 +568,30 @@ Authorization: Bearer access_token
 | location_name | String | Полное название локации (например, город и страна) |
 
 ```json
-{
-    "court_id": 0,
-    "price_description": "20$/60min\n25$/120min",
-    "description": "some",
-    "contact_list": [
-        {
-            "contact_type": "PHONE",
-            "contact": "+799999999999"
+[
+    {
+        "court_id": 0,
+        "price_description": "20$/60min\n25$/120min",
+        "description": "some",
+        "contact_list": [
+            {
+                "contact_type": "PHONE",
+                "contact": "+799999999999"
+            }
+        ],
+        "photo_url": "url",
+        "tags": [
+            "4 courts",
+            "Outdoor"
+        ],
+        "court_location": {
+            "longitude": 0.1,
+            "latitude": 0.1,
+            "court_name": "Karon",
+            "location_name": "Russia, Moscow"
         }
-    ],
-    "photo_url": "url",
-    "tags": [
-        "4 courts",
-        "Outdoor"
-    ],
-    "location": {
-        "longitude": 0.1,
-        "latitude": 0.1,
-        "court_name": "Karon",
-        "location_name": "Russia, Moscow"
     }
-}
+]
 ```
 
 ### Создание новой игры POST /games
@@ -636,11 +604,10 @@ Authorization: Bearer access_token
 | end_time         | String  | Время окончания игры                              |
 | gender           | String  | Пол игроков                                       |
 | levels           | Array   | Массив уровней                                    |
-| level            | String  | Уровень                                           |
 | is_private       | Boolean | Приватная ли игра (`"true"` / `"false"`)          |
 | maximum_players  | Int     | Максимальное количество участников                |
 | price_per_person | String  | Стоимость участия с человека (в указанной валюте) |
-| currency_type    | String  | Тип валюты                                        |
+| currency_type    | String  | Тип валюты - бек сам вычисляет исходя из локации  |
 | payment_type     | String  | Тип способа оплаты (например, наличный)           |
 
 Тело запроса
@@ -659,6 +626,7 @@ Authorization: Bearer access_token
     "maximum_players": 5,
     "price_per_person": "5",
     "payment_type": "REVOLUT",
+    "currency_type": "EUR",
     "players": [
         {
             "player_id": 1
@@ -707,7 +675,7 @@ Authorization: Bearer access_token
     "currency_type": "THB",
     "payment_type": "REVOLUT",
     "payment_account": "1234?",
-    "player_id": [
+    "players": [
         {
             "player_id": 1
         },
@@ -723,7 +691,7 @@ Authorization: Bearer access_token
 | Поле      | Тип            | Описание                    |
 |-----------|----------------|-----------------------------|
 | players   | Array\<Object> | Список приглашённых игроков |
-| player_id | Int            | Идентификатор пользователя  |
+| player_id | Int            | Идентификатор игрока        |
 
 Тело запроса
 
@@ -736,6 +704,8 @@ Authorization: Bearer access_token
     ]
 }
 ````
+
+тело ответа пустое
 
 ### Создание турнира POST /tournaments
 
@@ -751,7 +721,6 @@ Authorization: Bearer access_token
 | maximum_players  | Int          | Максимальное количество участников |
 | maximum_teams    | Int?         | Максимальное количество команд     |
 | price_per_person | String       | Стоимость участия с человека       |
-| currency_type    | String       | Тип валюты                         |
 | payment_type     | String       | Тип способа оплаты                 |
 | teams            | Array\<Team> | Список команд                      |
 
@@ -771,7 +740,7 @@ Authorization: Bearer access_token
     "maximum_players": 5,
     "maximum_teams": 0,
     "price_per_person": "5",
-    "currency_type": "THB",
+    "currency_type": "EUR",
     "payment_type": "REVOLUT",
     "teams": [
         {
@@ -798,7 +767,6 @@ Authorization: Bearer access_token
 | maximum_players  | Int          | Максимальное количество участников |
 | maximum_teams    | Int?         | Максимальное количество команд     |
 | price_per_person | String       | Стоимость участия с человека       |
-| currency_type    | String       | Тип валюты                         |
 | payment_type     | String       | Тип способа оплаты                 |
 | payment_account  | String       | Реквизиты для оплаты               |
 | teams            | Array\<Team> | Список команд                      |
@@ -878,13 +846,13 @@ Authorization: Bearer access_token
 | maximum_players  | Int            | Максимальное количество игроков          |
 | players          | Array\<Player> | Список игроков                           |
 
-| Поле       | Тип    | Описание                  |
-|------------|--------|---------------------------|
-| id         | Int    | ID пользователя (хозяина) |
-| first_name | String | Имя хозяина               |
-| last_name  | String | Фамилия хозяина           |
-| avatar_url | String | URL аватара хозяина       |
-| level_id   | Int    | Уровень хозяина           |
+| Поле       | Тип    | Описание            |
+|------------|--------|---------------------|
+| id         | Int    | ID игрока (хозяина) |
+| first_name | String | Имя хозяина         |
+| last_name  | String | Фамилия хозяина     |
+| avatar_url | String | URL аватара хозяина |
+| level_id   | Int    | Уровень хозяина     |
 
 | Поле          | Тип    | Описание                |
 |---------------|--------|-------------------------|
@@ -913,10 +881,11 @@ Authorization: Bearer access_token
         "level_type": "PRO"
     },
     "message": "Hey there!",
-    "location": {
+    "court_location": {
+        "longitude": 0.1,
+        "latitude": 0.1,
         "court_name": "Karon",
-        "location_name": "Russia, Moscow",
-        "court_url": "asdfgh"
+        "location_name": "Russia, Moscow"
     },
     "start_time": "2025-07-01 14:30",
     "end_time": "2025-07-01 14:30",
@@ -944,6 +913,7 @@ Authorization: Bearer access_token
 ### Получение детальной информации о турнире GET /tournaments/{tournament_id}
 
 **Уточнить по экрану просмотра турнира**
+При групповом турнире всегда количество игроков в команде = 2
 
 Тело ответа
 
@@ -960,10 +930,11 @@ Authorization: Bearer access_token
         "level": "PRO"
     },
     "message": "Hey there!",
-    "location": {
+    "court_location": {
+        "longitude": 0.1,
+        "latitude": 0.1,
         "court_name": "Karon",
-        "location_name": "Russia, Moscow",
-        "court_url": "asdfgh"
+        "location_name": "Russia, Moscow"
     },
     "start_time": "2025-07-01 14:30",
     "end_time": "2025-07-01 14:30",
@@ -993,12 +964,12 @@ Authorization: Bearer access_token
 }
 ```
 
-### Получение предстоящих игр, созданных пользователем GET /games/my-games
+### Получение предстоящих игр, созданных игроком GET /games/my-games
 
-| Поле        | Тип   | Описание                                                 |
-|-------------|-------|----------------------------------------------------------|
-| games       | Array | Массив предстоящих игр, которые пользователь создал      |
-| tournaments | Array | Массив предстоящих турниров, которые пользователь создал |
+| Поле        | Тип   | Описание                                          |
+|-------------|-------|---------------------------------------------------|
+| games       | Array | Массив предстоящих игр, которые игрок создал      |
+| tournaments | Array | Массив предстоящих турниров, которые игрок создал |
 
 | Поле       | Тип    | Описание                                          |
 |------------|--------|---------------------------------------------------|
@@ -1046,10 +1017,11 @@ Authorization: Bearer access_token
                 "avatar_url": "url",
                 "level": "PRO"
             },
-            "location": {
+            "court_location": {
+                "longitude": 0.1,
+                "latitude": 0.1,
                 "court_name": "Karon",
-                "location_name": "Russia, Moscow",
-                "court_url": "asdfgh"
+                "location_name": "Russia, Moscow"
             },
             "message": "Hey there!",
             "start_time": "2025-07-01 14:30",
@@ -1066,10 +1038,11 @@ Authorization: Bearer access_token
                 "avatar_url": "url",
                 "level": "PRO"
             },
-            "location": {
+            "court_location": {
+                "longitude": 0.1,
+                "latitude": 0.1,
                 "court_name": "Karon",
-                "location_name": "Russia, Moscow",
-                "court_url": "asdfgh"
+                "location_name": "Russia, Moscow"
             },
             "message": "Hey there!",
             "start_time": "2025-07-01 14:30",
@@ -1132,10 +1105,11 @@ Authorization: Bearer access_token
                 "avatar_url": "url",
                 "level": "PRO"
             },
-            "location": {
+            "court_location": {
+                "longitude": 0.1,
+                "latitude": 0.1,
                 "court_name": "Karon",
-                "location_name": "Russia, Moscow",
-                "court_url": "asdfgh"
+                "location_name": "Russia, Moscow"
             },
             "message": "Hey there!",
             "start_time": "2025-07-01 14:30",
@@ -1152,10 +1126,11 @@ Authorization: Bearer access_token
                 "avatar_url": "url",
                 "level": "PRO"
             },
-            "location": {
+            "court_location": {
+                "longitude": 0.1,
+                "latitude": 0.1,
                 "court_name": "Karon",
-                "location_name": "Russia, Moscow",
-                "court_url": "asdfgh"
+                "location_name": "Russia, Moscow"
             },
             "message": "Hey there!",
             "start_time": "2025-07-01 14:30",
@@ -1167,10 +1142,10 @@ Authorization: Bearer access_token
 
 ### Получение игр, на которые пригласили игрока, GET /games/invites
 
-| Поле        | Тип   | Описание                                             |
-|-------------|-------|------------------------------------------------------|
-| games       | Array | Массив игр, в которые пользователя пригласисили      |
-| tournaments | Array | Массив турниров, в которые пользователя пригласисили |
+| Поле        | Тип   | Описание                                       |
+|-------------|-------|------------------------------------------------|
+| games       | Array | Массив игр, в которые игрока пригласисили      |
+| tournaments | Array | Массив турниров, в которые игрока пригласисили |
 
 | Поле       | Тип    | Описание                                          |
 |------------|--------|---------------------------------------------------|
@@ -1192,7 +1167,7 @@ Authorization: Bearer access_token
 
 | Поле       | Тип    | Описание            |
 |------------|--------|---------------------|
-| player_id    | Int    | Идентификатор хоста |
+| player_id  | Int    | Идентификатор хоста |
 | first_name | String | Имя хоста           |
 | last_name  | String | Фамилия хоста       |
 | avatar_url | String | URL аватара хоста   |
@@ -1218,10 +1193,11 @@ Authorization: Bearer access_token
                 "avatar_url": "url",
                 "level": "PRO"
             },
-            "location": {
+            "court_location": {
+                "longitude": 0.1,
+                "latitude": 0.1,
                 "court_name": "Karon",
-                "location_name": "Russia, Moscow",
-                "court_url": "asdfgh"
+                "location_name": "Russia, Moscow"
             },
             "message": "Hey there!",
             "start_time": "2025-07-01 14:30",
@@ -1238,10 +1214,11 @@ Authorization: Bearer access_token
                 "avatar_url": "url",
                 "level": "PRO"
             },
-            "location": {
+            "court_location": {
+                "longitude": 0.1,
+                "latitude": 0.1,
                 "court_name": "Karon",
-                "location_name": "Russia, Moscow",
-                "court_url": "asdfgh"
+                "location_name": "Russia, Moscow"
             },
             "message": "Hey there!",
             "start_time": "2025-07-01 14:30",
@@ -1278,7 +1255,7 @@ Authorization: Bearer access_token
 
 | Поле       | Тип    | Описание            |
 |------------|--------|---------------------|
-| player_id    | Int    | Идентификатор хоста |
+| player_id  | Int    | Идентификатор хоста |
 | first_name | String | Имя хоста           |
 | last_name  | String | Фамилия хоста       |
 | avatar_url | String | URL аватара хоста   |
@@ -1304,10 +1281,11 @@ Authorization: Bearer access_token
                 "avatar_url": "url",
                 "level": "PRO"
             },
-            "location": {
+            "court_location": {
+                "longitude": 0.1,
+                "latitude": 0.1,
                 "court_name": "Karon",
-                "location_name": "Russia, Moscow",
-                "court_url": "asdfgh"
+                "location_name": "Russia, Moscow"
             },
             "message": "Hey there!",
             "start_time": "2025-07-01 14:30",
@@ -1324,10 +1302,11 @@ Authorization: Bearer access_token
                 "avatar_url": "url",
                 "level": "PRO"
             },
-            "location": {
+            "court_location": {
+                "longitude": 0.1,
+                "latitude": 0.1,
                 "court_name": "Karon",
-                "location_name": "Russia, Moscow",
-                "court_url": "asdfgh"
+                "location_name": "Russia, Moscow"
             },
             "message": "Hey there!",
             "start_time": "2025-07-01 14:30",
@@ -1368,10 +1347,11 @@ Authorization: Bearer access_token
     "game_id": 0,
     "is_joined": true,
     "is_private": false,
-    "location": {
+    "court_location": {
+        "longitude": 0.1,
+        "latitude": 0.1,
         "court_name": "Karon",
-        "location_name": "Russia, Moscow",
-        "court_url": "asdfgh"
+        "location_name": "Russia, Moscow"
     },
     "start_time": "2025-07-01 14:30",
     "end_time": "2025-07-01 14:30",
@@ -1389,16 +1369,14 @@ Authorization: Bearer access_token
 
 ### Присоединение к турниру POST /tournaments/{tournament_id}/join-tournament
 
-| Поле          | Тип     | Описание                                          |
-|---------------|---------|---------------------------------------------------|
-| is_individual | Boolean | Индивидуальный или командный турнир               |
-| team_id       | Int?    | Если командный, то передать идентификатор команды |
+| Поле    | Тип  | Описание                                          |
+|---------|------|---------------------------------------------------|
+| team_id | Int? | Если командный, то передать идентификатор команды |
 
 Тело запроса
 
 ```json
 {
-    "is_individual": true,
     "team_id": 0
 }
 ```
@@ -1433,10 +1411,11 @@ Authorization: Bearer access_token
     "tournament_id": 0,
     "is_joined": true,
     "is_individual": true,
-    "location": {
+    "court_location": {
+        "longitude": 0.1,
+        "latitude": 0.1,
         "court_name": "Karon",
-        "location_name": "Russia, Moscow",
-        "court_url": "asdfgh"
+        "location_name": "Russia, Moscow"
     },
     "start_time": "2025-07-01 14:30",
     "end_time": "2025-07-01 14:30",
@@ -1459,12 +1438,13 @@ Authorization: Bearer access_token
 |---------|-------|---------------------------|
 | players | Array | Массив игроков для оценки |
 
-| Поле       | Тип    | Описание               |
-|------------|--------|------------------------|
-| player_id  | Int    | Идентификатор игрока   |
-| first_name | String | Имя игрока             |
-| last_name  | String | Фамилия игрока         |
-| level      | String | Текущий уровень игрока |
+| Поле       | Тип     | Описание               |
+|------------|---------|------------------------|
+| player_id  | Int     | Идентификатор игрока   |
+| first_name | String  | Имя игрока             |
+| last_name  | String  | Фамилия игрока         |
+| level      | String  | Текущий уровень игрока |
+| avatar_url | String? | Аватар игрока          |
 
 Тело ответа
 
@@ -1503,26 +1483,6 @@ Authorization: Bearer access_token
         {
             "player_id": 0,
             "level_changed": "UP"
-        }
-    ]
-}
-```
-
-### Получение инфы есть ли сыгранная игра на оценку GET /games/games-to-rate
-
-| Поле  | Тип   | Описание              |
-|-------|-------|-----------------------|
-| games | Array | Массив игр для оценки |
-
-| Поле    | Тип | Описание           |
-|---------|-----|--------------------|
-| game_id | Int | Идентификатор игры |
-
-```json
-{
-    "games": [
-        {
-            "game_id": 0
         }
     ]
 }
