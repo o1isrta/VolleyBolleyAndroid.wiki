@@ -173,9 +173,9 @@ Authorization: Bearer access_token
 {
     "access_token": "asdaskldmacmz",
     "refresh_token": "sadjaskdand",
-    "is_registered": true,
     "player": {
         "player_id": 0,
+        "is_registered": true,
         "avatar": "url",
         "first_name": "Adam",
         "last_name": "Test",
