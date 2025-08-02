@@ -128,7 +128,7 @@ Authorization: Bearer access_token
 }
 ````
 
-## Авторизация
+## Авторизация 
 
 ### Авторизация через Google POST /auth/google/login/
 
@@ -188,7 +188,7 @@ Authorization: Bearer access_token
 }
 ```
 
-### Обновление access_token ДОБАВИТЬ РУЧКУ
+### Обновление access_token POST auth/token/refresh/
 
 Тело запроса
 
@@ -202,7 +202,6 @@ Authorization: Bearer access_token
 
 ```json
 {
-    "refresh_token": "fghjhgdfgh",
     "access_token": "fghjhgdfgh"
 }
 ```
@@ -234,6 +233,8 @@ Authorization: Bearer access_token
 ```
 
 Тело ответа пустое, смотрим на код ответа
+
+## Профиль
 
 ### Удаление игрока DELETE /players/me
 
@@ -282,8 +283,6 @@ Authorization: Bearer access_token
     "avatar": null
 }
 ```
-
-## Профиль
 
 ### Получение собственного профиля  GET /players/me
 
