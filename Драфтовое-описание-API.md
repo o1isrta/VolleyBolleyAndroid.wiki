@@ -128,7 +128,7 @@ Authorization: Bearer access_token
 }
 ````
 
-## Авторизация 
+## Авторизация
 
 ### Авторизация через Google POST /auth/google/login/
 
@@ -297,7 +297,7 @@ Authorization: Bearer access_token
 | level           | String  | Уровень игрока                |
 | country         | String  | Страна                        |
 | city            | String  | Город                         |
-| avatar_url      | String? | URL изображения игрока        |
+| avatar          | String? | URL изображения игрока        |
 
 Тело ответа
 
@@ -403,7 +403,7 @@ Authorization: Bearer access_token
 | player_id   | Int     | Идентификатор игрока                    |
 | first_name  | String  | Имя игрока                              |
 | last_name   | String  | Фамилия игрока                          |
-| avatar_url  | String? | Url аватара игрока                      |
+| avatar      | String? | Url аватара игрока                      |
 | is_favorite | Boolean | Признак находится ли игрока в избранном |
 | level       | String  | Уровень                                 |
 
@@ -415,7 +415,7 @@ Authorization: Bearer access_token
         "player_id": 0,
         "first_name": "Test",
         "last_name": "Test",
-        "avatar_url": "url",
+        "avatar": "url",
         "is_favorite": false,
         "level": "LIGHT"
     }
@@ -431,7 +431,7 @@ Authorization: Bearer access_token
 | player_id   | Int     | Идентификатор игрока                   |
 | first_name  | String  | Имя игрока                             |
 | last_name   | String  | Фамилия игрока                         |
-| avatar_url  | String? | Url аватара игрока                     |
+| avatar      | String? | Url аватара игрока                     |
 | is_favorite | Boolean | Признак находится ли игрок в избранном |
 | level       | String  | Уровень                                |
 
@@ -443,7 +443,7 @@ Authorization: Bearer access_token
         "player_id": 0,
         "first_name": "Test",
         "last_name": "Test",
-        "avatar_url": "url",
+        "avatar": "url",
         "is_favorite": false,
         "level": "PRO"
     }
@@ -458,7 +458,7 @@ Authorization: Bearer access_token
 | player_id   | Int     | Идентификатор игрока                   |
 | first_name  | String  | Имя игрока                             |
 | last_name   | String  | Фамилия игрока                         |
-| avatar_url  | String? | Url аватара игрока                     |
+| avatar      | String? | Url аватара игрока                     |
 | is_favorite | Boolean | Признак находится ли игрок в избранном |
 | level       | String  | Уровень                                |
 
@@ -469,7 +469,7 @@ Authorization: Bearer access_token
     "player_id": 0,
     "first_name": "Test",
     "last_name": "Test",
-    "avatar_url": "url",
+    "avatar": "url",
     "is_favorite": true,
     "level": "PRO"
 }
@@ -487,7 +487,7 @@ Authorization: Bearer access_token
 | player_id       | Int     | Уникальный идентификатор игрока                         |
 | first_name      | String  | Имя игрока                                              |
 | last_name       | String  | Фамилия игрока                                          |
-| avatar_url      | String? | URL аватарки игрока (может быть null, если не задана)   |
+| avatar          | String? | URL аватарки игрока (может быть null, если не задана)   |
 | is_favorite     | Boolean | Признак, добавлен ли игрок в избранное                  |
 | level           | String  | Уровень                                                 |
 | latest_activity | Array   | Массив последних активностей игрока (может быть пустым) |
@@ -512,7 +512,7 @@ Authorization: Bearer access_token
         "player_id": 0,
         "first_name": "Test",
         "last_name": "Test",
-        "avatar_url": "url",
+        "avatar": "url",
         "is_favorite": false,
         "level": "PRO",
         "latest_activity": [
@@ -836,7 +836,6 @@ Authorization: Bearer access_token
 | start_time       | String         | Время начала                             |
 | end_time         | String         | Время окончания                          |
 | levels           | Array          | Массив уровней                           |
-| level            | String         | Уровень игры                             |
 | gender           | String         | Гендер                                   |
 | price_per_person | String         | Цена за одного участника                 |
 | currency_type    | String         | Валюта                                   |
@@ -850,8 +849,8 @@ Authorization: Bearer access_token
 | id         | Int    | ID игрока (хозяина) |
 | first_name | String | Имя хозяина         |
 | last_name  | String | Фамилия хозяина     |
-| avatar_url | String | URL аватара хозяина |
-| level_id   | Int    | Уровень хозяина     |
+| avatar     | String | URL аватара хозяина |
+| level      | String | Уровень хозяина     |
 
 | Поле          | Тип    | Описание                |
 |---------------|--------|-------------------------|
@@ -876,8 +875,8 @@ Authorization: Bearer access_token
         "id": 0,
         "first_name": "Test",
         "last_name": "Test",
-        "avatar_url": "url",
-        "level_type": "PRO"
+        "avatar": "url",
+        "level": "PRO"
     },
     "message": "Hey there!",
     "court_location": {
@@ -925,7 +924,7 @@ Authorization: Bearer access_token
         "id": 0,
         "first_name": "Test",
         "last_name": "Test",
-        "avatar_url": "url",
+        "avatar": "url",
         "level": "PRO"
     },
     "message": "Hey there!",
@@ -993,7 +992,7 @@ Authorization: Bearer access_token
 | player_id  | Int    | Идентификатор хоста |
 | first_name | String | Имя хоста           |
 | last_name  | String | Фамилия хоста       |
-| avatar_url | String | URL аватара хоста   |
+| avatar     | String | URL аватара хоста   |
 | level      | String | Уровень хоста       |
 
 | Поле          | Тип    | Описание       |
@@ -1013,7 +1012,7 @@ Authorization: Bearer access_token
                 "player_id": 0,
                 "first_name": "Test",
                 "last_name": "Test",
-                "avatar_url": "url",
+                "avatar": "url",
                 "level": "PRO"
             },
             "court_location": {
@@ -1034,7 +1033,7 @@ Authorization: Bearer access_token
                 "player_id": 0,
                 "first_name": "Test",
                 "last_name": "Test",
-                "avatar_url": "url",
+                "avatar": "url",
                 "level": "PRO"
             },
             "court_location": {
@@ -1081,7 +1080,7 @@ Authorization: Bearer access_token
 | player_id  | Int    | Идентификатор хоста |
 | first_name | String | Имя хоста           |
 | last_name  | String | Фамилия хоста       |
-| avatar_url | String | URL аватара хоста   |
+| avatar     | String | URL аватара хоста   |
 | level      | String | Уровень хоста       |
 
 | Поле          | Тип    | Описание       |
@@ -1101,7 +1100,7 @@ Authorization: Bearer access_token
                 "player_id": 0,
                 "first_name": "Test",
                 "last_name": "Test",
-                "avatar_url": "url",
+                "avatar": "url",
                 "level": "PRO"
             },
             "court_location": {
@@ -1122,7 +1121,7 @@ Authorization: Bearer access_token
                 "player_id": 0,
                 "first_name": "Test",
                 "last_name": "Test",
-                "avatar_url": "url",
+                "avatar": "url",
                 "level": "PRO"
             },
             "court_location": {
@@ -1169,7 +1168,7 @@ Authorization: Bearer access_token
 | player_id  | Int    | Идентификатор хоста |
 | first_name | String | Имя хоста           |
 | last_name  | String | Фамилия хоста       |
-| avatar_url | String | URL аватара хоста   |
+| avatar     | String | URL аватара хоста   |
 | level      | String | Уровень хоста       |
 
 | Поле          | Тип    | Описание       |
@@ -1189,7 +1188,7 @@ Authorization: Bearer access_token
                 "player_id": 0,
                 "first_name": "Test",
                 "last_name": "Test",
-                "avatar_url": "url",
+                "avatar": "url",
                 "level": "PRO"
             },
             "court_location": {
@@ -1210,7 +1209,7 @@ Authorization: Bearer access_token
                 "player_id": 0,
                 "first_name": "Test",
                 "last_name": "Test",
-                "avatar_url": "url",
+                "avatar": "url",
                 "level": "PRO"
             },
             "court_location": {
@@ -1257,7 +1256,7 @@ Authorization: Bearer access_token
 | player_id  | Int    | Идентификатор хоста |
 | first_name | String | Имя хоста           |
 | last_name  | String | Фамилия хоста       |
-| avatar_url | String | URL аватара хоста   |
+| avatar     | String | URL аватара хоста   |
 | level      | String | Уровень хоста       |
 
 | Поле          | Тип    | Описание       |
@@ -1277,7 +1276,7 @@ Authorization: Bearer access_token
                 "player_id": 0,
                 "first_name": "Test",
                 "last_name": "Test",
-                "avatar_url": "url",
+                "avatar": "url",
                 "level": "PRO"
             },
             "court_location": {
@@ -1298,7 +1297,7 @@ Authorization: Bearer access_token
                 "player_id": 0,
                 "first_name": "Test",
                 "last_name": "Test",
-                "avatar_url": "url",
+                "avatar": "url",
                 "level": "PRO"
             },
             "court_location": {
@@ -1443,7 +1442,7 @@ Authorization: Bearer access_token
 | first_name | String  | Имя игрока             |
 | last_name  | String  | Фамилия игрока         |
 | level      | String  | Текущий уровень игрока |
-| avatar_url | String? | Аватар игрока          |
+| avatar     | String? | Аватар игрока          |
 
 Тело ответа
 
@@ -1454,7 +1453,7 @@ Authorization: Bearer access_token
             "player_id": 0,
             "first_name": "Test",
             "last_name": "Test",
-            "avatar_url": "url",
+            "avatar": "url",
             "level": "PRO"
         }
     ]
