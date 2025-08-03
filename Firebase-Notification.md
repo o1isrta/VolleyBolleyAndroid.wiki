@@ -146,19 +146,45 @@ FirebaseMessaging.getInstance().token.addOnCompleteListener { task ->
 ## 7. Отправка уведомительного сообщения с дополнительной полезной нагрузкой данных ##
 
 Как программно, так и через консоль Firebase вы можете отправлять уведомления, содержащие необязательную полезную нагрузку пользовательских пар ключ-значение.
+#7.1 Приглашение на игру (joinGame)
 ```JSON
 {
-  "message":{
-    "token":"MY_TOKEN",
-    "notification":{
-      "title":"My tittle",
-      "body":"My body"
-    },
-    "data" : {
-      "Nick" : "My Nick",
-      "Room" : "My Room"
-    }
-  }
+  "notification": {
+    "title": "Приглашение на игру",
+    "body": "Нажмите, чтобы присоединиться"
+  },
+  "data": {
+    "screen": "joinGame",
+    "gameId": "abc123"
+  },
+  "to": "<FCM_TOKEN>"
+}
+```
+#7.2 Просьба оценить игроков (rate)
+```JSON
+{
+  "notification": {
+    "title": "Оцените игроков",
+    "body": "Пожалуйста, оставьте отзыв об участниках матча"
+  },
+  "data": {
+    "screen": "rate",
+    "gameId": "abc123"
+  },
+  "to": "<FCM_TOKEN>"
+}
+```
+#7.3. Игрок удалён из игры (removed)
+```JSON
+{
+  "notification": {
+    "title": "Вы были удалены из игры",
+    "body": "Подробности в приложении"
+  },
+  "data": {
+    "screen": "removed"
+  },
+  "to": "<FCM_TOKEN>"
 }
 ```
 
