@@ -295,8 +295,8 @@ Authorization: Bearer access_token
 | payment_account | String  | Значение оплаты или реквизиты |
 | date_of_birth   | String  | Дата рождения игрока          |
 | level           | String  | Уровень игрока                |
-| country         | String  | Страна                        |
-| city            | String  | Город                         |
+| country_id      | Int     | Страна                        |
+| city_id         | Int     | Город                         |
 | avatar          | String? | URL изображения игрока        |
 
 Тело ответа
@@ -308,8 +308,8 @@ Authorization: Bearer access_token
     "gender": "MALE",
     "date_of_birth": "1970-02-20",
     "level": "LIGHT",
-    "country": "Cyprus",
-    "city": "Paphos",
+    "country_id": 0,
+    "city_id": 0,
     "avatar": "url"
 }
 ```
