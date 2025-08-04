@@ -316,15 +316,15 @@ Authorization: Bearer access_token
 
 ### Обновление данных собственного профиля игроком PATCH /players/me
 
-| Поле          | Тип    | Описание             |
-|---------------|--------|----------------------|
-| first_name    | String | Имя игрока           |
-| last_name     | String | Фамилия игрока       |
-| gender        | String | Гендер               |
-| date_of_birth | String | Дата рождения        |
-| level         | String | Уровень игрока       |
-| country_id    | Int    | Идентификатор страны |
-| city_id       | Int    | Идентификатор города |
+| Поле          | Тип     | Описание             |
+|---------------|---------|----------------------|
+| first_name    | String? | Имя игрока           |
+| last_name     | String? | Фамилия игрока       |
+| gender        | String? | Гендер               |
+| date_of_birth | String? | Дата рождения        |
+| level         | String? | Уровень игрока       |
+| country_id    | Int?    | Идентификатор страны |
+| city_id       | Int?    | Идентификатор города |
 
 Тело запроса
 
