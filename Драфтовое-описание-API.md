@@ -1,7 +1,6 @@
 # Что осталось
 
 - Добавить запрос по отправке уведомлений - решаем с Женей через FCM
-- Добавить обновление access_token и refresh_token
 - Deeplinks
 - если где-то тело ответа пусто - пометить
 
@@ -11,9 +10,9 @@
 
 ### Типы гендера для игрока и для игр
 
-| Для игрока |       | Для игр |      |        |
-|------------|-------|---------|------|--------|
-| MEN        | WOMEN | MIX     | MALE | FEMALE |
+| Для игрока |        | Для игр |     |       |
+|------------|--------|---------|-----|-------|
+| MALE       | FEMALE | MIX     | MEN | WOMEN |
 
 ### Типы уровней
 
@@ -606,7 +605,6 @@ Authorization: Bearer access_token
 | is_private       | Boolean | Приватная ли игра (`"true"` / `"false"`)          |
 | maximum_players  | Int     | Максимальное количество участников                |
 | price_per_person | String  | Стоимость участия с человека (в указанной валюте) |
-| currency_type    | String  | Тип валюты - бек сам вычисляет исходя из локации  |
 | payment_type     | String  | Тип способа оплаты (например, наличный)           |
 
 Тело запроса
@@ -625,14 +623,9 @@ Authorization: Bearer access_token
     "maximum_players": 5,
     "price_per_person": "5",
     "payment_type": "REVOLUT",
-    "currency_type": "EUR",
     "players": [
-        {
-            "player_id": 1
-        },
-        {
-            "player_id": 2
-        }
+        1,
+        2
     ]
 }
 ```
@@ -650,7 +643,7 @@ Authorization: Bearer access_token
 | is_private       | Boolean    | Приватная ли игра                                          |
 | maximum_players  | Int        | Максимальное количество участников игры                    |
 | price_per_person | String     | Стоимость участия с человека (в указанной валюте)          |
-| currency_type    | String     | Тип валюты                                                 |
+| currency_type    | String     | Тип валюты - бек сам вычисляет исходя из локации           |
 | payment_type     | String     | Тип способа оплаты (например, наличными, переводом и т.д.) |
 | payment_account  | String     | Реквизиты для перевода или оплаты                          |
 | player_id        | Array<Int> | Список ID игроков, уже присоединившихся к игре             |
@@ -675,12 +668,8 @@ Authorization: Bearer access_token
     "payment_type": "REVOLUT",
     "payment_account": "1234?",
     "players": [
-        {
-            "player_id": 1
-        },
-        {
-            "player_id": 2
-        }
+        1,
+        2
     ]
 }
 ```
@@ -739,14 +728,12 @@ Authorization: Bearer access_token
     "maximum_players": 5,
     "maximum_teams": 0,
     "price_per_person": "5",
-    "currency_type": "EUR",
     "payment_type": "REVOLUT",
     "teams": [
         {
             "players": [
-                {
-                    "player_id": 0
-                }
+                1,
+                2
             ]
         }
     ]
@@ -794,9 +781,8 @@ Authorization: Bearer access_token
         {
             "team_id": 0,
             "players": [
-                {
-                    "player_id": 0
-                }
+                1,
+                2
             ]
         }
     ]
