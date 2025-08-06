@@ -163,8 +163,8 @@ Authorization: Bearer access_token
 | gender        | String? | Гендер                                                                                                |
 | date_of_birth | String? | Дата рождения игрока                                                                                  |
 | level         | String? | Уровень игрока                                                                                        |
-| country_id    | Int?    | Страна                                                                                                |
-| city_id       | Int?    | Город                                                                                                 |
+| country       | String? | Страна                                                                                                |
+| city          | String? | Город                                                                                                 |
 
 Тело ответа
 
@@ -181,8 +181,8 @@ Authorization: Bearer access_token
         "gender": "MALE",
         "date_of_birth": "1970-02-20",
         "level": "LIGHT",
-        "country_id": 0,
-        "city_id": 0
+        "country": "Cyprus",
+        "city": "Paphos"
     }
 }
 ```
@@ -683,8 +683,8 @@ Authorization: Bearer access_token
 | start_time       | String       | Время начала                       |
 | end_time         | String       | Время окончания                    |
 | is_individual    | Int          | Тип турнира                        |
-| require_gender   | String       | Требуемый гендер участников        |
-| require_levels   | Array        | Массив требуемых уровней           |
+| gender           | String       | Требуемый гендер участников        |
+| levels           | Array        | Массив требуемых уровней           |
 | maximum_players  | Int          | Максимальное количество участников |
 | maximum_teams    | Int?         | Максимальное количество команд     |
 | price_per_person | String       | Стоимость участия с человека       |
@@ -700,8 +700,8 @@ Authorization: Bearer access_token
     "start_time": "2025-07-01 14:30",
     "end_time": "2025-07-01 14:30",
     "is_individual": true,
-    "require_gender": "MEN",
-    "require_levels": [
+    "gender": "MEN",
+    "levels": [
         "PRO"
     ],
     "maximum_players": 5,
@@ -727,8 +727,8 @@ Authorization: Bearer access_token
 | start_time       | String       | Время начала                       |
 | end_time         | String       | Время окончания                    |
 | is_individual    | Boolean      | Тип турнира                        |
-| require_gender   | String       | Требуемый гендер участников        |
-| require_levels   | Array        | Массив требуемых уровней           |
+| gender           | String       | Требуемый гендер участников        |
+| levels           | Array        | Массив требуемых уровней           |
 | maximum_players  | Int          | Максимальное количество участников |
 | maximum_teams    | Int?         | Максимальное количество команд     |
 | price_per_person | String       | Стоимость участия с человека       |
@@ -746,8 +746,8 @@ Authorization: Bearer access_token
     "start_time": "2025-07-01 14:30",
     "end_time": "2025-07-01 14:30",
     "is_individual": false,
-    "require_gender": "MEN",
-    "require_levels": [
+    "gender": "MEN",
+    "levels": [
         "PRO"
     ],
     "maximum_players": 5,
@@ -790,9 +790,9 @@ Authorization: Bearer access_token
 
 ### Отправка приглашений к уже созданному турниру POST /tournaments/{tournament_id}/invite-players
 
-| Поле      | Тип         | Описание                    |
-|-----------|-------------|-----------------------------|
-| players   | Array\<Int> | Список приглашённых игроков |
+| Поле    | Тип         | Описание                    |
+|---------|-------------|-----------------------------|
+| players | Array\<Int> | Список приглашённых игроков |
 
 Тело запроса
 
@@ -953,7 +953,7 @@ Authorization: Bearer access_token
     "teams": [
         {
             "team_id": 0,
-            "player_id": [
+            "players": [
                 {
                     "player_id": 0,
                     "first_name": "Test",
