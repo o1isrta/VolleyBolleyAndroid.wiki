@@ -820,10 +820,7 @@ Authorization: Bearer access_token
 
 ```json
 {
-    "upcoming_game": {
-        "game_id": 0,
-        "start_time": "14:30 10.03.2025"
-    },
+    "upcoming_game_time":  "14:30 10.03.2025",
     "invites": 2
 }
 ```
