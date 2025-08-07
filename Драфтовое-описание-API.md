@@ -818,7 +818,7 @@ Authorization: Bearer access_token
 
 ```json
 {
-    "upcoming_game_time":  "14:30 10.03.2025",
+    "upcoming_game_time":  "2025-07-01 14:30",
     "invites": 2
 }
 ```
@@ -1429,6 +1429,8 @@ Authorization: Bearer access_token
 }
 ```
 
+### Отказ на приглашение присоединиться в игру DELETE /games/{game_id}/invites
+
 ### Оценка игрока GET /games/{game_id}/rate-players
 
 | Поле    | Тип   | Описание                  |
@@ -1484,5 +1486,7 @@ Authorization: Bearer access_token
     ]
 }
 ```
+
+Тела ответа пустое
 
 ### Skip оценки POST /games/{game_id}/skip
