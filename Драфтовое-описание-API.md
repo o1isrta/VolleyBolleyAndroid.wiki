@@ -1429,7 +1429,9 @@ Authorization: Bearer access_token
 }
 ```
 
-### Отказ на приглашение присоединиться в игру DELETE /games/{game_id}/invites
+### Отказ на приглашение присоединиться к игре DELETE /games/{game_id}/invites
+
+### Отказ на приглашение присоединиться к турниру DELETE /tournaments/{tournament_id}/invites
 
 ### Оценка игрока GET /games/{game_id}/rate-players
 
