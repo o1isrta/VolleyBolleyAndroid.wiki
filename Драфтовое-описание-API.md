@@ -1492,3 +1492,66 @@ Authorization: Bearer access_token
 Тела ответа пустое
 
 ### Skip оценки POST /games/{game_id}/skip
+
+### Оценка игрока GET /tournaments/{tournament_id}/rate-players
+
+| Поле    | Тип   | Описание                  |
+|---------|-------|---------------------------|
+| players | Array | Массив игроков для оценки |
+
+| Поле       | Тип     | Описание               |
+|------------|---------|------------------------|
+| player_id  | Int     | Идентификатор игрока   |
+| first_name | String  | Имя игрока             |
+| last_name  | String  | Фамилия игрока         |
+| level      | String  | Текущий уровень игрока |
+| avatar     | String? | Аватар игрока          |
+
+Тело ответа
+
+```json
+{
+    "players": [
+        {
+            "player_id": 0,
+            "first_name": "Test",
+            "last_name": "Test",
+            "avatar": "url",
+            "level": "PRO"
+        }
+    ]
+}
+```
+
+### Оценка игрока POST /tournaments/{tournament_id}/rate-players
+
+Типы для оценки: UP, DOWN, CONFIRM
+
+| Поле    | Тип   | Описание                 |
+|---------|-------|--------------------------|
+| players | Array | Массив оцененных игроков |
+
+| Поле          | Тип    | Описание             |
+|---------------|--------|----------------------|
+| player_id     | Int    | Идентификатор игрока |
+| level_changed | String | Оценка игрока        |
+
+Тело запроса
+
+```json
+{
+    "players": [
+        {
+            "player_id": 0,
+            "level_changed": "UP"
+        }
+    ]
+}
+```
+
+Тела ответа пустое
+
+### Skip оценки POST /tournaments/{tournament_id}/skip
+
+
+
