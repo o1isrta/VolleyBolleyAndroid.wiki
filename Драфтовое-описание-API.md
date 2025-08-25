@@ -1553,5 +1553,55 @@ Authorization: Bearer access_token
 
 ### Skip оценки POST /tournaments/{tournament_id}/skip
 
+## Работа с FCM token
 
+### Отправка FCM token на сервер PUT /api/fcm-token
 
+| Поле      | Тип    | Описание              |
+|-----------|--------|-----------------------|
+| token     | String | Токен                 |
+| platform  | String | Платформа android/ios |
+
+Тело запроса
+
+```json
+{
+    "token": "MyFCMToken"
+    "platform": "android"
+}
+```
+
+Тела ответа пустое
+
+### Получение уведомления с сервера (не нужен запрос, формируется на сервере)
+
+Типы для экрана: ratePlayer, joinTheGame
+
+| Поле       | Тип     | Описание               |
+|------------|---------|------------------------|
+| title      | String  | Заголовок уведомления  |
+| body       | String? | Тело уведомления       |
+| data       | Object? | Дополнительные данные  |
+
+| Поле    | Тип     | Описание           |
+|---------|---------|--------------------|
+| screen  | String? | Название экрана    |
+| game_id | Int?    | Идентификатор игры |
+| date    | String? | Дата мероприятия   |
+
+Тело ответа
+
+```json
+{
+  "to": "fcm_token",
+  "data": {
+    "screen": "invite",
+    "game_id": 0,
+    "date": "28.08.2025"
+  },
+  "notification": {
+    "title": "New invite",
+    "body": "Anton Ivanov invited you"
+  }
+}
+```
