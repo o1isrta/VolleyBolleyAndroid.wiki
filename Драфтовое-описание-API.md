@@ -1341,26 +1341,42 @@ Authorization: Bearer access_token
 
 ```json
 {
-    "game_id": 0,
-    "is_joined": true,
-    "is_private": false,
-    "court_location": {
-        "longitude": 0.1,
-        "latitude": 0.1,
-        "court_name": "Karon",
-        "location_name": "Russia, Moscow"
+    "game_id": 70,
+    "host": {
+        "first_name": "first_name",
+        "last_name": "last_name",
+        "id": 2,
+        "username": "username"
     },
-    "start_time": "2025-07-01 14:30",
-    "end_time": "2025-07-01 14:30",
+    "message": "Test for upcoming game",
+    "start_time": "2025-10-01 14:30",
+    "end_time": "2025-10-01 14:30",
+    "gender": "MEN",
     "levels": [
         "PRO"
     ],
-    "gender": "MEN",
-    "payment_type": "REVOLUT",
-    "payment_account": "1234?",
+    "is_private": false,
+    "maximum_players": 5,
+    "price_per_person": "5.00",
     "currency_type": "EUR",
-    "price_per_person": "5",
-    "maximum_players": 4
+    "payment_type": "REVOLUT",
+    "payment_account": "123 456",
+    "game_type": "MY",
+    "court_location": {
+        "longitude": 45.0,
+        "latitude": 23.0,
+        "court_name": "Академия тенниса",
+        "location_name": "Russia, Ekaterinburg"
+    },
+    "players": [
+        {
+            "first_name": "first_name",
+            "last_name": "last_name",
+            "id": 2,
+            "username": "username"
+        }
+    ],
+    "is_joined": false
 }
 ```
 
@@ -1406,32 +1422,58 @@ Authorization: Bearer access_token
 ```json
 {
     "tournament_id": 0,
-    "is_joined": true,
-    "is_individual": true,
-    "court_location": {
-        "longitude": 0.1,
-        "latitude": 0.1,
-        "court_name": "Karon",
-        "location_name": "Russia, Moscow"
+    "host": {
+        "first_name": "first_name",
+        "last_name": "last_name",
+        "id": 2,
+        "username": "username"
     },
-    "start_time": "2025-07-01 14:30",
-    "end_time": "2025-07-01 14:30",
+    "message": "Test for upcoming game",
+    "start_time": "2025-10-01 14:30",
+    "end_time": "2025-10-01 14:30",
+    "gender": "MEN",
     "levels": [
         "PRO"
     ],
-    "gender": "MEN",
-    "price_per_person": "5",
+    "is_private": false,
+    "maximum_players": 5,
+    "price_per_person": "5.00",
     "currency_type": "EUR",
     "payment_type": "REVOLUT",
-    "payment_account": "1234?",
+    "payment_account": "123 456",
+    "game_type": "MY",
+    "court_location": {
+        "longitude": 45.0,
+        "latitude": 23.0,
+        "court_name": "Академия тенниса",
+        "location_name": "Russia, Ekaterinburg"
+    },
     "maximum_players": 4,
-    "maximum_teams": 4
+    "maximum_teams": 4,
+    "teams": [
+        {
+            "team_id": 0,
+            "players": [
+                {
+                    "player_id": 0,
+                    "first_name": "Test",
+                    "last_name": "Test",
+                    "level": "PRO"
+                }
+            ]
+        }
+    ],
+    "is_joined": false
 }
 ```
 
 ### Отказ на приглашение присоединиться к игре DELETE /games/{game_id}/invites
 
 ### Отказ на приглашение присоединиться к турниру DELETE /tournaments/{tournament_id}/invites
+
+### Отмена My game игры POST /games/{game_id}/cancel
+
+### Отмена My game турнира POST /tournaments/{tournament_id}/cancel
 
 ### Оценка игрока GET /games/{game_id}/rate-players
 
