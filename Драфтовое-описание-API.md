@@ -235,6 +235,18 @@ Authorization: Bearer access_token
 
 ## Профиль
 
+### Выход из профиля: POST /api/auth/logout/
+
+Тело запроса
+
+```json
+{
+    "refresh_token": "asjdfklsfijfopw"
+}
+```
+
+Тело ответа пустое, смотрим на код ответа
+
 ### Удаление игрока DELETE /players/me
 
 Без тела запроса
@@ -535,7 +547,7 @@ Authorization: Bearer access_token
 
 | game_type |          |         |         |
 |-----------|----------|---------|---------|
-| MY        | UPCOMING | ARCHIVE | INVITES |
+| MY GAMES  | UPCOMING | ARCHIVE | INVITES |
 
 ### Получение списка кортов для создания игры GET /courts/?search=court_name
 
@@ -818,7 +830,7 @@ Authorization: Bearer access_token
 
 ```json
 {
-    "upcoming_game_time":  "2025-07-01 14:30",
+    "upcoming_game_time": "2025-07-01 14:30",
     "invites": 2
 }
 ```
@@ -1436,7 +1448,6 @@ Authorization: Bearer access_token
         "PRO"
     ],
     "is_private": false,
-    "maximum_players": 5,
     "price_per_person": "5.00",
     "currency_type": "EUR",
     "payment_type": "REVOLUT",
@@ -1599,10 +1610,10 @@ Authorization: Bearer access_token
 
 ### Отправка FCM token на сервер PUT /api/fcm-token
 
-| Поле      | Тип    | Описание              |
-|-----------|--------|-----------------------|
-| token     | String | Токен                 |
-| platform  | String | Платформа android/ios |
+| Поле     | Тип    | Описание              |
+|----------|--------|-----------------------|
+| token    | String | Токен                 |
+| platform | String | Платформа android/ios |
 
 Тело запроса
 
@@ -1619,11 +1630,11 @@ Authorization: Bearer access_token
 
 Типы для экрана: ratePlayer, joinTheGame
 
-| Поле       | Тип     | Описание               |
-|------------|---------|------------------------|
-| title      | String  | Заголовок уведомления  |
-| body       | String? | Тело уведомления       |
-| data       | Object? | Дополнительные данные  |
+| Поле  | Тип     | Описание              |
+|-------|---------|-----------------------|
+| title | String  | Заголовок уведомления |
+| body  | String? | Тело уведомления      |
+| data  | Object? | Дополнительные данные |
 
 | Поле    | Тип     | Описание           |
 |---------|---------|--------------------|
@@ -1635,15 +1646,15 @@ Authorization: Bearer access_token
 
 ```json
 {
-  "to": "fcm_token",
-  "data": {
-    "screen": "invite",
-    "game_id": 0,
-    "date": "28.08.2025"
-  },
-  "notification": {
-    "title": "New invite",
-    "body": "Anton Ivanov invited you"
-  }
+    "to": "fcm_token",
+    "data": {
+        "screen": "invite",
+        "game_id": 0,
+        "date": "28.08.2025"
+    },
+    "notification": {
+        "title": "New invite",
+        "body": "Anton Ivanov invited you"
+    }
 }
 ```
