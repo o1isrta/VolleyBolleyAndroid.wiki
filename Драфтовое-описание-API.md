@@ -881,43 +881,46 @@ Authorization: Bearer access_token
 
 ```json
 {
-    "game_id": 0,
-    "game_type": "MY GAMES",
-    "host": {
-        "id": 0,
-        "first_name": "Test",
-        "last_name": "Test",
-        "avatar": "url",
-        "level": "PRO"
-    },
-    "message": "Hey there!",
-    "court_location": {
-        "longitude": 0.1,
-        "latitude": 0.1,
-        "court_name": "Karon",
-        "location_name": "Russia, Moscow"
-    },
-    "start_time": "2025-07-01 14:30",
-    "end_time": "2025-07-01 14:30",
-    "levels": [
-        "PRO",
-        "LIGHT"
-    ],
+    "game_id": 3,
+    "message": "Test game in Thailand",
+    "start_time": "2025-08-21T15: 30: 00Z",
+    "end_time": "2025-08-21T18: 30: 00Z",
     "gender": "MEN",
-    "price_per_person": "5",
-    "currency_type": "EUR",
+    "levels": [
+        "LIGHT",
+        "MEDIUM"
+    ],
+    "is_private": false,
+    "maximum_players": 5,
+    "price_per_person": "5.00",
+    "currency_type": "THB",
     "payment_type": "REVOLUT",
-    "payment_account": "1234?",
-    "maximum_players": 4,
+    "payment_account": "test acc",
+    "game_type": "ARCHIVE",
+    "host": {
+        "player_id": 21,
+        "first_name": "TestName",
+        "last_name": "TestLastName",
+        "avatar": null,
+        "level": "LIGHT"
+    },
+    "court_location": {
+        "latitude": -54.321,
+        "longitude": 12.345,
+        "court_name": "Test court in Thailand",
+        "location_name": "Thailand, Pattaya"
+    },
     "players": [
         {
-            "player_id": 0,
-            "first_name": "Test",
-            "last_name": "Test",
-            "level": "PRO"
+            "player_id": 22,
+            "first_name": "TestName",
+            "last_name": "TestLastName",
+            "avatar": null,
+            "level": "LIGHT"
         }
     ]
 }
+
 ```
 
 ### Получение детальной информации о турнире GET /tournaments/{tournament_id}
@@ -963,10 +966,11 @@ Authorization: Bearer access_token
             "team_id": 0,
             "players": [
                 {
-                    "player_id": 0,
-                    "first_name": "Test",
-                    "last_name": "Test",
-                    "level": "PRO"
+                    "player_id": 22,
+                    "first_name": "TestName",
+                    "last_name": "TestLastName",
+                    "avatar": null,
+                    "level": "LIGHT"
                 }
             ]
         }
@@ -1354,42 +1358,45 @@ Authorization: Bearer access_token
 
 ```json
 {
-    "game_id": 70,
-    "host": {
-        "first_name": "first_name",
-        "last_name": "last_name",
-        "id": 2,
-        "username": "username"
-    },
-    "message": "Test for upcoming game",
-    "start_time": "2025-10-01 14:30",
-    "end_time": "2025-10-01 14:30",
+    "game_id": 3,
+    "message": "Test game in Thailand",
+    "start_time": "2025-08-21T15: 30: 00Z",
+    "end_time": "2025-08-21T18: 30: 00Z",
     "gender": "MEN",
     "levels": [
-        "PRO"
+        "LIGHT",
+        "MEDIUM"
     ],
     "is_private": false,
     "maximum_players": 5,
     "price_per_person": "5.00",
-    "currency_type": "EUR",
+    "currency_type": "THB",
     "payment_type": "REVOLUT",
-    "payment_account": "123 456",
-    "game_type": "MY",
+    "payment_account": "test acc",
+    "game_type": "ARCHIVE",
+    "host": {
+        "player_id": 21,
+        "first_name": "TestName",
+        "last_name": "TestLastName",
+        "avatar": null,
+        "level": "LIGHT"
+    },
     "court_location": {
-        "longitude": 45.0,
-        "latitude": 23.0,
-        "court_name": "Академия тенниса",
-        "location_name": "Russia, Ekaterinburg"
+        "latitude": -54.321,
+        "longitude": 12.345,
+        "court_name": "Test court in Thailand",
+        "location_name": "Thailand, Pattaya"
     },
     "players": [
         {
-            "first_name": "first_name",
-            "last_name": "last_name",
-            "id": 2,
-            "username": "username"
+            "player_id": 22,
+            "first_name": "TestName",
+            "last_name": "TestLastName",
+            "avatar": null,
+            "level": "LIGHT"
         }
     ],
-    "is_joined": false
+    "is_joined": true
 }
 ```
 
@@ -1467,10 +1474,11 @@ Authorization: Bearer access_token
             "team_id": 0,
             "players": [
                 {
-                    "player_id": 0,
-                    "first_name": "Test",
-                    "last_name": "Test",
-                    "level": "PRO"
+                    "player_id": 22,
+                    "first_name": "TestName",
+                    "last_name": "TestLastName",
+                    "avatar": null,
+                    "level": "LIGHT"
                 }
             ]
         }
