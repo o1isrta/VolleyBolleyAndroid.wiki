@@ -1448,7 +1448,7 @@ Authorization: Bearer access_token
     "levels": [
         "PRO"
     ],
-    "is_private": false,
+    "is_individual": false,
     "price_per_person": "5.00",
     "currency_type": "EUR",
     "payment_type": "REVOLUT",
