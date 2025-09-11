@@ -2,7 +2,7 @@
 
 - Deeplinks
 - если где-то тело ответа пусто - пометить
-- исправить строку времени 
+- исправить строку времени
   "event_time": "2025-08-22T00:00:00Z",
 - поправить таблицы
 
@@ -842,7 +842,6 @@ Authorization: Bearer access_token
 | Поле             | Тип            | Описание                                 |
 |------------------|----------------|------------------------------------------|
 | game_id          | Int            | Уникальный идентификатор игры            |
-| game_type        | String         | Тип игры                                 |
 | host             | Object         | Информация о хозяине (организаторе) игры |
 | message          | String         | Сообщение / описание игры                |
 | location         | Object         | Местоположение игры                      |
@@ -897,7 +896,6 @@ Authorization: Bearer access_token
     "currency_type": "THB",
     "payment_type": "REVOLUT",
     "payment_account": "test acc",
-    "game_type": "ARCHIVE",
     "host": {
         "player_id": 21,
         "first_name": "TestName",
@@ -935,7 +933,6 @@ Authorization: Bearer access_token
 {
     "tournament_id": 0,
     "is_individual": true,
-    "tournament_type": "INVITES",
     "host": {
         "id": 0,
         "first_name": "Test",
@@ -1492,9 +1489,9 @@ Authorization: Bearer access_token
 
 ### Отказ на приглашение присоединиться к турниру DELETE /tournaments/{tournament_id}/invites
 
-### Отмена My game игры POST /games/{game_id}/cancel
+### Отмена My game игры DELETE /games/{game_id}
 
-### Отмена My game турнира POST /tournaments/{tournament_id}/cancel
+### Отмена My game турнира DELETE /tournaments/{tournament_id}
 
 ### Оценка игрока GET /games/{game_id}/rate-players
 
