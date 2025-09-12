@@ -1640,14 +1640,15 @@ Authorization: Bearer access_token
 | Поле  | Тип     | Описание              |
 |-------|---------|-----------------------|
 | title | String  | Заголовок уведомления |
-| body  | String? | Тело уведомления      |
-| data  | Object? | Дополнительные данные |
+| body  | String  | Тело уведомления      |
+| data  | Object  | Дополнительные данные |
 
-| Поле    | Тип     | Описание           |
-|---------|---------|--------------------|
-| screen  | String? | Название экрана    |
-| game_id | Int?    | Идентификатор игры |
-| date    | String? | Дата мероприятия   |
+| Поле            | Тип     | Описание                  |
+|-----------------|---------|---------------------------|
+| screen          | String? | Название экрана           |
+| game_id         | Int?    | Идентификатор игры        |
+| date            | String  | Дата мероприятия          |
+| notification_id | Int     | Идентификатор уведомления |
 
 Тело ответа
 
@@ -1656,6 +1657,7 @@ Authorization: Bearer access_token
     "to": "fcm_token",
     "data": {
         "screen": "invite",
+        "notification_id": 1
         "game_id": 0,
         "date": "28.08.2025"
     },
@@ -1663,5 +1665,37 @@ Authorization: Bearer access_token
         "title": "New invite",
         "body": "Anton Ivanov invited you"
     }
+}
+```
+
+### Получение списка уведомлений с сервера GET /notifications
+
+| Поле          | Тип   | Описание           |
+|---------------|-------|--------------------|
+| notifications | Array | Массив уведомлений |
+
+| Поле            | Тип     | Описание                  |
+|-----------------|---------|---------------------------|
+| title           | String  | Заголовок уведомления     |
+| body            | String  | Тело уведомления          |
+| screen          | String? | Название экрана           |
+| game_id         | Int?    | Идентификатор игры        |
+| date            | String  | Дата мероприятия          |
+| notification_id | Int     | Идентификатор уведомления |
+
+Тело ответа
+
+```json
+{   
+    "notifications": [
+        {
+            "screen": "invite",
+            "notification_id": 1
+            "game_id": 0,
+            "date": "28.08.2025"
+            "title": "New invite",
+            "body": "Anton Ivanov invited you"
+        }
+    ]
 }
 ```
