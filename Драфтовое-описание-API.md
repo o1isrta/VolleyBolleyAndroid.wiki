@@ -1691,7 +1691,7 @@ Authorization: Bearer access_token
         {
             "screen": "invite",
             "notification_id": 1
-            "game_id": 0,
+            "event_id": 0,
             "date": "28.08.2025"
             "title": "New invite",
             "body": "Anton Ivanov invited you"
