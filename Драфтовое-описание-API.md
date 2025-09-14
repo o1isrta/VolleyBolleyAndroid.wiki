@@ -1646,7 +1646,7 @@ Authorization: Bearer access_token
 | Поле            | Тип     | Описание                  |
 |-----------------|---------|---------------------------|
 | screen          | String? | Название экрана           |
-| game_id         | Int?    | Идентификатор игры        |
+| event_id        | Int?    | Идентификатор игры        |
 | date            | String  | Дата мероприятия          |
 | notification_id | Int     | Идентификатор уведомления |
 
@@ -1658,7 +1658,7 @@ Authorization: Bearer access_token
     "data": {
         "screen": "invite",
         "notification_id": 1
-        "game_id": 0,
+        "event_id": 0,
         "date": "28.08.2025"
     },
     "notification": {
@@ -1679,7 +1679,7 @@ Authorization: Bearer access_token
 | title           | String  | Заголовок уведомления     |
 | body            | String  | Тело уведомления          |
 | screen          | String? | Название экрана           |
-| game_id         | Int?    | Идентификатор игры        |
+| event_id        | Int?    | Идентификатор события     |
 | date            | String  | Дата мероприятия          |
 | notification_id | Int     | Идентификатор уведомления |
 
