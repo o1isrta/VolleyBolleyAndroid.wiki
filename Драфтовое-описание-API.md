@@ -684,7 +684,13 @@ Authorization: Bearer access_token
     "players": [
         1,
         2
-    ]
+    ],
+    "court_location": {
+        "longitude": 0.1,
+        "latitude": 0.1,
+        "court_name": "Karon",
+        "location_name": "Russia, Moscow"
+    }
 }
 ```
 
@@ -778,7 +784,13 @@ Authorization: Bearer access_token
                 2
             ]
         }
-    ]
+    ],
+    "court_location": {
+        "longitude": 0.1,
+        "latitude": 0.1,
+        "court_name": "Karon",
+        "location_name": "Russia, Moscow"
+    }
 }
 ```
 
@@ -1640,15 +1652,14 @@ Authorization: Bearer access_token
 | Поле  | Тип     | Описание              |
 |-------|---------|-----------------------|
 | title | String  | Заголовок уведомления |
-| body  | String  | Тело уведомления      |
-| data  | Object  | Дополнительные данные |
+| body  | String? | Тело уведомления      |
+| data  | Object? | Дополнительные данные |
 
-| Поле            | Тип     | Описание                  |
-|-----------------|---------|---------------------------|
-| screen          | String? | Название экрана           |
-| event_id        | Int?    | Идентификатор игры        |
-| date            | String  | Дата мероприятия          |
-| notification_id | Int     | Идентификатор уведомления |
+| Поле    | Тип     | Описание           |
+|---------|---------|--------------------|
+| screen  | String? | Название экрана    |
+| game_id | Int?    | Идентификатор игры |
+| date    | String? | Дата мероприятия   |
 
 Тело ответа
 
@@ -1657,8 +1668,7 @@ Authorization: Bearer access_token
     "to": "fcm_token",
     "data": {
         "screen": "invite",
-        "notification_id": 1
-        "event_id": 0,
+        "game_id": 0,
         "date": "28.08.2025"
     },
     "notification": {
@@ -1667,60 +1677,3 @@ Authorization: Bearer access_token
     }
 }
 ```
-
-### Получение списка уведомлений с сервера GET /notifications
-
-| Поле          | Тип   | Описание           |
-|---------------|-------|--------------------|
-| notifications | Array | Массив уведомлений |
-
-| Поле            | Тип     | Описание                  |
-|-----------------|---------|---------------------------|
-| title           | String  | Заголовок уведомления     |
-| body            | String  | Тело уведомления          |
-| screen          | String? | Название экрана           |
-| event_id        | Int?    | Идентификатор события     |
-| date            | String  | Дата мероприятия          |
-| notification_id | Int     | Идентификатор уведомления |
-
-Тело ответа
-
-```json
-{   
-    "notifications": [
-        {
-            "screen": "invite",
-            "notification_id": 1
-            "event_id": 0,
-            "date": "28.08.2025"
-            "title": "New invite",
-            "body": "Anton Ivanov invited you"
-        }
-    ]
-}
-```
-
-### Помечаем уведомления прочитанными PATCH /notifications
-
-| Поле          | Тип   | Описание           |
-|---------------|-------|--------------------|
-| notifications | Array | Массив уведомлений |
-
-| Поле            | Тип    | Описание                  |
-|-----------------|--------|---------------------------|
-| notification_id | String | Идентификатор уведомления |
-
-Тело запроса
-
-```json
-{
-    "notifications": [
-        {
-            "notification_id": 1
-            "notification_id": 2
-        }
-    ]
-}
-```
-
-Тело ответа пустое, смотрим на код ответа
