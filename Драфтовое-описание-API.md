@@ -1625,7 +1625,7 @@ Authorization: Bearer access_token
 
 ### Skip оценки POST /tournaments/{tournament_id}/skip
 
-## Работа с FCM token
+## Работа с FCM token и уведомлениями
 
 ### Отправка FCM token на сервер PUT /notifications/fcm-auth
 
