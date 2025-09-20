@@ -1677,7 +1677,7 @@ Authorization: Bearer access_token
 {
     "to": "fcm_token",
     "data": {
-        "screen": "invite",
+        "screen": "invite_game",
         "game_id": 0,
         "date": "28.08.2025"
     },
@@ -1709,7 +1709,7 @@ Authorization: Bearer access_token
 {   
     "notifications": [
         {
-            "screen": "invite",
+            "screen": "invite_game",
             "notification_id": 1
             "event_id": 0,
             "date": "28.08.2025"
