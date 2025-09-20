@@ -1627,7 +1627,7 @@ Authorization: Bearer access_token
 
 ## Работа с FCM token
 
-### Отправка FCM token на сервер PUT /api/fcm-token
+### Отправка FCM token на сервер PUT /notifications/fcm-auth
 
 | Поле     | Тип    | Описание              |
 |----------|--------|-----------------------|
@@ -1647,8 +1647,6 @@ Authorization: Bearer access_token
 
 ### Получение уведомления с сервера (не нужен запрос, формируется на сервере)
 
-Типы для экрана: ratePlayer, joinTheGame
-
 | Поле  | Тип     | Описание              |
 |-------|---------|-----------------------|
 | title | String  | Заголовок уведомления |
@@ -1660,6 +1658,18 @@ Authorization: Bearer access_token
 | screen  | String? | Название экрана    |
 | game_id | Int?    | Идентификатор игры |
 | date    | String? | Дата мероприятия   |
+
+Возможные типы для экрана (поле screen):
+| Тип              | Описание                 |
+|------------------|--------------------------|
+| invite_game      | Приглашение на игру      |
+| invite_tourney   | Приглашение на турнир    |
+| removed_game     | Удаление с игры          |
+| removed_tourney  | Удаление с турнира       |
+| canceled_game    | Отмена игры              |
+| canceled_tourney | Отмена турнира           |
+| rate_game        | Оценка игроков в игре    |
+| rate_tourney     | Оценка игроков в турнире |
 
 Тело ответа
 
