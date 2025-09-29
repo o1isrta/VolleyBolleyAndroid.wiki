@@ -1678,7 +1678,7 @@ Authorization: Bearer access_token
     "to": "fcm_token",
     "data": {
         "screen": "invite_game",
-        "game_id": 0,
+        "event_id": 0,
         "date": "28.08.2025"
     },
     "notification": {
