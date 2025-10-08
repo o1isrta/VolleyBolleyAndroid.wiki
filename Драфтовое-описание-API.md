@@ -946,7 +946,7 @@ Authorization: Bearer access_token
     "tournament_id": 0,
     "is_individual": true,
     "host": {
-        "id": 0,
+        "player_id": 0,
         "first_name": "Test",
         "last_name": "Test",
         "avatar": "url",
@@ -1383,7 +1383,6 @@ Authorization: Bearer access_token
     "currency_type": "THB",
     "payment_type": "REVOLUT",
     "payment_account": "test acc",
-    "game_type": "ARCHIVE",
     "host": {
         "player_id": 21,
         "first_name": "TestName",
@@ -1453,10 +1452,11 @@ Authorization: Bearer access_token
 {
     "tournament_id": 0,
     "host": {
-        "first_name": "first_name",
-        "last_name": "last_name",
-        "id": 2,
-        "username": "username"
+        "player_id": 21,
+        "first_name": "TestName",
+        "last_name": "TestLastName",
+        "avatar": null,
+        "level": "LIGHT"
     },
     "message": "Test for upcoming game",
     "start_time": "2025-10-01 14:30",
@@ -1470,7 +1470,6 @@ Authorization: Bearer access_token
     "currency_type": "EUR",
     "payment_type": "REVOLUT",
     "payment_account": "123 456",
-    "game_type": "MY",
     "court_location": {
         "longitude": 45.0,
         "latitude": 23.0,
@@ -1706,7 +1705,7 @@ Authorization: Bearer access_token
 Тело ответа
 
 ```json
-{   
+{
     "notifications": [
         {
             "screen": "invite_game",
