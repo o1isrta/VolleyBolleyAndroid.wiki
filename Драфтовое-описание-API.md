@@ -696,20 +696,20 @@ Authorization: Bearer access_token
 
 ### Создание турнира POST /tournaments
 
-| Поле             | Тип          | Описание                           |
-|------------------|--------------|------------------------------------|
-| court_id         | Int          | Идентификатор корта                |
-| message          | String       | Сообщение или описание турнира     |
-| start_time       | String       | Время начала                       |
-| end_time         | String       | Время окончания                    |
-| is_individual    | Int          | Тип турнира                        |
-| gender           | String       | Требуемый гендер участников        |
-| levels           | Array        | Массив требуемых уровней           |
-| maximum_players  | Int          | Максимальное количество участников |
-| maximum_teams    | Int?         | Максимальное количество команд     |
-| price_per_person | String       | Стоимость участия с человека       |
-| payment_type     | String       | Тип способа оплаты                 |
-| teams            | Array\<Team> | Список команд                      |
+| Поле             | Тип    | Описание                           |
+|------------------|--------|------------------------------------|
+| court_id         | Int    | Идентификатор корта                |
+| message          | String | Сообщение или описание турнира     |
+| start_time       | String | Время начала                       |
+| end_time         | String | Время окончания                    |
+| is_individual    | Int    | Тип турнира                        |
+| gender           | String | Требуемый гендер участников        |
+| levels           | Array  | Массив требуемых уровней           |
+| maximum_players  | Int    | Максимальное количество участников |
+| maximum_teams    | Int?   | Максимальное количество команд     |
+| price_per_person | String | Стоимость участия с человека       |
+| payment_type     | String | Тип способа оплаты                 |
+| players          | Array  | Список игроков для приглашения     |
 
 Тело запроса
 
@@ -728,14 +728,10 @@ Authorization: Bearer access_token
     "maximum_teams": 0,
     "price_per_person": "5",
     "payment_type": "REVOLUT",
-    "teams": [
-        {
-            "players": [
+    "players": [
                 1,
                 2
             ]
-        }
-    ]
 }
 ```
 
@@ -1659,16 +1655,16 @@ Authorization: Bearer access_token
 | date    | String? | Дата мероприятия   |
 
 Возможные типы для экрана (поле screen):
-| Тип              | Описание                 |
+| Тип | Описание |
 |------------------|--------------------------|
-| invite_game      | Приглашение на игру      |
-| invite_tourney   | Приглашение на турнир    |
-| removed_game     | Удаление с игры          |
-| removed_tourney  | Удаление с турнира       |
-| canceled_game    | Отмена игры              |
-| canceled_tourney | Отмена турнира           |
-| rate_game        | Оценка игроков в игре    |
-| rate_tourney     | Оценка игроков в турнире |
+| invite_game | Приглашение на игру |
+| invite_tourney | Приглашение на турнир |
+| removed_game | Удаление с игры |
+| removed_tourney | Удаление с турнира |
+| canceled_game | Отмена игры |
+| canceled_tourney | Отмена турнира |
+| rate_game | Оценка игроков в игре |
+| rate_tourney | Оценка игроков в турнире |
 
 Тело ответа
 
