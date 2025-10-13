@@ -705,7 +705,7 @@ Authorization: Bearer access_token
 | is_individual    | Int    | Тип турнира                        |
 | gender           | String | Требуемый гендер участников        |
 | levels           | Array  | Массив требуемых уровней           |
-| maximum_players  | Int    | Максимальное количество участников |
+| maximum_players  | Int?   | Максимальное количество участников |
 | maximum_teams    | Int?   | Максимальное количество команд     |
 | price_per_person | String | Стоимость участия с человека       |
 | payment_type     | String | Тип способа оплаты                 |
