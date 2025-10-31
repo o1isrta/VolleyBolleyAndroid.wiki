@@ -158,15 +158,15 @@ Authorization: Bearer access_token
 | Поле          | Тип     | Описание                                                                                              |
 |---------------|---------|-------------------------------------------------------------------------------------------------------|
 | player_id     | Int     | Идентификатор игрока                                                                                  |
-| is_registered | Boolean | Признак, показывающий был ли до этого зарегестрирован игрок. Если false - вести на экран регистрации. |
+| is_registered | Boolean | Признак, показывающий был ли до этого зарегистрирован игрок. Если false - вести на экран регистрации. |
 | avatar        | String? | Url изображения игрока                                                                                |
 | first_name    | String? | Имя игрока                                                                                            |
 | last_name     | String? | Фамилия игрока                                                                                        |
 | gender        | String? | Гендер                                                                                                |
 | date_of_birth | String? | Дата рождения игрока                                                                                  |
 | level         | String? | Уровень игрока                                                                                        |
-| country       | String? | Страна                                                                                                |
-| city          | String? | Город                                                                                                 |
+| country       | Int?    | ID Страны                                                                                             |
+| city          | Int?    | ID Города                                                                                             |
 
 Тело ответа
 
@@ -183,8 +183,8 @@ Authorization: Bearer access_token
         "gender": "MALE",
         "date_of_birth": "1970-02-20",
         "level": "LIGHT",
-        "country": "Cyprus",
-        "city": "Paphos"
+        "country": 0,
+        "city": 0
     }
 }
 ```
